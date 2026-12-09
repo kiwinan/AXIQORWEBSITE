@@ -107,3 +107,7 @@ WCAG 2.2 AA target: contrast-checked tokens, visible focus rings, skip link, lan
 ## Logo (approved 2026-12-09)
 
 naela approved concept A, the AX monogram. `src/components/Logo.astro` draws it inline (colour follows `currentColor`, X slash in cyan, `mono` prop for one-colour use). Final files: `brand/final/` (lockup and mark; dark, light, mono black, mono white; SVG + transparent PNG). `public/favicon.svg`, `public/favicon-32.png`, `public/apple-touch-icon.png` and `public/og/axiqor-default.png` are generated from it by `npm run make:og`. Concepts B and C remain in `brand/concepts/` for reference only.
+
+## Public messaging rule (naela, 2026-12-09, supersedes earlier status-label rules)
+
+The public website is premium enterprise marketing, not a development report. No status badges, status legend, `[STATUS: …]`, `[EVIDENCE: …]`, "TBD", "Forthcoming" or validation qualifiers in public output. Planned capabilities are described in design-oriented language ("designed to…"). Competitor platforms are not named unless an integration is documented. Implementation status stays in the internal `status` fields in `src/data/*.ts`, which are never rendered. `scripts/check-public-content.mjs` runs after every build and fails it if any of this reaches `dist/`.

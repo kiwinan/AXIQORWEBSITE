@@ -67,7 +67,7 @@ const rest = industries.filter((i) => !featuredSlugs.includes(i.slug));
   <!-- 4. Platform modules: explorer -->
   <Section id="platform" tone="alt" eyebrow={home.families.eyebrow} title={home.families.title} sub={home.families.sub}>
     <ModuleExplorer />
-    <p class="status-note">{home.families.statusNote} <a href="/trust-center/">Trust Center</a> · <a href="/platform/">Platform overview</a></p>
+    <p class="status-note">{home.families.statusNote} <a href="/platform/">Explore the platform</a></p>
   </Section>
 
   <!-- 5. Industries: large photographs, then an index -->
@@ -89,14 +89,13 @@ const rest = industries.filter((i) => !featuredSlugs.includes(i.slug));
         {rest.map((i) => (
           <li class="reveal">
             <a href={`/industries/${i.slug}/`}>
-              <Visual name={i.image} alt={i.imageAlt} ratio="4/3" sizes="(min-width: 1100px) 30vw, (min-width: 640px) 45vw, 100vw" />
+              <Visual name={i.image} alt={i.imageAlt} ratio="4/3" sizes="(min-width: 1100px) 19vw, (min-width: 640px) 45vw, 100vw" />
               <span class="envi-t">{i.name} <span aria-hidden="true">→</span></span>
               <span class="envi-l">{i.cardLine}</span>
             </a>
           </li>
         ))}
       </ul>
-      <p class="status-note">{home.environments.note}</p>
     </div>
   </section>
 
@@ -112,7 +111,6 @@ const rest = industries.filter((i) => !featuredSlugs.includes(i.slug));
         </div>
         <figure class="pq-visual reveal">
           <Visual name={home.pq.image.name} alt={home.pq.image.alt} ratio="16/9" sizes="(min-width: 1000px) 56vw, 100vw" />
-          <figcaption>{home.pq.imageNote}</figcaption>
         </figure>
       </div>
       <ol class="pq-points" role="list">
@@ -124,7 +122,7 @@ const rest = industries.filter((i) => !featuredSlugs.includes(i.slug));
         <p>{home.pq.standards}</p>
         <div class="btn-row">
           <a class="btn btn--secondary" href={ctas.briefing.href} data-cta="briefing">{ctas.briefing.label}</a>
-          <a class="btn btn--ghost" href="/trust-center/#cryptography">Standards and status</a>
+          <a class="btn btn--ghost" href="/trust-center/#cryptography">Cryptographic standards</a>
         </div>
       </div>
     </div>
@@ -135,17 +133,21 @@ const rest = industries.filter((i) => !featuredSlugs.includes(i.slug));
     <AssetTruth />
   </Section>
 
-  <!-- 8. Keep your ERP -->
-  <Section id="erp" class="light" eyebrow={home.erp.eyebrow} title={home.erp.title} sub={home.erp.sub}>
-    <div class="distinction reveal">
-      {home.erp.distinction.map((d) => (
-        <div class:list={['dist', { 'dist--us': d.who === 'AXIQOR' }]}>
-          <span class="dist-who">{d.who}</span>
-          <span class="dist-sells">{d.who === 'AXIQOR' ? 'sells' : 'sell'} {d.sells}.</span>
-        </div>
-      ))}
+  <!-- 8. Enterprise interoperability -->
+  <section id="erp" class="section light" aria-labelledby="erp-title">
+    <div class="wrap erp">
+      <div class="erp-media reveal"><Visual name="platform/connect-fiber-network-integration" alt="Network switch, open fiber distribution enclosure with yellow cables and a tagged compact device." ratio="4/3" sizes="(min-width: 1000px) 45vw, 100vw" /></div>
+      <div>
+        <p class="eyebrow">{home.erp.eyebrow}</p>
+        <h2 id="erp-title">{home.erp.title}</h2>
+        <p class="lede">{home.erp.sub}</p>
+        <dl class="erp-list">
+          {home.erp.points.map((p) => <div class="reveal"><dt>{p.title}</dt><dd>{p.text}</dd></div>)}
+        </dl>
+        <a class="btn btn--ghost" href="/platform/connect/">AXIQOR Connect</a>
+      </div>
     </div>
-  </Section>
+  </section>
 
   <!-- 9. Evidence: statement left, list right -->
   <section id="evidence" class="section" aria-labelledby="evidence-title">
@@ -160,10 +162,11 @@ const rest = industries.filter((i) => !featuredSlugs.includes(i.slug));
             <div class="reveal"><dt>{e.title}</dt><dd>{e.text}</dd></div>
           ))}
         </dl>
-        <details class="published">
-          <summary>{home.evidence.published.title}</summary>
-          <ul class="ticks">{home.evidence.published.items.map((x) => <li set:html={fmt(x)} />)}</ul>
-        </details>
+        <div class="published">
+          <h3 class="pub-h">{home.evidence.published.title}</h3>
+          <ul class="ticks">{home.evidence.published.items.map((x) => <li>{x}</li>)}</ul>
+          <p class="pub-note">{home.evidence.published.note} <a href={ctas.briefing.href} data-cta="briefing">{ctas.briefing.label}</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -238,7 +241,7 @@ const rest = industries.filter((i) => !featuredSlugs.includes(i.slug));
   .envf:hover :global(.visual) { transform: scale(1.03); }
   .env-index { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6) var(--space-5); grid-template-columns: 1fr; }
   @media (min-width: 560px) { .env-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1100px) { .env-index { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .env-index { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   .env-index a { display: grid; gap: 0.5rem; text-decoration: none; }
   .env-index :global(.visual) { border-radius: var(--radius); transition: opacity .3s var(--ease); }
   .env-index a:hover :global(.visual) { opacity: 0.88; }
@@ -272,14 +275,14 @@ const rest = industries.filter((i) => !featuredSlugs.includes(i.slug));
   .pq-foot p { margin: 0; color: var(--silver); font-size: 0.95rem; max-inline-size: 62ch; }
 
   /* ERP */
-  .distinction { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-block: 1px solid rgba(10,16,32,0.14); }
-  .dist { padding: var(--space-6) var(--space-5); display: grid; gap: 0.4rem; border-inline-start: 1px solid rgba(10,16,32,0.1); }
-  .dist:first-child { border-inline-start: 0; }
-  .dist-who { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #3a4657; }
-  .dist-sells { font-family: var(--font-display); font-size: var(--step-1); color: #0a1020; }
-  .dist--us { background: #0a1020; }
-  .dist--us .dist-who { color: var(--cyan); }
-  .dist--us .dist-sells { color: var(--ice); font-weight: 600; }
+  .erp { display: grid; gap: var(--space-7); align-items: center; }
+  @media (min-width: 1000px) { .erp { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
+  .erp-media :global(.visual) { border-radius: var(--radius-lg); }
+  .erp .lede { color: #3a4657; }
+  .erp-list { display: grid; gap: 0; margin: var(--space-6) 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .erp-list > div { padding: var(--space-4) var(--space-4) var(--space-4) 0; border-block-start: 1px solid rgba(10,16,32,0.14); }
+  .erp-list dt { font: 600 1rem/1.3 var(--font-display); color: #0a1020; margin-block-end: 0.3rem; }
+  .erp-list dd { margin: 0; font-size: 0.92rem; color: #3a4657; }
 
   /* Evidence */
   .ev-wrap { display: grid; gap: var(--space-7); }
@@ -291,6 +294,7 @@ const rest = industries.filter((i) => !featuredSlugs.includes(i.slug));
   .ev-list dt { font: 600 1.1rem/1.3 var(--font-display); }
   .ev-list dd { margin: 0; color: var(--silver); }
   .published { margin-block-start: var(--space-6); padding-block: var(--space-5); border-block: 1px solid var(--border); }
-  .published summary { cursor: pointer; font-family: var(--font-display); font-weight: 600; }
+  .pub-h { font-size: var(--step-1); margin: 0; }
+  .pub-note { margin-block-start: var(--space-4); font-size: 0.92rem; color: var(--text-muted); }
   .published ul { margin-block-start: var(--space-4); }
 </style>

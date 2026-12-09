@@ -1,6 +1,7 @@
 /**
- * Solutions pages: problem → approach → outcome → proof → CTA.
- * Proof items are placeholders until real, attributable evidence exists.
+ * Solutions pages: business challenges → the AXIQOR approach → operational advantages →
+ * evidence-driven assurance → connected platform intelligence → strategic value → CTA.
+ * Never publish ROI percentages, accuracy figures or customer metrics without documented evidence.
  */
 export type Solution = {
   slug: string;
@@ -11,7 +12,11 @@ export type Solution = {
   problem: { title: string; text: string; points: string[] };
   approach: { step: string; text: string }[];
   outcomes: string[];
+  /** Evidence-Driven Assurance: how the solution produces evidence (qualitative, no metrics). */
   proof: string[];
+  /** Strategic value statement. */
+  strategic: string;
+  image: { name: string; alt: string };
   families: string[];
   buyers: string[];
   cta: 'demo' | 'expert' | 'briefing';
@@ -49,9 +54,12 @@ export const solutions: Solution[] = [
       'Audit queries answered from the system, not from reconstruction.',
     ],
     proof: [
-      'Close-cycle time reduction from customer deployments. [EVIDENCE: TBD]',
-      'Independent review of depreciation reproducibility. [EVIDENCE: TBD]',
+      'Every depreciation run carries a result digest, so any figure can be recomputed and compared.',
+      'Every posting is balanced, attributable and linked to the decision that caused it.',
+      'Capitalization, impairment and derecognition decisions retain their approvals and documents.',
     ],
+    strategic: 'Finance leaders can stand behind the fixed-asset balance with the same confidence as cash, because every number can be reproduced from its inputs.',
+    image: { name: 'platform/capital-financial-ledger', alt: 'Open financial ledger, calculator, tablet displaying charts and compact server on a desk.' },
     families: ['capital', 'assurance', 'connect'],
     buyers: ['CFO', 'Financial controller', 'Group reporting'],
     cta: 'demo',
@@ -87,7 +95,13 @@ export const solutions: Solution[] = [
       'Photographic and location evidence for every confirmed asset.',
       'Coverage you can report by site, class and value.',
     ],
-    proof: ['Campaign coverage and cycle-time results from deployments. [EVIDENCE: TBD]', 'Visual identification accuracy study. [EVIDENCE: TBD]'],
+    proof: [
+      'Each confirmation records who verified the asset, where, when and how its identity was established.',
+      'Photographs, scans and nameplate reads are retained with the verification event.',
+      'Results are tied to a frozen baseline, so the count can be re-examined at any time.',
+    ],
+    strategic: 'Physical existence becomes a provable fact rather than an annual assumption, across every site in the estate.',
+    image: { name: 'platform/assurance-field-verification-kit', alt: 'Rugged tablet, handheld scanner, sealed transport case and industrial valve on a dark surface.' },
     families: ['assets', 'intelligence', 'spatial', 'assurance'],
     buyers: ['Asset management director', 'Internal audit', 'Operations director'],
     cta: 'demo',
@@ -119,7 +133,13 @@ export const solutions: Solution[] = [
       { step: 'Post the outcome', text: 'Approved resolutions flow to the subledger as balanced, attributable entries.' },
     ],
     outcomes: ['Every difference owned and resolved with evidence.', 'Value at risk visible while exceptions are open.', 'Adjustments to the books traceable to field evidence.'],
-    proof: ['Match-rate and exception-resolution metrics from deployments. [EVIDENCE: TBD]'],
+    proof: [
+      'Every match shows the evidence and confidence behind it.',
+      'Every exception carries an owner, a deadline and the evidence that resolved it.',
+      'Every adjustment to the books traces back to the field evidence that justified it.',
+    ],
+    strategic: 'The register, the field and the ledger tell one story, and the organization can show exactly how it got there.',
+    image: { name: 'platform/assets-tagged-precision-components', alt: 'Machined actuator-like component, rugged electronic module, metal identification tag and fasteners on a dark surface.' },
     families: ['assurance', 'intelligence', 'capital'],
     buyers: ['CFO', 'Financial controller', 'Internal audit'],
     cta: 'demo',
@@ -144,10 +164,16 @@ export const solutions: Solution[] = [
       { step: 'Assign custody', text: 'Named custodians for every asset, at person, team or third-party level.' },
       { step: 'Enforce separation of duties', text: 'Record, approve and post are separate rights. The platform enforces it.' },
       { step: 'Govern the lifecycle', text: 'Acquisition, transfer, revaluation and disposal follow approval routes.' },
-      { step: 'Govern identity', text: 'Enterprise Identity Governance: SSO, MFA and role-based access. [STATUS: TBD]' },
+      { step: 'Govern identity', text: 'Enterprise Identity Governance designed around single sign-on, multi-factor authentication and role-based access.' },
     ],
     outcomes: ['Named accountability for every asset.', 'Lifecycle decisions with approvals on record.', 'Access aligned to roles, reviewed on a schedule.'],
-    proof: ['Control design reviewed by an independent assurance provider. [EVIDENCE: TBD]'],
+    proof: [
+      'Custody, transfers and disposals are recorded with the approver and the evidence.',
+      'Separation of duties is enforced by the platform, not by policy documents.',
+      'Access rights are tied to roles and reviewed on a schedule, with the review retained.',
+    ],
+    strategic: 'Controlled asset custody and lifecycle governance that boards, regulators and auditors can examine for themselves.',
+    image: { name: 'industries/government-facility-inspection', alt: 'Facilities inspector in a hard hat using a tablet outside a contemporary government-style building.' },
     families: ['assets', 'trust', 'connect'],
     buyers: ['Chief risk officer', 'Financial controller', 'Asset management director'],
     cta: 'expert',
@@ -172,10 +198,16 @@ export const solutions: Solution[] = [
       { step: 'Record once', text: 'Every asset event is written to the Cryptographically Verifiable Evidence Chain.' },
       { step: 'Package by scope', text: 'Select assets, periods or campaigns. AXIQOR assembles the evidence package.' },
       { step: 'Prove integrity', text: 'Each package includes the checkpoint proofs needed to verify it independently.' },
-      { step: 'Share under control', text: 'Auditors receive read-only, time-bound access. [STATUS: TBD]' },
+      { step: 'Share under control', text: 'Auditors are designed to receive read-only, time-bound access to the evidence they need.' },
     ],
-    outcomes: ['Evidence produced on request, not assembled over weeks.', 'Integrity that the auditor can check independently.', 'Fewer follow-up requests per audit cycle. [EVIDENCE: TBD]'],
-    proof: ['Auditor feedback from pilot engagements. [EVIDENCE: TBD]', 'Independent review of evidence-chain verification. [EVIDENCE: TBD]'],
+    outcomes: ['Evidence produced on request, not assembled over weeks.', 'Integrity that the auditor can check independently.', 'Audit conversations that start from verified facts.'],
+    proof: [
+      'Every asset event is hash-linked to the one before it, so any alteration is detectable.',
+      'Each evidence package includes the checkpoint proofs needed to verify it outside AXIQOR.',
+      'Calculations, approvals and verification events are packaged together by scope.',
+    ],
+    strategic: 'Audit evidence becomes a by-product of daily operations, and its integrity no longer depends on trust in any single party.',
+    image: { name: 'platform/trust-enterprise-security-hardware', alt: 'Server chassis, expansion card, network transceiver and fiber-optic cable arranged on a dark surface.' },
     families: ['trust', 'assurance', 'capital'],
     buyers: ['Head of internal audit', 'CFO', 'External auditors'],
     cta: 'briefing',

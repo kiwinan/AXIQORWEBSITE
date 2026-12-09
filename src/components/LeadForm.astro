@@ -19,7 +19,7 @@ const roles = ['CFO / Finance leadership', 'Financial controller / Accounting', 
 const countries = ['Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Kuwait', 'Bahrain', 'Oman', 'Other — Middle East & Africa', 'Other — Europe', 'Other — Americas', 'Other — Asia-Pacific'];
 const sizes = ['Under 1,000 assets', '1,000–10,000', '10,000–100,000', '100,000–1,000,000', 'Over 1,000,000', 'Not sure'];
 ---
-<form class="form lead" method="post" action={endpoint || undefined} data-lead data-endpoint={endpoint} novalidate>
+<form class="form lead" method="post" action={endpoint || undefined} data-lead data-endpoint={endpoint} data-mailto={site.contact.salesEmail} novalidate>
   <div class="field">
     <label for="lf-intent">I would like to</label>
     <select id="lf-intent" name="intent" required>
@@ -82,7 +82,7 @@ const sizes = ['Under 1,000 assets', '1,000–10,000', '10,000–100,000', '100,
   </label>
   <div class="btn-row">
     <button type="submit" class="btn btn--primary">Submit request</button>
-    <span class="muted" style="font-size:0.82rem">A specialist responds within [TBD] business days.</span>
+    <span class="muted" style="font-size:0.82rem">An AXIQOR specialist will respond personally.</span>
   </div>
   <div class="form-msg" role="status" aria-live="polite" hidden data-msg></div>
 </form>
@@ -128,8 +128,13 @@ const sizes = ['Under 1,000 assets', '1,000–10,000', '10,000–100,000', '100,
       if (fd.get('company_website')) return; // bot
       const endpoint = form.dataset.endpoint;
       if (!endpoint) {
-        console.info('[AXIQOR] Lead form endpoint not configured. Payload:', Object.fromEntries(fd));
-        show('err', 'This form is not yet connected. Set PUBLIC_FORM_ENDPOINT and rebuild. (Payload logged to the console.)');
+        // No form endpoint configured (PUBLIC_FORM_ENDPOINT): hand the enquiry to the visitor's email app.
+        const skip = new Set(['company_website', 'page', 'referrer', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']);
+        const lines: string[] = [];
+        fd.forEach((v, k) => { if (!skip.has(k) && String(v).trim()) lines.push(`${k.replace(/_/g, ' ')}: ${v}`); });
+        const subject = `AXIQOR enquiry: ${fd.get('intent') || 'contact'}`;
+        show('ok', 'Your email app will open with your enquiry ready to send.');
+        location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
         return;
       }
       const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;

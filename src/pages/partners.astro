@@ -4,23 +4,25 @@ import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { partners as p } from '../data/company';
-import { fmt } from '../lib/format';
+import Visual from '../components/Visual.astro';
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Partners', href: '/partners/' }];
 ---
 <Base title={p.metaTitle} description={p.metaDescription} crumbs={crumbs}>
-  <PageHero crumbs={crumbs} eyebrow={p.hero.eyebrow} title={p.hero.title} sub={p.hero.sub} primary="partner" secondary="expert" />
+  <PageHero crumbs={crumbs} eyebrow={p.hero.eyebrow} title={p.hero.title} sub={p.hero.sub} primary="partner" secondary="expert">
+    <div slot="visual" class="hero-ph"><Visual name="industries/government-facility-inspection" alt="Facilities inspector in a hard hat using a tablet outside a contemporary government-style building." ratio="4/3" priority sizes="(min-width: 1000px) 40vw, 100vw" /></div>
+  </PageHero>
   <Section id="types" eyebrow="Partner types" title="Who we work with.">
     <div class="grid grid-3">
       {p.types.map((t) => (
         <div class="card reveal">
           <h3>{t.name}</h3>
           <p>{t.text}</p>
-          <ul class="ticks" style="margin-top:.75rem;font-size:.9rem">{t.offers.map((o) => <li set:html={fmt(o)} />)}</ul>
+          <ul class="ticks" style="margin-top:.75rem;font-size:.9rem">{t.offers.map((o) => <li>{o}</li>)}</ul>
         </div>
       ))}
     </div>
   </Section>
-  <Section id="tiers" tone="dark" eyebrow="Programme tiers" title="Registered. Certified. Strategic.">
+  <Section id="tiers" tone="dark" eyebrow="Programme tiers" title="Registered. Advanced. Strategic.">
     <div class="grid grid-3">
       {p.tiers.map((t, i) => (
         <div class="card tier reveal">
@@ -28,16 +30,17 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Partners', href: '/partn
           <h3>{t.name}</h3>
           <p>{t.text}</p>
           <h4 class="tier-h">Benefits</h4>
-          <ul class="ticks">{t.benefits.map((b) => <li set:html={fmt(b)} />)}</ul>
+          <ul class="ticks">{t.benefits.map((b) => <li>{b}</li>)}</ul>
           <h4 class="tier-h">Requirements</h4>
-          <ul class="ticks">{t.requirements.map((b) => <li set:html={fmt(b)} />)}</ul>
+          <ul class="ticks">{t.requirements.map((b) => <li>{b}</li>)}</ul>
         </div>
       ))}
     </div>
-    <p class="muted" style="margin-top:2rem;font-size:.85rem" set:html={fmt(p.note)} />
+    <p class="muted" style="margin-top:2rem;font-size:.85rem">{p.note}</p>
   </Section>
   <CtaBand title="Become an AXIQOR partner." sub="Tell us about your practice, your sectors and your delivery footprint in the GCC." primary="partner" secondary="expert" tertiary={null} />
 </Base>
 <style>
+  .hero-ph { border-radius: var(--radius-lg); overflow: hidden; }
   .tier-h { font: 600 0.8rem/1.25 var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--cyan); margin: 1.25rem 0 0.5rem; }
 </style>

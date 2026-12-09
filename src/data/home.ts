@@ -1,9 +1,8 @@
 /**
  * Homepage copy. Section order matches the homepage wireframe in docs/13-visual-ux.md.
- * Post-quantum wording rule: "Post-Quantum Ready Architecture" is approved for the hero category label only
- * (naela, 2026-12-09) and must always appear with categoryNote beside it. Elsewhere, describe an architecture
- * and a direction ("designed for the post-quantum era", "post-quantum security architecture, subject to validation").
- * Do not state that AXIQOR is post-quantum ready as a fact until validation evidence is published.
+ * Commercial messaging override (naela, 2026-12-09): no public status or validation language.
+ * Post-quantum: "Post-Quantum Ready" wording is approved. Never say "quantum-proof" or claim certification.
+ * The precise scope of implemented cryptography lives in the Trust Center.
  */
 export const home = {
   metaTitle: 'AXIQOR | Asset Intelligence & Assurance for the Post-Quantum Era',
@@ -11,9 +10,9 @@ export const home = {
     'AXIQOR unifies asset intelligence, financial assurance and cryptographic trust for high-value, sensitive enterprise assets and critical infrastructure.',
   hero: {
     eyebrow: 'Enterprise asset assurance for the post-quantum era',
-    category: ['Post-Quantum Ready Architecture', 'Enterprise Asset Intelligence & Assurance'],
+    category: ['Post-Quantum Ready', 'Enterprise Asset Intelligence & Assurance'],
     categoryNote:
-      'Post-Quantum Ready Architecture describes the design: cryptographic agility and a direction aligned to NIST FIPS 203 and FIPS 204. Implementation is subject to independent validation; current status is published in the Trust Center.',
+      'Post-Quantum Ready Architecture built around NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). Cryptographic standards are detailed in the Trust Center.',
     title: 'Secure the future of high-value assets.',
     sub: 'AXIQOR unifies asset intelligence, financial assurance and cryptographic trust for sensitive, high-value and mission-critical enterprise environments.',
     // Hero photograph. The directive's preferred concept (aerospace maintenance facility, aircraft, engineer
@@ -23,7 +22,7 @@ export const home = {
     proofLine: 'Beyond Asset Management. Engineering Enterprise Trust.',
   },
   strip: [
-    { label: 'Post-quantum security architecture', note: 'Subject to validation' },
+    { label: 'Post-Quantum Ready Architecture' },
     { label: 'Cryptographic evidence' },
     { label: 'Enterprise reconciliation' },
     { label: 'Sensitive asset protection' },
@@ -44,8 +43,8 @@ export const home = {
     eyebrow: 'Platform',
     title: 'Seven modules. One platform.',
     sub: 'One Digital Asset Passport, one evidence chain and one governance model beneath every module.',
-    statusNote: 'Module availability and validation status are published in the Trust Center.',
-    /** Module photographs from docs/image-manifest.json. intelligence is still to be supplied. */
+    statusNote: 'Every module shares one Digital Asset Passport, one evidence chain and one governance model.',
+    /** Module photographs from docs/image-manifest.json. */
     visuals: {
       intelligence: { name: 'platform/intelligence-visual-asset-inspection', alt: 'Machine-vision camera reading the identification nameplate of an industrial electric motor (illustrative nameplate).' },
       assets: { name: 'platform/assets-tagged-precision-components', alt: 'Machined actuator-like component, rugged electronic module, metal identification tag and fasteners on a dark surface.' },
@@ -59,22 +58,22 @@ export const home = {
   environments: {
     eyebrow: 'High-security environments',
     title: 'Built for organizations that cannot afford uncertainty.',
-    note: 'Sectors listed are the markets AXIQOR is built for. They do not indicate customers, sector accreditations or certifications.',
+    note: '',
   },
   pq: {
-    eyebrow: 'Post-quantum security architecture',
-    title: 'Built for the Post-Quantum Era.',
-    sub: 'Long-lived assets demand long-lived trust. AXIQOR is engineered to support cryptographic agility, verifiable asset evidence and the evolving security requirements of sensitive enterprise environments.',
+    eyebrow: 'Post-Quantum Ready Architecture',
+    title: 'Post-Quantum Ready by Design.',
+    sub: 'Long-Lived Assets. Long-Lived Trust. AXIQOR brings together cryptographic agility, verifiable asset evidence and security-focused architecture for enterprises managing sensitive and mission-critical assets.',
     image: { name: 'security/post-quantum-cryptography', alt: 'Macro view of a processor package on a circuit board, with a faint geometric lattice drawn over the die. Editorial image, not AXIQOR hardware.' },
-    imageNote: 'Editorial visual. Not AXIQOR hardware.',
+    imageNote: '',
     items: [
       { title: 'Cryptographic Agility', text: 'Designed so algorithms can be replaced as standards evolve, without re-architecting stored records.' },
       { title: 'Protected Evidence Integrity', text: 'Asset history is hash-linked and append-only, so an alteration is detectable.' },
       { title: 'Long-Term Record Trust', text: 'Asset records outlive the cryptography that protects them today. The architecture plans for that transition.' },
       { title: 'Sensitive Asset Governance', text: 'Custody, approvals and access for sensitive assets are recorded on the same evidence chain.' },
-      { title: 'Standards-Based Architecture', text: 'Direction aligned to NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA), rather than proprietary cryptography.' },
+      { title: 'Standards-Based Architecture', text: 'Built around NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA), not proprietary cryptography.' },
     ],
-    standards: 'Direction aligned to NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). Post-quantum security architecture, subject to validation. Validation results will be published in the Trust Center.',
+    standards: 'Engineered for the Post-Quantum Era: cryptographic agility, protected asset evidence and a standards-based security architecture built around NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA).',
   },
   truth: {
     eyebrow: 'The Asset Truth Architecture',
@@ -83,13 +82,13 @@ export const home = {
   },
   erp: {
     eyebrow: 'Enterprise Interoperability',
-    title: 'Keep your ERP. Add assurance.',
-    sub: 'AXIQOR complements SAP, Oracle and IFS as the assurance layer, or runs standalone. Connector status per platform: [STATUS: TBD]',
-    distinction: [
-      { who: 'ERP platforms', sells: 'resource control' },
-      { who: 'Asset management suites', sells: 'asset performance' },
-      { who: 'Industrial operations suites', sells: 'operational performance' },
-      { who: 'AXIQOR', sells: 'enterprise asset trust' },
+    title: 'Intelligence Across Your Enterprise Ecosystem.',
+    sub: 'Unify asset intelligence across your enterprise ecosystem. AXIQOR is designed to complement existing ERP, financial, operational and asset management environments through structured enterprise integration.',
+    points: [
+      { title: 'ERP and finance', text: 'Structured exchange with the general ledger, fixed-asset and procurement systems.' },
+      { title: 'Asset and operations', text: 'Maintenance, inventory and operational data reconciled to the register.' },
+      { title: 'Field capture', text: 'Mobile devices, scanners, cameras and label printers.' },
+      { title: 'Enterprise APIs', text: 'Asset, financial and evidence data available to the wider enterprise.' },
     ],
   },
   evidence: {
@@ -102,14 +101,15 @@ export const home = {
       { title: 'Balanced postings', text: 'Every financial effect is an attributable journal.' },
     ],
     published: {
-      title: 'Evidence we will publish',
+      title: 'Technical Documentation',
       items: [
-        'Independent penetration test summary. [EVIDENCE: TBD]',
-        'Post-quantum implementation review. [EVIDENCE: TBD]',
-        'ERP interoperability demonstrations. [EVIDENCE: TBD]',
-        'Performance benchmarks. [EVIDENCE: TBD]',
-        'Visual identification accuracy studies. [EVIDENCE: TBD]',
+        'Security architecture overview',
+        'Cryptographic standards and Post-Quantum Ready Architecture',
+        'Deployment and data residency options',
+        'Enterprise integration architecture',
+        'Visual asset intelligence and governed verification',
       ],
+      note: 'Available to qualified organizations through the enterprise technical briefing.',
     },
   },
   finalCta: {

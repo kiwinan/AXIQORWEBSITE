@@ -1,74 +1,70 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Section from '../components/Section.astro';
-import StatusBadge from '../components/StatusBadge.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Visual from '../components/Visual.astro';
 import { trust } from '../data/trust';
-import { statusMeaning } from '../data/types';
-import { fmt } from '../lib/format';
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Trust Center', href: '/trust-center/' }];
+const nav = [...trust.sections.map((s) => ({ id: s.id, title: s.title })), { id: 'documentation', title: trust.documentation.title }, { id: 'disclosure', title: trust.disclosure.title }];
 ---
 <Base title={trust.metaTitle} description={trust.metaDescription} crumbs={crumbs}>
-  <PageHero crumbs={crumbs} eyebrow={trust.hero.eyebrow} title={trust.hero.title} sub={trust.hero.sub} primary="briefing" secondary="expert" />
+  <PageHero crumbs={crumbs} eyebrow={trust.hero.eyebrow} title={trust.hero.title} sub={trust.hero.sub} primary="briefing" secondary="expert">
+    <div slot="visual" class="hero-ph"><Visual name={trust.hero.image.name} alt={trust.hero.image.alt} ratio="4/3" priority sizes="(min-width: 1000px) 42vw, 100vw" /></div>
+  </PageHero>
 
-  <section class="section section--tight section--alt">
+  <section class="section section--alt">
     <div class="wrap tc-layout">
       <nav class="tc-nav" aria-label="Trust Center sections">
         <p class="card-kicker">On this page</p>
-        <ul>
-          {trust.sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
-          <li><a href="#documents">Security documents</a></li>
-          <li><a href="#disclosure">Responsible disclosure</a></li>
-        </ul>
-        <div class="tc-key">
-          <p class="card-kicker">Status key</p>
-          {(['RELEASED', 'VALIDATED', 'FORTHCOMING', 'TBD'] as const).map((s) => <p><StatusBadge status={s} /><br /><small class="muted">{statusMeaning[s]}</small></p>)}
-        </div>
+        <ul>{nav.map((n) => <li><a href={`#${n.id}`}>{n.title}</a></li>)}</ul>
       </nav>
       <div class="tc-body">
         {trust.sections.map((s) => (
-          <section id={s.id} class="tc-sec" aria-labelledby={`${s.id}-h`}>
-            <h2 id={`${s.id}-h`}>{s.title}</h2>
-            <p class="muted">{s.intro}</p>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th scope="col">Item</th><th scope="col">Detail</th><th scope="col">Status</th></tr></thead>
-                <tbody>
-                  {s.rows.map((r) => (
-                    <tr><td>{r.item}</td><td set:html={fmt(r.detail)} /><td><StatusBadge status={r.status} /></td></tr>
-                  ))}
-                </tbody>
-              </table>
+          <section id={s.id} class:list={['tc-sec', { 'tc-sec--img': s.image }]} aria-labelledby={`${s.id}-h`}>
+            <div>
+              <h2 id={`${s.id}-h`}>{s.title}</h2>
+              <p class="tc-intro">{s.intro}</p>
+              <dl class="tc-items">
+                {s.items.map((it) => <div class="reveal"><dt>{it.title}</dt><dd>{it.text}</dd></div>)}
+              </dl>
             </div>
+            {s.image && <div class="tc-media reveal"><Visual name={s.image.name} alt={s.image.alt} ratio="4/3" sizes="(min-width: 1200px) 30vw, 100vw" /></div>}
           </section>
         ))}
-        <section id="documents" class="tc-sec">
-          <h2>Security documents</h2>
-          <p class="muted">Available to qualified prospects and customers on request.</p>
-          <ul class="ticks">{trust.documents.map((d) => <li set:html={fmt(d)} />)}</ul>
-          <p style="margin-top:1.5rem"><a class="btn btn--secondary" href="/contact/?intent=briefing&topic=Security%20documents">Request security documents</a></p>
+        <section id="documentation" class="tc-sec" aria-labelledby="documentation-h">
+          <div>
+            <h2 id="documentation-h">{trust.documentation.title}</h2>
+            <p class="tc-intro">{trust.documentation.text}</p>
+            <p><a class="btn btn--secondary" href="/contact/?intent=briefing&topic=Security%20documentation">Request Technical Briefing</a></p>
+          </div>
         </section>
-        <section id="disclosure" class="tc-sec">
-          <h2>{trust.disclosure.title}</h2>
-          <p>{trust.disclosure.text}</p>
-          <ul class="ticks">{trust.disclosure.points.map((p) => <li set:html={fmt(p)} />)}</ul>
+        <section id="disclosure" class="tc-sec" aria-labelledby="disclosure-h">
+          <div>
+            <h2 id="disclosure-h">{trust.disclosure.title}</h2>
+            <p class="tc-intro">{trust.disclosure.text}</p>
+            <ul class="ticks">{trust.disclosure.points.map((p) => <li>{p}</li>)}</ul>
+          </div>
         </section>
       </div>
     </div>
   </section>
-  <CtaBand title="Bring your security team." sub="A technical briefing on architecture, deployment, data residency and our cryptographic roadmap." primary="briefing" secondary="expert" tertiary={null} />
+  <CtaBand title="Bring your security team." sub="A technical briefing on security architecture, deployment, data residency and Post-Quantum Ready cryptography." primary="briefing" secondary="expert" tertiary={null} />
 </Base>
 <style>
+  .hero-ph { border-radius: var(--radius-lg); overflow: hidden; }
   .tc-layout { display: grid; gap: var(--space-7); }
-  @media (min-width: 1000px) { .tc-layout { grid-template-columns: 240px 1fr; } .tc-nav { position: sticky; inset-block-start: 120px; align-self: start; } }
-  .tc-nav ul { list-style: none; padding: 0; margin: 0 0 var(--space-6); display: grid; gap: 0.5rem; font-size: 0.9rem; }
+  @media (min-width: 1000px) { .tc-layout { grid-template-columns: 220px minmax(0, 1fr); } .tc-nav { position: sticky; inset-block-start: 128px; align-self: start; } }
+  .tc-nav ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; font-size: 0.9rem; }
   .tc-nav a { text-decoration: none; color: var(--text-muted); }
   .tc-nav a:hover { color: var(--text); }
-  .tc-key p { margin-block-end: 0.75rem; }
-  .tc-sec { padding-block: var(--space-6); border-block-start: 1px solid var(--border); }
+  .tc-sec { padding-block: var(--space-7); border-block-start: 1px solid var(--border); display: grid; gap: var(--space-6); }
   .tc-sec:first-child { border: 0; padding-block-start: 0; }
+  @media (min-width: 1200px) { .tc-sec--img { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; } }
   .tc-sec h2 { font-size: var(--step-2); }
-  .tc-body table { background: var(--panel); }
-  .tc-body td:last-child { inline-size: 1%; white-space: nowrap; }
+  .tc-intro { color: var(--text-muted); max-inline-size: 62ch; }
+  .tc-items { display: grid; gap: 0; margin: var(--space-5) 0 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .tc-items > div { padding: var(--space-4) var(--space-4) var(--space-4) 0; border-block-start: 1px solid var(--border); }
+  .tc-items dt { font: 600 1rem/1.3 var(--font-display); margin-block-end: 0.3rem; }
+  .tc-items dd { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
+  .tc-media :global(.visual) { border-radius: var(--radius-lg); }
 </style>

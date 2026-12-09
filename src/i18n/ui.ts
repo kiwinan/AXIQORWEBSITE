@@ -9,11 +9,10 @@ export const ui = {
     menu: 'Menu',
     close: 'Close',
     breadcrumb: 'Breadcrumb',
-    statusKey: 'How to read status labels',
-    relatedFamilies: 'Relevant product families',
-    buyers: 'Who it is for',
-    replaces: 'Replaces',
-    enables: 'Enables',
+    relatedFamilies: 'AXIQOR modules',
+    buyers: 'Designed for',
+    replaces: 'Operational advantage',
+    enables: 'Enterprise value',
   },
 } as const;
 

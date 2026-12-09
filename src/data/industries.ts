@@ -1,7 +1,7 @@
 /**
  * Industry pages. Ordered by GCC priority.
  * Regulatory references describe pressure on the buyer. They are not claims that AXIQOR holds certification
- * against, or compliant with, any framework. Mapping documents are [EVIDENCE: TBD].
+ * against, or compliant with, any framework. Mapping documents are.
  */
 export type UseCase = { title: string; problem: string; approach: string; outcome: string };
 export type Industry = {
@@ -16,7 +16,7 @@ export type Industry = {
   imageReplacement?: string;
   /** One-line value statement shown on industry cards. */
   cardLine: string;
-  /** True for sectors AXIQOR targets but has not yet published sector material for. Shows a scope note. */
+  /** Internal record only (never rendered): sector added as a target market without published sector material. */
   targetSector?: boolean;
   buyers: string[];
   heroTitle: string;
@@ -75,7 +75,7 @@ const all: Industry[] = [
         title: 'Network-to-ledger reconciliation',
         problem: 'Network inventory, field records and the fixed-asset register disagree by site.',
         approach: 'AXIQOR matches the three sources at serial level, using field photographs and nameplate reads as tie-breaking evidence.',
-        outcome: 'A site-by-site exception list with value at risk, owners and evidence. [EVIDENCE: TBD]',
+        outcome: 'A site-by-site exception list with value at risk, owners and evidence.',
       },
       {
         title: 'Tower and infrastructure carve-out',
@@ -147,13 +147,13 @@ const all: Industry[] = [
         title: 'Technology asset custody and disposal',
         problem: 'Devices holding customer data change hands without a continuous custody record.',
         approach: 'Digital Asset Passports record each custodian, transfer and disposal step on the evidence chain.',
-        outcome: 'An unbroken custody chain from acquisition to evidenced disposal. [EVIDENCE: TBD]',
+        outcome: 'An unbroken custody chain from acquisition to evidenced disposal.',
       },
       {
         title: 'Cryptographic asset governance',
         problem: 'Security hardware and record integrity are governed in separate places, if at all.',
         approach: 'AXIQOR registers security hardware as governed assets and protects asset records with verifiable integrity.',
-        outcome: 'A governed inventory that supports post-quantum migration planning. [STATUS: TBD]',
+        outcome: 'A governed inventory that supports post-quantum migration planning.',
       },
     ],
     values: [
@@ -220,7 +220,7 @@ const all: Industry[] = [
         title: 'Audit-ready evidence packages',
         problem: 'Audit requests consume weeks of manual preparation.',
         approach: 'AXIQOR Assurance issues evidence packages with verification events, photographs and integrity proofs.',
-        outcome: 'Faster responses to audit queries, with evidence the auditor can verify. [EVIDENCE: TBD]',
+        outcome: 'Faster responses to audit queries, with evidence the auditor can verify.',
       },
     ],
     values: [
@@ -239,9 +239,8 @@ const all: Industry[] = [
     name: 'Energy & Utilities',
     short: 'Energy & Utilities',
     navDesc: 'Generation, networks, plants, linear assets',
-    image: 'industries/renewable-energy-solar-farm',
-    imageAlt: "Utility-scale solar farm in a desert, with rows of photovoltaic panels and grey inverter cabinets on a concrete pad.",
-    // Previous provisional image: industries/utility-electrical-component (kept in public/images, unused).
+    image: 'industries/utility-electrical-component',
+    imageAlt: "Electrical component with a ribbed insulator and pressure gauge, with power infrastructure and wind turbines in the background.",
     imageReplacement: 'industries/energy-power-substation',
     cardLine: 'Dispersed grid and generation assets located, verified and depreciated correctly.',
     buyers: ['COO', 'CFO', 'Asset management director'],
@@ -276,7 +275,7 @@ const all: Industry[] = [
         title: 'Maintenance-to-ledger component reconciliation',
         problem: 'Replaced components remain on the books.',
         approach: 'AXIQOR Connect reads maintenance events. AXIQOR Assurance raises derecognition exceptions at component level.',
-        outcome: 'A component-accurate register and depreciation that reflects the plant as it stands. [STATUS: TBD]',
+        outcome: 'A component-accurate register and depreciation that reflects the plant as it stands.',
       },
       {
         title: 'Asset base evidence',
@@ -414,7 +413,7 @@ const all: Industry[] = [
         title: 'Ownership and warranty clarity',
         problem: 'Owned, leased and vendor-placed devices are hard to tell apart.',
         approach: 'Digital Asset Passports record ownership basis, warranty and service contract for each device.',
-        outcome: 'Correct capitalization, fewer missed warranty claims. [EVIDENCE: TBD]',
+        outcome: 'Correct capitalization, fewer missed warranty claims.',
       },
       {
         title: 'Transfer to new operating entities',
@@ -481,7 +480,7 @@ const all: Industry[] = [
         title: 'Concession asset registers',
         problem: 'Grantor and operator each keep partial records of the same assets.',
         approach: 'Shared Digital Asset Passports with role-based views and an evidence chain both parties can verify.',
-        outcome: 'One agreed register across the concession. [STATUS: TBD]',
+        outcome: 'One agreed register across the concession.',
       },
       {
         title: 'Rotables and spares verification',
@@ -544,7 +543,7 @@ const all: Industry[] = [
         title: 'Custody chain for controlled equipment',
         problem: 'Controlled items change hands between depots, contractors and repair facilities without a single verifiable record.',
         approach: 'Digital Asset Passports record each custodian and transfer on the evidence chain, with verification at receipt.',
-        outcome: 'A custody history that can be checked independently. [STATUS: TBD]',
+        outcome: 'A custody history that can be checked independently.',
       },
       {
         title: 'Contractor-held property',
@@ -611,7 +610,7 @@ const all: Industry[] = [
         title: 'Maintenance-to-ledger reconciliation',
         problem: 'Equipment tags in the maintenance system do not map cleanly to capitalized assets.',
         approach: 'AXIQOR matches tags, serials and cost records and raises exceptions with field evidence.',
-        outcome: 'A mapped hierarchy between the plant and the books. [EVIDENCE: TBD]',
+        outcome: 'A mapped hierarchy between the plant and the books.',
       },
       {
         title: 'Turnaround and project capitalization',
@@ -678,7 +677,7 @@ const all: Industry[] = [
         title: 'Hardware inventory reconciliation',
         problem: 'Discovery data, the CMDB and the fixed-asset register disagree on what exists.',
         approach: 'AXIQOR reconciles the three sources and verifies the differences physically.',
-        outcome: 'One inventory of hardware, connected or not. [EVIDENCE: TBD]',
+        outcome: 'One inventory of hardware, connected or not.',
       },
       {
         title: 'Data-bearing device disposal',
@@ -690,7 +689,7 @@ const all: Industry[] = [
         title: 'Cryptographic hardware inventory',
         problem: 'Security modules and appliances are tracked in separate spreadsheets, if at all.',
         approach: 'Cryptographic hardware is registered with location, custodian and lifecycle state.',
-        outcome: 'An inventory that supports cryptographic transition planning. [STATUS: TBD]',
+        outcome: 'An inventory that supports cryptographic transition planning.',
       },
     ],
     values: [
@@ -745,7 +744,7 @@ const all: Industry[] = [
         title: 'Mobile equipment verification',
         problem: 'Handling equipment and vehicles are recorded at one site and found at another.',
         approach: 'Periodic verification with location and visual evidence updates each Digital Asset Passport.',
-        outcome: 'A register that follows the equipment. [EVIDENCE: TBD]',
+        outcome: 'A register that follows the equipment.',
       },
       {
         title: 'Infrastructure handover',
@@ -757,7 +756,7 @@ const all: Industry[] = [
         title: 'Concession asset registers',
         problem: 'Grantor and operator each keep partial records of the same assets.',
         approach: 'Shared Digital Asset Passports with role-based views and an evidence chain both parties can verify.',
-        outcome: 'One agreed register across the concession. [STATUS: TBD]',
+        outcome: 'One agreed register across the concession.',
       },
     ],
     values: [
@@ -770,6 +769,72 @@ const all: Industry[] = [
     metaDescription:
       'Verify mobile equipment, validate infrastructure handovers and agree concession registers across ports, rail and logistics networks.',
     keywords: ['port asset management', 'rail asset register', 'fleet asset verification', 'logistics asset tracking', 'concession asset register'],
+  },
+  {
+    slug: 'renewable-energy-solar',
+    name: 'Renewable Energy & Solar',
+    short: 'Renewable Energy & Solar',
+    navDesc: 'Solar parks, inverters, trackers, storage',
+    image: 'industries/renewable-energy-solar-farm',
+    imageAlt: "Utility-scale solar farm in a desert, with rows of photovoltaic panels and grey inverter cabinets on a concrete pad.",
+    cardLine: 'Every panel string, inverter and battery accounted for across the portfolio.',
+    buyers: ['Asset manager', 'CFO', 'Head of operations'],
+    heroTitle: 'Gigawatt portfolios. Asset-level certainty.',
+    heroSub:
+      'Solar and storage portfolios are built from hundreds of thousands of serialised components spread across remote sites. AXIQOR gives every one of them an identity, a location, a value and a verifiable history.',
+    problemTitle: 'Components are replaced in the field faster than the register can follow.',
+    problem:
+      'Panels, inverters, trackers and batteries are swapped under warranty, repowered and relocated across a portfolio. Each change affects component value, warranty position and the financial model behind the project. When records lag the field, lenders, auditors and acquirers see the gap first.',
+    realities: [
+      'Hundreds of thousands of serialised modules, strings, combiner boxes and inverters per site.',
+      'Remote desert and rural sites with harsh conditions and limited on-site staff.',
+      'Warranty replacements, repowering and storage additions that change the asset base over time.',
+      'Projects owned through special-purpose vehicles, with lender and investor reporting obligations.',
+    ],
+    pressures: [
+      {
+        title: 'Project finance and investors',
+        text: 'Lenders, tax-equity investors and acquirers test the asset base at component level before they commit capital.',
+      },
+      {
+        title: 'Component accounting',
+        text: 'Inverters, batteries and trackers have different useful lives from the modules they serve, and must be depreciated accordingly.',
+      },
+      {
+        title: 'Critical infrastructure security',
+        text: 'Generation assets connected to the grid fall within national cybersecurity expectations for asset inventory and record integrity.',
+      },
+    ],
+    useCases: [
+      {
+        title: 'Portfolio-wide component register',
+        problem: 'Serial numbers for modules, inverters and batteries sit in commissioning files, not in the register.',
+        approach: 'AXIQOR Intelligence reads nameplates and labels in the field. Each component receives a Digital Asset Passport linked to its site, string and project.',
+        outcome: 'A component-level register for every site, with photographic evidence behind each record.',
+      },
+      {
+        title: 'Warranty and replacement control',
+        problem: 'Replaced components stay on the books and warranty claims are missed.',
+        approach: 'Replacements are recorded as custody events. AXIQOR Assurance raises derecognition and warranty exceptions with the supporting evidence.',
+        outcome: 'Accurate component values and a clear view of warranty position across the fleet.',
+      },
+      {
+        title: 'Transaction-ready asset base',
+        problem: 'A refinancing or portfolio sale needs a defensible, valued asset base quickly.',
+        approach: 'Scoped verification campaigns confirm existence, location and condition, then AXIQOR Capital reconciles values to the books.',
+        outcome: 'An evidenced asset base that lenders, buyers and auditors can test for themselves.',
+      },
+    ],
+    values: [
+      { buyer: 'Asset manager', statement: 'Every component on every site, identified and located.' },
+      { buyer: 'CFO', statement: 'Component values and depreciation that match the portfolio as it stands.' },
+      { buyer: 'Head of operations', statement: 'Replacements and warranty claims that never fall through the gaps.' },
+    ],
+    suites: ['intelligence', 'assets', 'spatial', 'capital', 'assurance'],
+    metaTitle: 'Renewable Energy & Solar Asset Intelligence | AXIQOR',
+    metaDescription:
+      'Component-level registers, warranty control and transaction-ready asset evidence for solar and storage portfolios.',
+    keywords: ['solar asset management', 'renewable energy asset register', 'solar component tracking', 'inverter warranty management', 'solar portfolio due diligence'],
   },
   {
     slug: 'space-satellite',
@@ -812,19 +877,19 @@ const all: Industry[] = [
         title: 'Ground segment verification',
         problem: 'Ground station equipment is spread across remote sites with few on-site staff.',
         approach: 'Scoped verification campaigns with visual identification build passports for ground equipment.',
-        outcome: 'A verified ground segment register. [EVIDENCE: TBD]',
+        outcome: 'A verified ground segment register.',
       },
       {
         title: 'Orbital asset records',
         problem: 'Satellite value and status depend on documents held across engineering, finance and operations.',
         approach: 'A Digital Asset Passport links build, launch and operational evidence to the financial record.',
-        outcome: 'One evidenced record per spacecraft. [STATUS: TBD]',
+        outcome: 'One evidenced record per spacecraft.',
       },
       {
         title: 'Long-term record integrity',
         problem: 'Asset records must remain verifiable over service lives measured in decades.',
         approach: 'Hash-linked evidence with a cryptographic design intended to support algorithm transition.',
-        outcome: 'Records designed to stay verifiable as cryptography evolves. [STATUS: TBD]',
+        outcome: 'Records designed to stay verifiable as cryptography evolves.',
       },
     ],
     values: [
@@ -843,7 +908,7 @@ const all: Industry[] = [
 /** Display order for cards and navigation. */
 const ORDER = [
   'banking-financial-services', 'telecommunications', 'transportation-aviation', 'aerospace-defense',
-  'government-public-sector', 'energy-utilities', 'oil-gas-petrochemicals', 'digital-infrastructure',
+  'government-public-sector', 'energy-utilities', 'oil-gas-petrochemicals', 'renewable-energy-solar', 'digital-infrastructure',
   'manufacturing-industrial', 'healthcare-life-sciences', 'transportation-logistics',
 ];
 // Deferred by naela (2026-12-09): 'space-satellite' stays in `all` but is not published as a route

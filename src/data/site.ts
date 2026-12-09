@@ -52,7 +52,7 @@ export const site = {
    */
   formEndpoint: (import.meta.env?.PUBLIC_FORM_ENDPOINT as string | undefined) || '',
   /** When true, [STATUS: TBD] / [EVIDENCE: TBD] markers are highlighted on the page. */
-  highlightPlaceholders: true,
+  highlightPlaceholders: false,
 };
 
 export const ctas = {
@@ -75,7 +75,7 @@ export const mainNav: NavGroup[] = [
   {
     label: 'Platform',
     href: '/platform/',
-    intro: 'Seven product families. One platform for asset truth.',
+    intro: 'Seven integrated modules. One platform for asset truth.',
     items: [
       { label: 'Platform overview', href: '/platform/', desc: 'The Asset Truth Architecture' },
       ...families.map((f) => ({ label: f.name, href: `/platform/${f.slug}/`, desc: f.category })),

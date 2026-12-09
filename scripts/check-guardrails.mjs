@@ -15,8 +15,9 @@ const BANNED = ['bank-grade', 'military-grade', 'unhackable', 'unbreakable', 'di
 // Prohibited claims unless clearly negated on the same line.
 const CLAIMS = [
   { re: /\bblockchain\b/i, ok: /(not a blockchain|not blockchain|isn['’]t a blockchain|is not a blockchain|never call|Is this blockchain|does not depend on one|why this is not|floating blockchain cubes)/i, msg: 'Do not describe the evidence chain as a blockchain.' },
-  { re: /quantum[- ](safe|proof|resistant|secure)\b/i, ok: /(never say|not .*quantum[- ](safe|proof)|do not describe|not claim|Are you quantum|we don['’]t say|we do not say|“quantum-safe”|"quantum-safe")/i, msg: 'Say "post-quantum security architecture, subject to validation".' },
-  { re: /post[- ]quantum[- ](ready|secure|protected|proof)\b/i, ok: /(subject to validation|Do not state|not .*as a fact|designed for post-quantum readiness|post-quantum readiness planning|"Post-Quantum Ready|“Post-Quantum Ready|softened)/i, okCase: /Post-Quantum Ready Architecture/, msg: 'Qualify post-quantum wording: "post-quantum security architecture, subject to validation" or "designed for the post-quantum era".' },
+  { re: /quantum[- ](safe|proof|resistant|secure)\b/i, ok: /(never say|not .*quantum[- ](safe|proof)|do not describe|not claim|Are you quantum|we don['’]t say|we do not say|“quantum-safe”|"quantum-safe"|Never say)/i, msg: 'Use "Post-Quantum Ready Architecture". Never "quantum-safe" or "quantum-proof".' },
+  // "Post-Quantum Ready" is approved commercial wording (naela, 2026-12-09). Block only stronger claims.
+  { re: /post[- ]quantum[- ](secure|protected|proof|certified)\b/i, ok: /(never|do not)/i, msg: 'Use "Post-Quantum Ready". Do not claim post-quantum security as certified or proven.' },
   { re: /\b(certified|accredited)\b/i, ok: /(not (currently )?(certified|claimed)|certification(s)? we do not hold|Certified practitioners|Everything in Certified|Certified'|name: 'Certified'|Implementation certification|Certified tier|Registered\. Certified|certificate|not claims of certification|claims of certification)/i, msg: 'Certification claims need evidence.' },
 ];
 // Files that legitimately quote banned terms (this script, the style guide).

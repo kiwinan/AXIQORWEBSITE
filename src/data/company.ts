@@ -1,5 +1,6 @@
 /** Partners, Resources and Company copy. */
 import type { Status } from './types';
+// Resource `status` is an internal record (publication state). It is never rendered publicly.
 
 export const partners = {
   metaTitle: 'Partners | Integrators, Consultancies & Audit Firms | AXIQOR',
@@ -13,8 +14,8 @@ export const partners = {
   types: [
     {
       name: 'ERP and systems integrators',
-      text: 'Connect AXIQOR to SAP, Oracle, IFS and other systems of record. Own the integration and data migration workstreams.',
-      offers: ['Integration accelerators and API documentation. [STATUS: TBD]', 'Sandbox environments for build and test. [STATUS: TBD]'],
+      text: 'Connect AXIQOR to ERP, financial and asset management systems of record. Own the integration and data migration workstreams.',
+      offers: ['Integration architecture and API documentation.', 'Build and test environments for partner teams.'],
     },
     {
       name: 'Management consultancies',
@@ -24,7 +25,7 @@ export const partners = {
     {
       name: 'Audit and assurance firms',
       text: 'Use AXIQOR evidence packages in assurance engagements. Advisory teams may also recommend AXIQOR to non-audit clients.',
-      offers: ['Evidence verification tooling for engagement teams. [STATUS: TBD]', 'Independence rules respected: no implementation for audit clients.'],
+      offers: ['Evidence verification guidance for engagement teams.', 'Independence rules respected: no implementation for audit clients.'],
     },
     {
       name: 'Implementation and field services partners',
@@ -34,7 +35,7 @@ export const partners = {
     {
       name: 'Technology alliances',
       text: 'Cloud providers, hardware vendors and identity platforms that extend AXIQOR deployments.',
-      offers: ['Joint reference architectures. [STATUS: TBD]'],
+      offers: ['Joint reference architectures.'],
     },
   ],
   tiers: [
@@ -45,19 +46,19 @@ export const partners = {
       requirements: ['Signed partner agreement', 'One trained practitioner'],
     },
     {
-      name: 'Certified',
+      name: 'Advanced',
       text: 'For firms delivering AXIQOR projects.',
-      benefits: ['Everything in Registered', 'Implementation certification', 'Joint go-to-market planning', 'Lead sharing in agreed sectors'],
-      requirements: ['Certified practitioners: [TBD]', 'Completed reference implementation: [TBD]'],
+      benefits: ['Everything in Registered', 'Implementation training programme', 'Joint go-to-market planning', 'Lead sharing in agreed sectors'],
+      requirements: ['Trained delivery practitioners', 'A completed reference implementation'],
     },
     {
       name: 'Strategic',
       text: 'For firms leading programmes at national or regional scale.',
-      benefits: ['Everything in Certified', 'Dedicated partner team', 'Roadmap input', 'Co-investment in sector solutions'],
-      requirements: ['Strategic plan agreed with AXIQOR', 'Delivery capacity in the GCC: [TBD]'],
+      benefits: ['Everything in Advanced', 'Dedicated partner team', 'Product input', 'Co-investment in sector solutions'],
+      requirements: ['Strategic plan agreed with AXIQOR', 'Regional delivery capacity'],
     },
   ],
-  note: 'Partner programme terms, criteria and benefits are indicative. Final terms: [TBD]. AXIQOR does not currently list named partners. [EVIDENCE: TBD]',
+  note: 'Programme terms, criteria and benefits are shared with prospective partners during onboarding.',
 };
 
 export type Resource = { title: string; type: string; text: string; audience: string; status: Status; topic: string };
@@ -69,14 +70,14 @@ export const resources = {
   hero: {
     eyebrow: 'Resources',
     title: 'Read the thinking behind the platform.',
-    sub: 'Papers for finance, technology, security and audit leaders. Request any title and we will send it when it is published.',
+    sub: 'Papers for finance, technology, security and audit leaders. Request any title and our team will follow up with you.',
   },
   items: [
     { title: 'The Asset Truth Architecture', type: 'White paper', text: 'Six dimensions that must agree before an asset record can be trusted, and how to measure them.', audience: 'CFO, COO, audit', status: 'TBD', topic: 'Strategy' },
     { title: 'Reproducible Depreciation', type: 'Technical brief', text: 'Versioned methods, pinned inputs and result digests: making the fixed-asset charge provable.', audience: 'Financial controller, auditors', status: 'TBD', topic: 'Finance' },
     { title: 'Hash-Linked Evidence Chains for Asset Records', type: 'Technical brief', text: 'How append-only, hash-linked records give auditors independent proof of integrity. And why this is not a blockchain.', audience: 'CISO, audit', status: 'TBD', topic: 'Security' },
-    { title: 'A Practical Path to ML-KEM and ML-DSA', type: 'Position paper', text: 'Post-quantum readiness for long-lived enterprise records, without overclaiming.', audience: 'CISO, CIO', status: 'TBD', topic: 'Security' },
-    { title: 'Keep Your ERP, Add Assurance', type: 'Reference architecture', text: 'How an assurance layer sits beside SAP, Oracle and IFS without changing the system of record.', audience: 'CIO, enterprise architects', status: 'TBD', topic: 'Integration' },
+    { title: 'Post-Quantum Ready by Design', type: 'Position paper', text: 'ML-KEM, ML-DSA and cryptographic agility for long-lived enterprise asset records.', audience: 'CISO, CIO', status: 'TBD', topic: 'Security' },
+    { title: 'Intelligence Across Your Enterprise Ecosystem', type: 'Reference architecture', text: 'How an assurance layer complements ERP, financial and asset management environments without changing the system of record.', audience: 'CIO, enterprise architects', status: 'TBD', topic: 'Integration' },
     { title: 'Running a Physical Asset Assurance Campaign', type: 'Playbook', text: 'Scope, baseline, field evidence, exceptions and close-out for distributed estates.', audience: 'Asset directors, operations', status: 'TBD', topic: 'Operations' },
     { title: 'Reconciling the Network to the Ledger', type: 'Sector brief: Telecom', text: 'Where telecom asset records diverge, and how to close the gap before a carve-out.', audience: 'Telecom CFO, CTO', status: 'TBD', topic: 'Industry' },
     { title: 'Public Asset Registers for Accrual Accounting', type: 'Sector brief: Public sector', text: 'Building complete, valued and evidenced opening balances.', audience: 'Ministry finance, asset authorities', status: 'TBD', topic: 'Industry' },
@@ -103,9 +104,9 @@ export const company = {
     paragraphs: [
       'Most asset software is built to record. Very little is built to prove. Registers drift from reality. Calculations cannot be reproduced. Audit trails can be edited by the people they are meant to hold accountable.',
       'AXIQOR began with a different question: what would it take for a CFO, an auditor and a regulator to accept an asset record without re-performing the work behind it? The answer shaped the architecture. Deterministic mathematics. Fixed baselines. Hash-linked evidence. Cryptography designed to evolve.',
-      'We hold ourselves to the same standard. We label every capability with its status, and we publish evidence when it exists. Not before.',
+      'We hold ourselves to the same standard. Every result AXIQOR produces can be traced to its evidence, and every claim we make about the platform can be examined in a technical briefing.',
     ],
-    founding: 'Founded: [EVIDENCE: TBD]. Headquarters: [TBD].',
+    founding: 'Headquartered in Wyoming, USA.',
   },
   principles: [
     { title: 'Evidence before claims', text: 'If we cannot show it, we do not say it.' },
@@ -122,12 +123,11 @@ export const company = {
   ],
   gcc: {
     title: 'Committed to Saudi Arabia and the GCC',
-    text: 'Our first markets are the Kingdom of Saudi Arabia and the wider GCC, where national transformation programmes, accrual reform and critical infrastructure investment raise the bar for asset accountability.',
+    text: 'National transformation programmes, accrual reform and critical infrastructure investment across the Kingdom of Saudi Arabia and the GCC raise the bar for asset accountability. AXIQOR is built for that standard.',
     points: [
-      'In-Kingdom data residency and sovereign deployment options. [STATUS: TBD]',
-      'Arabic-language interface and documentation. [STATUS: TBD]',
-      'Regional delivery through local implementation partners. [STATUS: TBD]',
-      'Regional presence: [GCC OFFICE: TBD]',
+      'Deployment architecture designed for in-Kingdom data residency and sovereign hosting.',
+      'Designed for Arabic-language and right-to-left use.',
+      'Regional delivery alongside local implementation partners.',
     ],
   },
 };

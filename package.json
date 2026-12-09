@@ -4,7 +4,8 @@
   "description": "AXIQOR marketing and sales website (Astro, static).",
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run check && astro build && node scripts/check-seo.mjs",
+    "build": "npm run check && astro build && node scripts/check-seo.mjs && node scripts/check-public-content.mjs",
+    "check:public": "node scripts/check-public-content.mjs",
     "preview": "astro preview",
     "check": "node scripts/check-guardrails.mjs",
     "report:placeholders": "node scripts/check-guardrails.mjs --placeholders",

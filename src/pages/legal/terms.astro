@@ -1,13 +1,26 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
+// Website legal notice. Reviewed text from legal counsel replaces this before public launch.
 ---
 <Base title="Terms of use | AXIQOR" description="Terms of use for the AXIQOR website, operated by Allure Essence LLC." noindex>
   <section class="section">
-    <div class="wrap" style="max-inline-size:46rem">
+    <div class="wrap legal" style="max-inline-size:46rem">
       <p class="eyebrow">Legal</p>
       <h1 style="font-size:var(--step-3)">Terms of use</h1>
-      <p><span class="tbd">[LEGAL TEXT: TBD]</span> This page must be completed by legal counsel before launch, covering {site.legalEntity}, applicable law (including the Saudi Personal Data Protection Law where relevant), and the lead form's processing purposes.</p>
+      <p>This website is operated by {site.legalEntity}. By using it, you agree to these terms.</p>
+      <h2>Information on this site</h2>
+      <p>Content on this website is provided for general information about AXIQOR. It does not form part of any contract. Product capabilities, deployment options and commercial terms are confirmed in writing for each customer.</p>
+      <h2>Intellectual property</h2>
+      <p>AXIQOR, the AXIQOR logo and the content of this website are the property of {site.legalEntity}. You may not reproduce them without permission, except for personal, non-commercial reference.</p>
+      <h2>Liability</h2>
+      <p>To the extent permitted by law, {site.legalEntity} is not liable for any loss arising from use of, or reliance on, this website.</p>
+      <h2>Contact</h2>
+      <p>Questions about these terms: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
     </div>
   </section>
 </Base>
+<style>
+  .legal h2 { font-size: var(--step-1); margin-block: var(--space-6) var(--space-3); }
+  .legal p, .legal li { color: var(--text-muted); }
+</style>

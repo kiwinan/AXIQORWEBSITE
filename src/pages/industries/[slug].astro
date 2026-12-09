@@ -3,11 +3,10 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
 import Visual from '../../components/Visual.astro';
-import StatusBadge from '../../components/StatusBadge.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { industries, type Industry } from '../../data/industries';
 import { familyBySlug } from '../../data/families';
-import { fmt } from '../../lib/format';
+import { home } from '../../data/home';
 
 export function getStaticPaths() {
   return industries.map((i) => ({ params: { slug: i.slug }, props: { ind: i } }));
@@ -18,50 +17,47 @@ const suites = ind.suites.map((s) => familyBySlug(s)!).filter(Boolean);
 ---
 <Base title={ind.metaTitle} description={ind.metaDescription} crumbs={crumbs}>
   <PageHero crumbs={crumbs} eyebrow={ind.name} title={ind.heroTitle} sub={ind.heroSub}>
-    <p class="buyers">For: {ind.buyers.join(' · ')}</p>
-    {ind.targetSector && <p class="fine scope-note">Target sector. This page describes how AXIQOR is designed to apply here. It does not indicate existing customers, accreditations or sector certifications.</p>}
+    <p class="buyers">Designed for: {ind.buyers.join(' · ')}</p>
   </PageHero>
   <figure class="ind-band">
     <Visual name={ind.image} alt={ind.imageAlt} ratio="21/9" priority sizes="100vw" />
-    <figcaption class="wrap">Illustrative image of the sector. It does not depict an AXIQOR customer or site.</figcaption>
   </figure>
 
-  <Section id="problem" class="light" eyebrow="The asset truth problem" title={ind.problemTitle}>
+  <Section id="problem" class="light" eyebrow="Enterprise challenge" title={ind.problemTitle}>
     <div class="split">
       <p class="lede" style="color:var(--text)">{ind.problem}</p>
       <div>
-        <h3 class="small-h">Your asset reality</h3>
+        <h3 class="small-h">Sensitive assets in this sector</h3>
         <ul class="ticks">{ind.realities.map((r) => <li>{r}</li>)}</ul>
       </div>
     </div>
   </Section>
 
-  <Section id="pressure" tone="alt" eyebrow="Regulatory and market pressure" title="Why it matters now.">
+  <Section id="pressure" tone="alt" eyebrow="Market and regulatory context" title="Why it matters now.">
     <div class="grid grid-3">
       {ind.pressures.map((p) => (
         <div class="card reveal"><h3>{p.title}</h3><p>{p.text}</p></div>
       ))}
     </div>
-    <p class="fine">References describe the environment our customers operate in. They are not claims of certification or compliance. Control mappings: <span class="tbd">[EVIDENCE: TBD]</span></p>
   </Section>
 
-  <Section id="use-cases" tone="dark" eyebrow="Use cases" title={`Three places AXIQOR starts in ${ind.short.toLowerCase()}.`}>
+  <Section id="use-cases" tone="dark" eyebrow="Where AXIQOR applies" title={`How AXIQOR serves ${ind.short.toLowerCase()}.`}>
     <div class="uc-list">
       {ind.useCases.map((u, n) => (
         <article class="uc reveal">
           <span class="uc-n">{String(n + 1).padStart(2, '0')}</span>
           <h3>{u.title}</h3>
           <dl>
-            <div><dt>Problem</dt><dd set:html={fmt(u.problem)} /></div>
-            <div><dt>Approach</dt><dd set:html={fmt(u.approach)} /></div>
-            <div><dt>Outcome</dt><dd set:html={fmt(u.outcome)} /></div>
+            <div><dt>Challenge</dt><dd>{u.problem}</dd></div>
+            <div><dt>The AXIQOR approach</dt><dd>{u.approach}</dd></div>
+            <div><dt>Outcome</dt><dd>{u.outcome}</dd></div>
           </dl>
         </article>
       ))}
     </div>
   </Section>
 
-  <Section id="value" eyebrow="Buyer value" title="What each leader gets.">
+  <Section id="value" eyebrow="Designed for Enterprise Leaders" title="What each leader gains.">
     <div class="grid grid-2">
       {ind.values.map((v) => (
         <blockquote class="value reveal"><p>“{v.statement}”</p><cite>{v.buyer}</cite></blockquote>
@@ -69,12 +65,24 @@ const suites = ind.suites.map((s) => familyBySlug(s)!).filter(Boolean);
     </div>
   </Section>
 
-  <Section id="suites" tone="alt" eyebrow="Relevant product families" title="The platform for this sector.">
-    <div class="grid grid-3">
+  <section id="post-quantum" class="section dark ind-pq" aria-labelledby="ipq-h">
+    <div class="wrap ipq-grid">
+      <div>
+        <p class="eyebrow">Post-Quantum Ready Architecture</p>
+        <h2 id="ipq-h">Long-Lived Assets. Long-Lived Trust.</h2>
+        <p class="lede">{home.pq.standards}</p>
+        <a class="btn btn--ghost" href="/technology/#post-quantum">Post-quantum security</a>
+      </div>
+      <div class="ipq-media reveal"><Visual name={home.pq.image.name} alt={home.pq.image.alt} ratio="16/9" sizes="(min-width: 1000px) 45vw, 100vw" /></div>
+    </div>
+  </section>
+
+  <Section id="suites" tone="alt" eyebrow="AXIQOR modules" title={`The platform for ${ind.short.toLowerCase()}.`}>
+    <div class="mods">
       {suites.map((f) => (
-        <a class="card reveal" href={`/platform/${f.slug}/`}>
-          <div class="row"><span class="card-kicker">{f.category}</span><StatusBadge status={f.status} /></div>
-          <h3>{f.name}</h3><p>{f.promise}</p>
+        <a class="mod reveal" href={`/platform/${f.slug}/`}>
+          <Visual name={home.families.visuals[f.slug].name} alt="" ratio="4/3" sizes="(min-width: 1000px) 30vw, 50vw" />
+          <span class="card-kicker">{f.category}</span><span class="mod-t">{f.name}</span><span class="mod-l">{f.promise}</span>
         </a>
       ))}
     </div>
@@ -82,10 +90,17 @@ const suites = ind.suites.map((s) => familyBySlug(s)!).filter(Boolean);
   <CtaBand title={`Talk to our ${ind.short.toLowerCase()} team.`} sub={`A working session on your ${ind.short.toLowerCase()} asset estate: where records diverge, what it costs and how to evidence it.`} />
 </Base>
 <style>
-  .ind-band { margin: 0; background: var(--obsidian); padding-block-end: var(--space-4); }
+  .ind-band { margin: 0; background: var(--obsidian); }
   .ind-band :global(.visual) { max-block-size: 72vh; }
-  .ind-band figcaption { font-size: 0.82rem; color: var(--silver); padding-block-start: 0.6rem; }
-  .scope-note { max-width: 52ch; border-inline-start: 2px solid var(--amber); padding-inline-start: var(--space-3); }
+  .ipq-grid { display: grid; gap: var(--space-7); align-items: center; }
+  @media (min-width: 1000px) { .ipq-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
+  .ipq-media :global(.visual) { border-radius: var(--radius-lg); }
+  .ind-pq { background: #070c18; }
+  .mods { display: grid; gap: var(--space-6) var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+  .mod { display: grid; gap: 0.4rem; text-decoration: none; color: inherit; }
+  .mod :global(.visual) { border-radius: var(--radius); margin-block-end: 0.4rem; }
+  .mod-t { font: 600 1.05rem/1.3 var(--font-display); }
+  .mod-l { font-size: 0.9rem; color: var(--text-muted); }
   .buyers { font-size: 0.92rem; color: var(--text-muted); margin-block-start: var(--space-5); }
   .small-h { font: 600 0.8rem/1.25 var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--cyan); margin-block-end: var(--space-5); }
   :global(.light) .small-h { color: #0a6d8c; }

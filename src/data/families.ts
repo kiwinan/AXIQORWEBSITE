@@ -1,9 +1,10 @@
 import type { Bullet, Status } from './types';
 
 /**
- * The seven AXIQOR product families. One platform.
- * `status` is the family-level badge. Per-bullet `status` overrides it for that capability.
- * Guardrail: every AI, spatial, ERP and post-quantum claim carries a status.
+ * The seven AXIQOR modules. One platform.
+ * `status` fields are INTERNAL engineering records (naela, 2026-12-09). They are never rendered on the
+ * public website. Public copy states implemented capabilities directly and describes the rest in
+ * design-oriented language ("designed to...").
  */
 export type Family = {
   slug: string;
@@ -15,8 +16,12 @@ export type Family = {
   summary: string;
   bullets: Bullet[];
   buyers: string[];
+  /** Public label: Operational advantage. */
   replaces: string;
+  /** Public label: Enterprise value. */
   enables: string;
+  /** Enterprise benefits shown on the platform overview. */
+  benefits: string[];
   dimensions: string[]; // Asset Truth dimension ids
   questions: string[]; // questions this family answers for a buyer
   metaTitle: string;
@@ -35,15 +40,16 @@ export const families: Family[] = [
     summary:
       'Field teams photograph equipment. AXIQOR Intelligence reads what it sees, proposes an identity and attaches the evidence. A named reviewer confirms. Nothing enters the register on model output alone.',
     bullets: [
-      { text: 'Visual equipment identification from field photographs.', status: 'TBD' },
-      { text: 'Nameplate and label extraction into structured attributes: manufacturer, model, serial, rating.', status: 'TBD' },
-      { text: 'Classification against your asset taxonomy, with confidence shown and human confirmation required.', status: 'TBD' },
-      { text: 'Matching assistance between field evidence and existing register records.', status: 'TBD' },
-      { text: 'Attribute enrichment with every change attributable and reversible.', status: 'TBD' },
+      { text: 'AI-driven visual asset intelligence designed to establish equipment identity from photographic evidence.', status: 'TBD' },
+      { text: 'Nameplate and label extraction into structured attributes: manufacturer, model, serial and rating.', status: 'TBD' },
+      { text: 'Classification against your own asset taxonomy, with confidence shown and confirmation by a named reviewer.', status: 'TBD' },
+      { text: 'Intelligent matching between field evidence and existing register records.', status: 'TBD' },
+      { text: 'Attribute enrichment in which every change is attributable and reversible.', status: 'TBD' },
     ],
     buyers: ['Asset management director', 'Internal audit', 'Finance operations'],
-    replaces: 'Manual transcription of serials and nameplates. Classification by spreadsheet.',
-    enables: 'Verification campaigns in which every identification carries photographic evidence and a named reviewer.',
+    replaces: 'Field teams capture evidence once. Serials, models and ratings flow into the register without manual transcription.',
+    enables: 'Intelligent identification with human oversight and traceable verification, at the scale of the whole estate.',
+    benefits: ['Faster, more consistent asset identification', 'Photographic evidence behind every record', 'Governed decisions, confirmed by people'],
     dimensions: ['visual', 'physical'],
     questions: [
       'Is the asset in the photograph the asset in the register?',
@@ -51,7 +57,7 @@ export const families: Family[] = [
     ],
     metaTitle: 'AXIQOR Intelligence | AI & Visual Asset Intelligence',
     metaDescription:
-      'Visual equipment identification, nameplate extraction and classification with human confirmation. Every identification carries evidence.',
+      'AI-driven visual asset intelligence: equipment identification, nameplate extraction and classification with human oversight and traceable evidence.',
     keywords: ['visual asset intelligence', 'nameplate extraction', 'AI asset identification', 'asset data enrichment', 'equipment recognition'],
   },
   {
@@ -71,8 +77,9 @@ export const families: Family[] = [
       { text: 'Physical inventory against frozen register snapshots, so counts compare to a fixed baseline.' },
     ],
     buyers: ['Asset management director', 'Financial controller', 'Operations director'],
-    replaces: 'Fragmented registers held across spreadsheets, ERP extracts and site lists.',
+    replaces: 'One governed register across entities, sites and cost centres, in place of fragmented lists and extracts.',
     enables: 'A single accountable record that finance, operations and audit all reference.',
+    benefits: ['A Digital Asset Passport for every asset', 'Controlled custody and transfers', 'Inventory against a fixed baseline'],
     dimensions: ['physical', 'operational'],
     questions: ['How many assets do we own, and who is accountable for each?', 'What changed, when, and who approved it?'],
     metaTitle: 'AXIQOR Assets | Enterprise Fixed Asset Management',
@@ -94,11 +101,12 @@ export const families: Family[] = [
       { text: 'Depreciation engine with versioned methods, pinned inputs and result digests.' },
       { text: 'Component accounting for assets whose parts have different useful lives.' },
       { text: 'Capitalization policies, impairment and derecognition workflows with approvals.' },
-      { text: 'Policy configuration by entity for IFRS-based reporting, including IAS 16 component requirements.', status: 'TBD' },
+      { text: 'Policy configuration by entity, designed for IFRS-based reporting including IAS 16 component requirements.', status: 'TBD' },
     ],
     buyers: ['CFO', 'Financial controller', 'Group reporting'],
-    replaces: 'Off-system depreciation schedules and manual subledger-to-ledger reconciliations.',
+    replaces: 'Depreciation runs inside change control, and the subledger reconciles to the general ledger line by line.',
     enables: 'Close cycles where fixed-asset balances arrive reconciled, with the calculation evidence attached.',
+    benefits: ['Reproducible depreciation', 'Balanced, attributable postings', 'A defensible fixed-asset balance'],
     dimensions: ['financial'],
     questions: ['Can we reproduce last year’s depreciation exactly?', 'Does the subledger agree to the general ledger, line by line?'],
     metaTitle: 'AXIQOR Capital | Financial Asset Intelligence',
@@ -123,8 +131,9 @@ export const families: Family[] = [
       { text: 'Verifiable evidence packages that auditors can check independently.' },
     ],
     buyers: ['CFO', 'Chief risk officer', 'Head of internal audit', 'External auditors'],
-    replaces: 'Annual count-and-chase exercises reconciled in spreadsheets.',
-    enables: 'Continuous, evidenced assurance over the fixed-asset balance.',
+    replaces: 'Continuous, governed reconciliation in place of annual count-and-chase exercises.',
+    enables: 'Evidenced assurance over the fixed-asset balance, ready for the auditor.',
+    benefits: ['Every difference owned and resolved', 'Value at risk always visible', 'Evidence packages auditors can verify'],
     dimensions: ['physical', 'financial', 'cryptographic'],
     questions: ['Which recorded assets could not be found, and what are they worth?', 'Which found assets are not recorded at all?'],
     metaTitle: 'AXIQOR Assurance | Enterprise Reconciliation & Verification',
@@ -146,11 +155,12 @@ export const families: Family[] = [
       { text: 'Facility mapping of assets against site and floor plans.', status: 'TBD' },
       { text: 'Spatial relationships: parent, child, co-located and dependent assets.', status: 'TBD' },
       { text: 'Location evidence captured with each verification event.', status: 'TBD' },
-      { text: 'Digital twin foundations.', status: 'FORTHCOMING' },
+      { text: 'An architecture designed to support digital twin integration.', status: 'FORTHCOMING' },
     ],
     buyers: ['Infrastructure director', 'Facilities director', 'Operations director'],
-    replaces: 'Location fields that are free text and rarely updated.',
+    replaces: 'Location becomes structured evidence, refreshed with every verification event.',
     enables: 'Verification routes, coverage checks and location-based exceptions across distributed estates.',
+    benefits: ['Geospatial intelligence across the estate', 'Coverage you can see by site', 'Dependencies made explicit'],
     dimensions: ['spatial'],
     questions: ['Where was this asset last verified, and by whom?', 'Which sites have not been verified this period?'],
     metaTitle: 'AXIQOR Spatial | Geospatial Asset Intelligence',
@@ -171,18 +181,19 @@ export const families: Family[] = [
       { text: 'Cryptographically Verifiable Evidence Chain over asset events: each entry is hash-linked to the one before it.' },
       { text: 'Independent checkpoint verification, with optional external anchoring of checkpoints.' },
       { text: 'Protected historical records: corrections are appended, never overwritten.' },
-      { text: 'Cryptographic agility: algorithms can be replaced without re-architecting stored records.', status: 'TBD' },
-      { text: 'Post-quantum security architecture aligned to NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA), subject to validation.', status: 'TBD' },
+      { text: 'Cryptographic agility: designed so algorithms can be replaced without re-architecting stored records.', status: 'TBD' },
+      { text: 'Post-Quantum Ready Architecture built around NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA).', status: 'TBD' },
     ],
     buyers: ['CISO', 'CIO', 'Chief risk officer', 'Head of internal audit'],
-    replaces: 'Audit logs that privileged users can alter without trace.',
-    enables: 'Evidence an auditor can verify without relying on AXIQOR’s word.',
+    replaces: 'Asset history that even privileged users cannot alter without detection.',
+    enables: 'Evidence an auditor can verify independently.',
+    benefits: ['Tamper-evident asset history', 'Independent integrity verification', 'Engineered for the post-quantum era'],
     dimensions: ['cryptographic'],
-    questions: ['Can we prove this record has not changed since it was written?', 'What is our path to post-quantum cryptography?'],
+    questions: ['Can we prove this record has not changed since it was written?', 'Will our asset records stay trustworthy as cryptography evolves?'],
     metaTitle: 'AXIQOR Trust | Cryptographic & Post-Quantum Security',
     metaDescription:
-      'Cryptographically Verifiable Evidence Chains, protected records and a post-quantum security architecture, subject to validation.',
-    keywords: ['cryptographic audit trail', 'verifiable evidence chain', 'post-quantum security architecture', 'ML-KEM ML-DSA', 'crypto agility'],
+      'Cryptographically Verifiable Evidence Chains, protected records and a Post-Quantum Ready Architecture built around NIST FIPS 203 and FIPS 204.',
+    keywords: ['cryptographic audit trail', 'verifiable evidence chain', 'post-quantum ready architecture', 'ML-KEM ML-DSA', 'crypto agility'],
   },
   {
     slug: 'connect',
@@ -190,25 +201,26 @@ export const families: Family[] = [
     short: 'Connect',
     category: 'Enterprise Integration',
     status: 'TBD',
-    promise: 'Add assurance to the systems you already run.',
+    promise: 'Intelligence across your enterprise ecosystem.',
     summary:
-      'AXIQOR sits beside your ERP as the assurance layer, or runs as a standalone financial asset system. Connect handles data exchange, mapping and validation in both directions.',
+      'Unify asset intelligence across your enterprise ecosystem. AXIQOR is designed to complement existing ERP, financial, operational and asset management environments through structured enterprise integration, or to run as a standalone financial asset system.',
     bullets: [
-      { text: 'Enterprise Interoperability with ERP platforms such as SAP, Oracle and IFS. Connector availability per platform: [STATUS: TBD].', status: 'TBD' },
+      { text: 'Structured enterprise integration with ERP, financial and asset management environments.', status: 'TBD' },
       { text: 'Enterprise APIs for asset, financial and evidence data.', status: 'TBD' },
-      { text: 'Exchange with external financial, consolidation and procurement systems.', status: 'TBD' },
-      { text: 'Hardware integration: label printers, scanners and mobile devices.', status: 'TBD' },
+      { text: 'Exchange with financial, consolidation and procurement systems.', status: 'TBD' },
+      { text: 'Hardware integration with label printers, scanners and mobile devices.', status: 'TBD' },
       { text: 'Import, mapping and validation of legacy registers during onboarding.', status: 'TBD' },
     ],
     buyers: ['CIO', 'Enterprise architect', 'ERP platform owner'],
-    replaces: 'One-off extracts, manual uploads and unreconciled interfaces.',
-    enables: 'AXIQOR as an assurance layer beside the ERP, with no change to the system of record.',
+    replaces: 'Governed, validated data exchange in place of one-off extracts and manual uploads.',
+    enables: 'An assurance layer across the enterprise, with no change to the system of record.',
+    benefits: ['Enterprise interoperability', 'Validated data in both directions', 'No replacement of existing systems'],
     dimensions: ['operational', 'financial'],
-    questions: ['Do we have to replace our ERP? (No.)', 'Which system is the system of record for each field?'],
+    questions: ['Can we add assurance without replacing the systems we already run?', 'Which system is the system of record for each field?'],
     metaTitle: 'AXIQOR Connect | Enterprise Integration & Interoperability',
     metaDescription:
-      'Keep your ERP. Add assurance. ERP data exchange, enterprise APIs and hardware integration, each with published status.',
-    keywords: ['ERP asset integration', 'SAP fixed asset integration', 'Oracle fixed assets integration', 'enterprise interoperability', 'asset API'],
+      'Intelligence across your enterprise ecosystem: structured ERP and financial integration, enterprise APIs and hardware integration.',
+    keywords: ['ERP asset integration', 'fixed asset system integration', 'asset data integration', 'enterprise interoperability', 'asset API'],
   },
 ];
 

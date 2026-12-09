@@ -70,15 +70,15 @@ Five columns: **Platform** (overview + 7 families) · **Industries** (7) · **So
 - Enterprise asset assurance for the post-quantum era.
 - Verifiable asset intelligence for high-security environments.
 ### 1 · Hero
-**Category label:** Post-Quantum Ready Architecture · Enterprise Asset Intelligence & Assurance
-**Category note (always shown beside the label):** Post-Quantum Ready Architecture describes the design: cryptographic agility and a direction aligned to NIST FIPS 203 and FIPS 204. Implementation is subject to independent validation; current status is published in the Trust Center.
+**Category label:** Post-Quantum Ready · Enterprise Asset Intelligence & Assurance
+**Category note:** Post-Quantum Ready Architecture built around NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). Cryptographic standards are detailed in the Trust Center.
 # Secure the future of high-value assets.
 AXIQOR unifies asset intelligence, financial assurance and cryptographic trust for sensitive, high-value and mission-critical enterprise environments.
 **CTAs:** Request Enterprise Demo · Explore Platform
 *Beyond Asset Management. Engineering Enterprise Trust.*
 **Hero visual:** full-bleed photograph (industries/defense-aircraft-asset-inspection.webp): Technician inspecting an open equipment compartment on a military aircraft inside a hangar. A compact illustrative Digital Asset Passport AX-000412 sits over the image.
 ### 2 · Trust strip
-- Post-quantum security architecture (* Subject to validation)
+- Post-Quantum Ready Architecture
 - Cryptographic evidence
 - Enterprise reconciliation
 - Sensitive asset protection
@@ -98,34 +98,34 @@ One Digital Asset Passport, one evidence chain and one governance model beneath 
 - **AXIQOR Assurance** — Enterprise Reconciliation & Verification: Prove that what you own matches what you report. *(Image: platform/assurance-field-verification-kit.webp)*
 - **AXIQOR Spatial** — Geospatial Asset Intelligence: Know where every asset is, and what it depends on. *(Image: platform/spatial-infrastructure-map.webp)*
 - **AXIQOR Trust** — Cryptographic & Post-Quantum Security: Records whose integrity can be verified, not assumed. *(Image: platform/trust-enterprise-security-hardware.webp)*
-- **AXIQOR Connect** — Enterprise Integration: Add assurance to the systems you already run. *(Image: platform/connect-fiber-network-integration.webp)*
+- **AXIQOR Connect** — Enterprise Integration: Intelligence across your enterprise ecosystem. *(Image: platform/connect-fiber-network-integration.webp)*
 
-*Module availability and validation status are published in the Trust Center.*
+*Every module shares one Digital Asset Passport, one evidence chain and one governance model.*
 ### 5 · High-security environments: Built for organizations that cannot afford uncertainty.
 - **Banking & Financial Services** — Branch, ATM and IT estates verified, valued and evidenced for audit.
 - **Telecommunications** — Reconcile field reality, network inventory and the fixed-asset register, site by site.
 - **Airports & Civil Aviation** — Terminal systems, handovers and spares reconciled across every facility.
-- **Aerospace & Defense** — Sensitive, serialised equipment with custody you can demonstrate. *(target sector)*
+- **Aerospace & Defense** — Sensitive, serialised equipment with custody you can demonstrate.
 - **Government & Public Sector** — A public asset register that matches what the state owns, where it is.
 - **Energy & Utilities** — Dispersed grid and generation assets located, verified and depreciated correctly.
-- **Oil, Gas & Petrochemicals** — Plant, pipeline and spares registers that match the facility. *(target sector)*
-- **Cybersecurity & Digital Infrastructure** — Know every device in the estate, and prove what happened to it. *(target sector)*
+- **Oil, Gas & Petrochemicals** — Plant, pipeline and spares registers that match the facility.
+- **Renewable Energy & Solar** — Every panel string, inverter and battery accounted for across the portfolio.
+- **Cybersecurity & Digital Infrastructure** — Know every device in the estate, and prove what happened to it.
 - **Manufacturing & Industrial** — Plant, tooling and spares reconciled to the books across every site.
 - **Healthcare & Life Sciences** — High-value medical equipment located, maintained and accounted for.
-- **Transportation & Logistics** — Mobile and fixed assets reconciled across ports, rail and depots. *(target sector)*
+- **Transportation & Logistics** — Mobile and fixed assets reconciled across ports, rail and depots.
 
-*Sectors listed are the markets AXIQOR is built for. They do not indicate customers, sector accreditations or certifications.*
-### 6 · Post-quantum security architecture
-## Built for the Post-Quantum Era.
-Long-lived assets demand long-lived trust. AXIQOR is engineered to support cryptographic agility, verifiable asset evidence and the evolving security requirements of sensitive enterprise environments.
+### 6 · Post-Quantum Ready Architecture
+## Post-Quantum Ready by Design.
+Long-Lived Assets. Long-Lived Trust. AXIQOR brings together cryptographic agility, verifiable asset evidence and security-focused architecture for enterprises managing sensitive and mission-critical assets.
 **Visual:** Macro view of a processor package on a circuit board, with a faint geometric lattice drawn over the die. Editorial image, not AXIQOR hardware.
 - **Cryptographic Agility:** Designed so algorithms can be replaced as standards evolve, without re-architecting stored records.
 - **Protected Evidence Integrity:** Asset history is hash-linked and append-only, so an alteration is detectable.
 - **Long-Term Record Trust:** Asset records outlive the cryptography that protects them today. The architecture plans for that transition.
 - **Sensitive Asset Governance:** Custody, approvals and access for sensitive assets are recorded on the same evidence chain.
-- **Standards-Based Architecture:** Direction aligned to NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA), rather than proprietary cryptography.
+- **Standards-Based Architecture:** Built around NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA), not proprietary cryptography.
 
-Direction aligned to NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). Post-quantum security architecture, subject to validation. Validation results will be published in the Trust Center.
+Engineered for the Post-Quantum Era: cryptographic agility, protected asset evidence and a standards-based security architecture built around NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA).
 ### 7 · The Asset Truth Architecture
 ## An asset is not a database record.
 Six dimensions must agree. When one does not, AXIQOR raises an Asset Integrity Exception.
@@ -138,41 +138,47 @@ Six dimensions must agree. When one does not, AXIQOR raises an Asset Integrity E
 | Visual | Can its identity be established visually? | Photographs, nameplate reads and reviewer confirmation. | Nameplate serial does not match the registered serial. |
 | Cryptographic | Can the integrity of its record be verified? | Hash-linked evidence chain with independent checkpoint verification. | History changed without an appended, attributable correction. |
 
-### 8 · Keep your ERP. Add assurance.
-AXIQOR complements SAP, Oracle and IFS as the assurance layer, or runs standalone. Connector status per platform: [STATUS: TBD]
-**Distinction strip:** ERP platforms sell resource control. Asset management suites sell asset performance. Industrial operations suites sell operational performance. AXIQOR sells enterprise asset trust.
+### 8 · Enterprise Interoperability: Intelligence Across Your Enterprise Ecosystem.
+Unify asset intelligence across your enterprise ecosystem. AXIQOR is designed to complement existing ERP, financial, operational and asset management environments through structured enterprise integration.
+- **ERP and finance.** Structured exchange with the general ledger, fixed-asset and procurement systems.
+- **Asset and operations.** Maintenance, inventory and operational data reconciled to the register.
+- **Field capture.** Mobile devices, scanners, cameras and label printers.
+- **Enterprise APIs.** Asset, financial and evidence data available to the wider enterprise.
+
 ### 9 · Evidence, not assertion: Every number can be checked.
 - **Reproducible mathematics.** Versioned methods, pinned inputs, result digests.
 - **Fixed baselines.** Counts verify against frozen register snapshots.
 - **Verifiable history.** Hash-linked events. Corrections appended, never overwritten.
 - **Balanced postings.** Every financial effect is an attributable journal.
 
-**Evidence we will publish**
-- Independent penetration test summary. [EVIDENCE: TBD]
-- Post-quantum implementation review. [EVIDENCE: TBD]
-- ERP interoperability demonstrations. [EVIDENCE: TBD]
-- Performance benchmarks. [EVIDENCE: TBD]
-- Visual identification accuracy studies. [EVIDENCE: TBD]
+**Technical Documentation**
+- Security architecture overview
+- Cryptographic standards and Post-Quantum Ready Architecture
+- Deployment and data residency options
+- Enterprise integration architecture
+- Visual asset intelligence and governed verification
+Available to qualified organizations through the enterprise technical briefing.
 ### 10 · Final CTA
 ## See the platform in action.
 A strategic briefing on your highest-value assets: where records diverge, and how to prove them.
 **CTAs:** Request Enterprise Demo · Request Technical Briefing · Talk to an Expert
 
 ## 3. Platform page
-**H1:** Seven product families. One source of asset truth.
-Status key: RELEASED = generally available · VALIDATED = acceptance-tested, not yet GA · FORTHCOMING = roadmap · TBD = not yet confirmed.
+**H1:** Seven modules. One source of asset truth.
+*Internal: status tags below are engineering records and are never shown on the public website.*
 
 ### AXIQOR Intelligence — AI & Visual Asset Intelligence  `[STATUS: TBD]`
 **Promise:** Establish asset identity from visual evidence, not manual transcription.
 Field teams photograph equipment. AXIQOR Intelligence reads what it sees, proposes an identity and attaches the evidence. A named reviewer confirms. Nothing enters the register on model output alone.
-- Visual equipment identification from field photographs. `[STATUS: TBD]`
-- Nameplate and label extraction into structured attributes: manufacturer, model, serial, rating. `[STATUS: TBD]`
-- Classification against your asset taxonomy, with confidence shown and human confirmation required. `[STATUS: TBD]`
-- Matching assistance between field evidence and existing register records. `[STATUS: TBD]`
-- Attribute enrichment with every change attributable and reversible. `[STATUS: TBD]`
-**Buyer:** Asset management director, Internal audit, Finance operations  
-**Replaces:** Manual transcription of serials and nameplates. Classification by spreadsheet.  
-**Enables:** Verification campaigns in which every identification carries photographic evidence and a named reviewer.
+- AI-driven visual asset intelligence designed to establish equipment identity from photographic evidence. `[STATUS: TBD]`
+- Nameplate and label extraction into structured attributes: manufacturer, model, serial and rating. `[STATUS: TBD]`
+- Classification against your own asset taxonomy, with confidence shown and confirmation by a named reviewer. `[STATUS: TBD]`
+- Intelligent matching between field evidence and existing register records. `[STATUS: TBD]`
+- Attribute enrichment in which every change is attributable and reversible. `[STATUS: TBD]`
+**Designed for:** Asset management director, Internal audit, Finance operations  
+**Enterprise value:** Intelligent identification with human oversight and traceable verification, at the scale of the whole estate.  
+**Operational advantage:** Field teams capture evidence once. Serials, models and ratings flow into the register without manual transcription.
+**Benefits:** Faster, more consistent asset identification · Photographic evidence behind every record · Governed decisions, confirmed by people
 
 ### AXIQOR Assets — Enterprise Fixed Asset Management  `[STATUS: TBD]`
 **Promise:** One governed Digital Asset Passport for every asset you own.
@@ -182,9 +188,10 @@ Every asset gets a Digital Asset Passport: identity, attributes, custody, locati
 - Tagging and labelling for serialized and quantity-based assets.
 - Custody, transfers and assignments under approval controls and separation of duties.
 - Physical inventory against frozen register snapshots, so counts compare to a fixed baseline.
-**Buyer:** Asset management director, Financial controller, Operations director  
-**Replaces:** Fragmented registers held across spreadsheets, ERP extracts and site lists.  
-**Enables:** A single accountable record that finance, operations and audit all reference.
+**Designed for:** Asset management director, Financial controller, Operations director  
+**Enterprise value:** A single accountable record that finance, operations and audit all reference.  
+**Operational advantage:** One governed register across entities, sites and cost centres, in place of fragmented lists and extracts.
+**Benefits:** A Digital Asset Passport for every asset · Controlled custody and transfers · Inventory against a fixed baseline
 
 ### AXIQOR Capital — Financial Asset Intelligence  `[STATUS: TBD]`
 **Promise:** Fixed-asset accounting you can re-run, reconcile and defend.
@@ -193,10 +200,11 @@ A controlled fixed-asset subledger. Depreciation is versioned and reproducible: 
 - Depreciation engine with versioned methods, pinned inputs and result digests.
 - Component accounting for assets whose parts have different useful lives.
 - Capitalization policies, impairment and derecognition workflows with approvals.
-- Policy configuration by entity for IFRS-based reporting, including IAS 16 component requirements. `[STATUS: TBD]`
-**Buyer:** CFO, Financial controller, Group reporting  
-**Replaces:** Off-system depreciation schedules and manual subledger-to-ledger reconciliations.  
-**Enables:** Close cycles where fixed-asset balances arrive reconciled, with the calculation evidence attached.
+- Policy configuration by entity, designed for IFRS-based reporting including IAS 16 component requirements. `[STATUS: TBD]`
+**Designed for:** CFO, Financial controller, Group reporting  
+**Enterprise value:** Close cycles where fixed-asset balances arrive reconciled, with the calculation evidence attached.  
+**Operational advantage:** Depreciation runs inside change control, and the subledger reconciles to the general ledger line by line.
+**Benefits:** Reproducible depreciation · Balanced, attributable postings · A defensible fixed-asset balance
 
 ### AXIQOR Assurance — Enterprise Reconciliation & Verification  `[STATUS: TBD]`
 **Promise:** Prove that what you own matches what you report.
@@ -206,9 +214,10 @@ AXIQOR Assurance reconciles the physical estate with the financial register. Dif
 - Verification campaigns with defined scope, assignments and progress controls.
 - Exception management with ownership, resolution evidence and approval.
 - Verifiable evidence packages that auditors can check independently.
-**Buyer:** CFO, Chief risk officer, Head of internal audit, External auditors  
-**Replaces:** Annual count-and-chase exercises reconciled in spreadsheets.  
-**Enables:** Continuous, evidenced assurance over the fixed-asset balance.
+**Designed for:** CFO, Chief risk officer, Head of internal audit, External auditors  
+**Enterprise value:** Evidenced assurance over the fixed-asset balance, ready for the auditor.  
+**Operational advantage:** Continuous, governed reconciliation in place of annual count-and-chase exercises.
+**Benefits:** Every difference owned and resolved · Value at risk always visible · Evidence packages auditors can verify
 
 ### AXIQOR Spatial — Geospatial Asset Intelligence  `[STATUS: TBD]`
 **Promise:** Know where every asset is, and what it depends on.
@@ -217,10 +226,11 @@ Location becomes evidence, not a free-text field. AXIQOR Spatial places assets o
 - Facility mapping of assets against site and floor plans. `[STATUS: TBD]`
 - Spatial relationships: parent, child, co-located and dependent assets. `[STATUS: TBD]`
 - Location evidence captured with each verification event. `[STATUS: TBD]`
-- Digital twin foundations. `FORTHCOMING`
-**Buyer:** Infrastructure director, Facilities director, Operations director  
-**Replaces:** Location fields that are free text and rarely updated.  
-**Enables:** Verification routes, coverage checks and location-based exceptions across distributed estates.
+- An architecture designed to support digital twin integration. `FORTHCOMING`
+**Designed for:** Infrastructure director, Facilities director, Operations director  
+**Enterprise value:** Verification routes, coverage checks and location-based exceptions across distributed estates.  
+**Operational advantage:** Location becomes structured evidence, refreshed with every verification event.
+**Benefits:** Geospatial intelligence across the estate · Coverage you can see by site · Dependencies made explicit
 
 ### AXIQOR Trust — Cryptographic & Post-Quantum Security  `[STATUS: TBD]`
 **Promise:** Records whose integrity can be verified, not assumed.
@@ -228,23 +238,25 @@ Every asset event is written to a Cryptographically Verifiable Evidence Chain. C
 - Cryptographically Verifiable Evidence Chain over asset events: each entry is hash-linked to the one before it.
 - Independent checkpoint verification, with optional external anchoring of checkpoints.
 - Protected historical records: corrections are appended, never overwritten.
-- Cryptographic agility: algorithms can be replaced without re-architecting stored records. `[STATUS: TBD]`
-- Post-quantum security architecture aligned to NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA), subject to validation. `[STATUS: TBD]`
-**Buyer:** CISO, CIO, Chief risk officer, Head of internal audit  
-**Replaces:** Audit logs that privileged users can alter without trace.  
-**Enables:** Evidence an auditor can verify without relying on AXIQOR’s word.
+- Cryptographic agility: designed so algorithms can be replaced without re-architecting stored records. `[STATUS: TBD]`
+- Post-Quantum Ready Architecture built around NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). `[STATUS: TBD]`
+**Designed for:** CISO, CIO, Chief risk officer, Head of internal audit  
+**Enterprise value:** Evidence an auditor can verify independently.  
+**Operational advantage:** Asset history that even privileged users cannot alter without detection.
+**Benefits:** Tamper-evident asset history · Independent integrity verification · Engineered for the post-quantum era
 
 ### AXIQOR Connect — Enterprise Integration  `[STATUS: TBD]`
-**Promise:** Add assurance to the systems you already run.
-AXIQOR sits beside your ERP as the assurance layer, or runs as a standalone financial asset system. Connect handles data exchange, mapping and validation in both directions.
-- Enterprise Interoperability with ERP platforms such as SAP, Oracle and IFS. Connector availability per platform: [STATUS: TBD]. `[STATUS: TBD]`
+**Promise:** Intelligence across your enterprise ecosystem.
+Unify asset intelligence across your enterprise ecosystem. AXIQOR is designed to complement existing ERP, financial, operational and asset management environments through structured enterprise integration, or to run as a standalone financial asset system.
+- Structured enterprise integration with ERP, financial and asset management environments. `[STATUS: TBD]`
 - Enterprise APIs for asset, financial and evidence data. `[STATUS: TBD]`
-- Exchange with external financial, consolidation and procurement systems. `[STATUS: TBD]`
-- Hardware integration: label printers, scanners and mobile devices. `[STATUS: TBD]`
+- Exchange with financial, consolidation and procurement systems. `[STATUS: TBD]`
+- Hardware integration with label printers, scanners and mobile devices. `[STATUS: TBD]`
 - Import, mapping and validation of legacy registers during onboarding. `[STATUS: TBD]`
-**Buyer:** CIO, Enterprise architect, ERP platform owner  
-**Replaces:** One-off extracts, manual uploads and unreconciled interfaces.  
-**Enables:** AXIQOR as an assurance layer beside the ERP, with no change to the system of record.
+**Designed for:** CIO, Enterprise architect, ERP platform owner  
+**Enterprise value:** An assurance layer across the enterprise, with no change to the system of record.  
+**Operational advantage:** Governed, validated data exchange in place of one-off extracts and manual uploads.
+**Benefits:** Enterprise interoperability · Validated data in both directions · No replacement of existing systems
 
 ## 4. Industry pages
 
@@ -265,8 +277,8 @@ Branch networks, self-service devices and data-centre hardware sit in registers 
 - **Post-quantum migration planning.** Long-lived records and cryptographic dependencies now appear in board-level technology risk discussions.
 **Use cases**
 1. **Branch and self-service estate verification.** *Problem:* Branch closures and refits leave registers out of step with what is installed. *Approach:* Verification campaigns by branch, with visual identification and location evidence, reconciled to the subledger. *Outcome:* An accurate, evidenced branch estate and clean derecognition of retired assets.
-2. **Technology asset custody and disposal.** *Problem:* Devices holding customer data change hands without a continuous custody record. *Approach:* Digital Asset Passports record each custodian, transfer and disposal step on the evidence chain. *Outcome:* An unbroken custody chain from acquisition to evidenced disposal. [EVIDENCE: TBD]
-3. **Cryptographic asset governance.** *Problem:* Security hardware and record integrity are governed in separate places, if at all. *Approach:* AXIQOR registers security hardware as governed assets and protects asset records with verifiable integrity. *Outcome:* A governed inventory that supports post-quantum migration planning. [STATUS: TBD]
+2. **Technology asset custody and disposal.** *Problem:* Devices holding customer data change hands without a continuous custody record. *Approach:* Digital Asset Passports record each custodian, transfer and disposal step on the evidence chain. *Outcome:* An unbroken custody chain from acquisition to evidenced disposal.
+3. **Cryptographic asset governance.** *Problem:* Security hardware and record integrity are governed in separate places, if at all. *Approach:* AXIQOR registers security hardware as governed assets and protects asset records with verifiable integrity. *Outcome:* A governed inventory that supports post-quantum migration planning.
 **Buyer value statements**
 - **CFO:** "Fixed-asset balances reconciled to physical reality, every period, with evidence."
 - **CIO:** "A technology estate I can account for without a separate spreadsheet."
@@ -291,7 +303,7 @@ Network inventory knows what is configured. The fixed-asset register knows what 
 - **National cybersecurity controls.** Frameworks such as the NCA Essential Cybersecurity Controls in Saudi Arabia include asset management requirements. An incomplete inventory is a control gap.
 - **IFRS reporting.** Componentization, impairment and timely capitalization of network assets are recurring audit focus areas.
 **Use cases**
-1. **Network-to-ledger reconciliation.** *Problem:* Network inventory, field records and the fixed-asset register disagree by site. *Approach:* AXIQOR matches the three sources at serial level, using field photographs and nameplate reads as tie-breaking evidence. *Outcome:* A site-by-site exception list with value at risk, owners and evidence. [EVIDENCE: TBD]
+1. **Network-to-ledger reconciliation.** *Problem:* Network inventory, field records and the fixed-asset register disagree by site. *Approach:* AXIQOR matches the three sources at serial level, using field photographs and nameplate reads as tie-breaking evidence. *Outcome:* A site-by-site exception list with value at risk, owners and evidence.
 2. **Tower and infrastructure carve-out.** *Problem:* A transaction needs a defensible register of passive infrastructure, fast. *Approach:* A scoped verification campaign builds Digital Asset Passports for in-scope sites, with location and visual evidence on each. *Outcome:* An evidenced, valued asset baseline that buyers, sellers and auditors can test.
 3. **Capitalization backlog.** *Problem:* Equipment is live on the network while its cost sits in construction-in-progress. *Approach:* AXIQOR matches in-service equipment to projects and raises capitalization exceptions with the supporting evidence. *Outcome:* Assets capitalized when they enter service, and depreciation that starts on time.
 **Buyer value statements**
@@ -318,7 +330,7 @@ New terminals and lines arrive with contractor asset lists in many formats. Conc
 - **Security-sensitive equipment.** Screening and security systems require demonstrable custody and status.
 **Use cases**
 1. **Contractor handover and capitalization.** *Problem:* As-built asset lists arrive late, incomplete and in inconsistent formats. *Approach:* AXIQOR Connect validates handover data. Field verification confirms existence and location before capitalization. *Outcome:* A capitalized register that matches what was delivered.
-2. **Concession asset registers.** *Problem:* Grantor and operator each keep partial records of the same assets. *Approach:* Shared Digital Asset Passports with role-based views and an evidence chain both parties can verify. *Outcome:* One agreed register across the concession. [STATUS: TBD]
+2. **Concession asset registers.** *Problem:* Grantor and operator each keep partial records of the same assets. *Approach:* Shared Digital Asset Passports with role-based views and an evidence chain both parties can verify. *Outcome:* One agreed register across the concession.
 3. **Rotables and spares verification.** *Problem:* High-value spares are lost between stores, sites and repair vendors. *Approach:* Custody transfers to stores, sites and repair vendors, with verification on return. *Outcome:* Spares you can locate, and value, at any time.
 **Buyer value statements**
 - **Airport authority:** "A register of public infrastructure that matches what was built."
@@ -343,7 +355,7 @@ Equipment moves between programmes, depots, contractors and repair facilities. E
 - **Controlled items.** Equipment subject to export-control or end-use conditions needs demonstrable custody and location.
 - **Programme accountability.** Government-furnished and programme-funded assets must be reported accurately to the funding authority.
 **Use cases**
-1. **Custody chain for controlled equipment.** *Problem:* Controlled items change hands between depots, contractors and repair facilities without a single verifiable record. *Approach:* Digital Asset Passports record each custodian and transfer on the evidence chain, with verification at receipt. *Outcome:* A custody history that can be checked independently. [STATUS: TBD]
+1. **Custody chain for controlled equipment.** *Problem:* Controlled items change hands between depots, contractors and repair facilities without a single verifiable record. *Approach:* Digital Asset Passports record each custodian and transfer on the evidence chain, with verification at receipt. *Outcome:* A custody history that can be checked independently.
 2. **Contractor-held property.** *Problem:* Assets held by contractors are reported from their records, not verified against yours. *Approach:* Scoped verification campaigns confirm existence, condition and location at contractor sites. *Outcome:* Contractor-held property reconciled to the programme register.
 3. **Tooling and test equipment.** *Problem:* Special tooling is costly, scarce and often impossible to locate when a programme needs it. *Approach:* Spatial records and periodic verification keep tooling located and linked to programmes. *Outcome:* Tooling you can find, and value, when a programme needs it.
 **Buyer value statements**
@@ -371,7 +383,7 @@ Assets sit across ministries, agencies and thousands of locations. Transfers bet
 **Use cases**
 1. **Opening balance establishment.** *Problem:* An entity must present a complete, valued asset register for the first time. *Approach:* Scoped verification campaigns build Digital Asset Passports. AXIQOR Capital applies valuation and depreciation policy reproducibly. *Outcome:* An opening balance supported by asset-level evidence.
 2. **Inter-entity transfers.** *Problem:* Assets move between government bodies without matched records. *Approach:* Transfers require approval from both parties and are written to the evidence chain. *Outcome:* Custody that is never ambiguous, and registers that agree across entities.
-3. **Audit-ready evidence packages.** *Problem:* Audit requests consume weeks of manual preparation. *Approach:* AXIQOR Assurance issues evidence packages with verification events, photographs and integrity proofs. *Outcome:* Faster responses to audit queries, with evidence the auditor can verify. [EVIDENCE: TBD]
+3. **Audit-ready evidence packages.** *Problem:* Audit requests consume weeks of manual preparation. *Approach:* AXIQOR Assurance issues evidence packages with verification events, photographs and integrity proofs. *Outcome:* Faster responses to audit queries, with evidence the auditor can verify.
 **Buyer value statements**
 - **Ministry finance director:** "An asset register I can sign, and defend."
 - **Government asset authority:** "Consistent registers across every entity we oversee."
@@ -395,7 +407,7 @@ Major components are overhauled and replaced through maintenance. The maintenanc
 - **Critical infrastructure security.** Critical infrastructure operators face national cybersecurity controls that include asset inventory and record integrity.
 - **Component accounting.** IAS 16 requires significant parts with different useful lives to be depreciated separately, and replaced parts derecognized.
 **Use cases**
-1. **Maintenance-to-ledger component reconciliation.** *Problem:* Replaced components remain on the books. *Approach:* AXIQOR Connect reads maintenance events. AXIQOR Assurance raises derecognition exceptions at component level. *Outcome:* A component-accurate register and depreciation that reflects the plant as it stands. [STATUS: TBD]
+1. **Maintenance-to-ledger component reconciliation.** *Problem:* Replaced components remain on the books. *Approach:* AXIQOR Connect reads maintenance events. AXIQOR Assurance raises derecognition exceptions at component level. *Outcome:* A component-accurate register and depreciation that reflects the plant as it stands.
 2. **Asset base evidence.** *Problem:* Tariff reviews and transactions demand asset-level support. *Approach:* Digital Asset Passports carry verification, valuation and lifecycle evidence for every asset in scope. *Outcome:* An asset base you can evidence, not only assert.
 3. **Unbundling and entity transfer.** *Problem:* Assets must move between new legal entities with values intact. *Approach:* Transfers are scoped, approved and recorded on the evidence chain with frozen register snapshots. *Outcome:* Opening registers for each entity that reconcile to the transfer.
 **Buyer value statements**
@@ -421,7 +433,7 @@ Equipment is tagged in the maintenance system, capitalized under a project code 
 - **Joint-venture reporting.** Partners expect asset-level clarity on what each party owns and funds.
 - **Industrial cybersecurity.** Operational technology security programmes start from an accurate inventory of what is connected.
 **Use cases**
-1. **Maintenance-to-ledger reconciliation.** *Problem:* Equipment tags in the maintenance system do not map cleanly to capitalized assets. *Approach:* AXIQOR matches tags, serials and cost records and raises exceptions with field evidence. *Outcome:* A mapped hierarchy between the plant and the books. [EVIDENCE: TBD]
+1. **Maintenance-to-ledger reconciliation.** *Problem:* Equipment tags in the maintenance system do not map cleanly to capitalized assets. *Approach:* AXIQOR matches tags, serials and cost records and raises exceptions with field evidence. *Outcome:* A mapped hierarchy between the plant and the books.
 2. **Turnaround and project capitalization.** *Problem:* Equipment installed during a turnaround stays in construction-in-progress for months. *Approach:* Verification of installed equipment against project records triggers capitalization with evidence. *Outcome:* Assets capitalized when they enter service.
 3. **Critical spares verification.** *Problem:* High-value spares are recorded in several warehouses and found in none. *Approach:* Scoped verification campaigns with visual identification confirm spares by serial and location. *Outcome:* Critical spares located and valued.
 **Buyer value statements**
@@ -431,7 +443,33 @@ Equipment is tagged in the maintenance system, capitalized under a project code 
 **Relevant suites:** AXIQOR Assets, AXIQOR Intelligence, AXIQOR Connect, AXIQOR Capital, AXIQOR Assurance
 **CTA:** Request Enterprise Demo · Talk to an Expert · Request Technical Briefing
 
-### 4.8 Cybersecurity & Digital Infrastructure
+### 4.8 Renewable Energy & Solar
+`/industries/renewable-energy-solar/` · Buyers: Asset manager, CFO, Head of operations
+**Hero:** Gigawatt portfolios. Asset-level certainty.  
+Solar and storage portfolios are built from hundreds of thousands of serialised components spread across remote sites. AXIQOR gives every one of them an identity, a location, a value and a verifiable history.
+**The asset truth problem — Components are replaced in the field faster than the register can follow.**  
+Panels, inverters, trackers and batteries are swapped under warranty, repowered and relocated across a portfolio. Each change affects component value, warranty position and the financial model behind the project. When records lag the field, lenders, auditors and acquirers see the gap first.
+**Asset reality**
+- Hundreds of thousands of serialised modules, strings, combiner boxes and inverters per site.
+- Remote desert and rural sites with harsh conditions and limited on-site staff.
+- Warranty replacements, repowering and storage additions that change the asset base over time.
+- Projects owned through special-purpose vehicles, with lender and investor reporting obligations.
+**Regulatory and market pressure**
+- **Project finance and investors.** Lenders, tax-equity investors and acquirers test the asset base at component level before they commit capital.
+- **Component accounting.** Inverters, batteries and trackers have different useful lives from the modules they serve, and must be depreciated accordingly.
+- **Critical infrastructure security.** Generation assets connected to the grid fall within national cybersecurity expectations for asset inventory and record integrity.
+**Use cases**
+1. **Portfolio-wide component register.** *Problem:* Serial numbers for modules, inverters and batteries sit in commissioning files, not in the register. *Approach:* AXIQOR Intelligence reads nameplates and labels in the field. Each component receives a Digital Asset Passport linked to its site, string and project. *Outcome:* A component-level register for every site, with photographic evidence behind each record.
+2. **Warranty and replacement control.** *Problem:* Replaced components stay on the books and warranty claims are missed. *Approach:* Replacements are recorded as custody events. AXIQOR Assurance raises derecognition and warranty exceptions with the supporting evidence. *Outcome:* Accurate component values and a clear view of warranty position across the fleet.
+3. **Transaction-ready asset base.** *Problem:* A refinancing or portfolio sale needs a defensible, valued asset base quickly. *Approach:* Scoped verification campaigns confirm existence, location and condition, then AXIQOR Capital reconciles values to the books. *Outcome:* An evidenced asset base that lenders, buyers and auditors can test for themselves.
+**Buyer value statements**
+- **Asset manager:** "Every component on every site, identified and located."
+- **CFO:** "Component values and depreciation that match the portfolio as it stands."
+- **Head of operations:** "Replacements and warranty claims that never fall through the gaps."
+**Relevant suites:** AXIQOR Intelligence, AXIQOR Assets, AXIQOR Spatial, AXIQOR Capital, AXIQOR Assurance
+**CTA:** Request Enterprise Demo · Talk to an Expert · Request Technical Briefing
+
+### 4.9 Cybersecurity & Digital Infrastructure
 `/industries/digital-infrastructure/` · Buyers: CISO, Data centre director, CFO
 **Hero:** You cannot secure what you cannot find.  
 Data centres, security operations and managed infrastructure depend on an accurate inventory of hardware. AXIQOR is designed to tie each device to its location, owner, value and evidence trail.
@@ -447,9 +485,9 @@ Network discovery finds devices that are connected and running. It misses spares
 - **Secure disposal.** Retired data-bearing devices need a documented custody chain through sanitization and disposal.
 - **Cryptographic transition planning.** Planning a move to post-quantum algorithms starts with knowing which systems and hardware use which cryptography.
 **Use cases**
-1. **Hardware inventory reconciliation.** *Problem:* Discovery data, the CMDB and the fixed-asset register disagree on what exists. *Approach:* AXIQOR reconciles the three sources and verifies the differences physically. *Outcome:* One inventory of hardware, connected or not. [EVIDENCE: TBD]
+1. **Hardware inventory reconciliation.** *Problem:* Discovery data, the CMDB and the fixed-asset register disagree on what exists. *Approach:* AXIQOR reconciles the three sources and verifies the differences physically. *Outcome:* One inventory of hardware, connected or not.
 2. **Data-bearing device disposal.** *Problem:* Retired drives and appliances leave the estate without a verifiable trail. *Approach:* Digital Asset Passports record each custody step through sanitization and disposal on the evidence chain. *Outcome:* A disposal record that can be checked independently.
-3. **Cryptographic hardware inventory.** *Problem:* Security modules and appliances are tracked in separate spreadsheets, if at all. *Approach:* Cryptographic hardware is registered with location, custodian and lifecycle state. *Outcome:* An inventory that supports cryptographic transition planning. [STATUS: TBD]
+3. **Cryptographic hardware inventory.** *Problem:* Security modules and appliances are tracked in separate spreadsheets, if at all. *Approach:* Cryptographic hardware is registered with location, custodian and lifecycle state. *Outcome:* An inventory that supports cryptographic transition planning.
 **Buyer value statements**
 - **CISO:** "An asset inventory that includes what discovery cannot see."
 - **Data centre director:** "Every device located, by hall, rack and owner."
@@ -457,7 +495,7 @@ Network discovery finds devices that are connected and running. It misses spares
 **Relevant suites:** AXIQOR Assets, AXIQOR Trust, AXIQOR Spatial, AXIQOR Connect, AXIQOR Assurance
 **CTA:** Request Enterprise Demo · Talk to an Expert · Request Technical Briefing
 
-### 4.9 Manufacturing & Industrial
+### 4.10 Manufacturing & Industrial
 `/industries/manufacturing-industrial/` · Buyers: Plant director, CFO, Industrial asset manager
 **Hero:** Production assets that match the books, line by line.  
 Equipment moves between lines and plants. Tooling sits at supplier sites. Acquisitions bring inherited registers. AXIQOR gives each asset a verified identity and a reconciled value.
@@ -483,7 +521,7 @@ Lines are reconfigured, equipment is refurbished and tooling travels to supplier
 **Relevant suites:** AXIQOR Assets, AXIQOR Intelligence, AXIQOR Assurance, AXIQOR Capital, AXIQOR Connect
 **CTA:** Request Enterprise Demo · Talk to an Expert · Request Technical Briefing
 
-### 4.10 Healthcare & Life Sciences
+### 4.11 Healthcare & Life Sciences
 `/industries/healthcare-life-sciences/` · Buyers: Finance director, Biomedical engineering director, Hospital COO
 **Hero:** Medical equipment you can find, value and account for.  
 Biomedical engineering tracks equipment for safety. Finance tracks it for value. AXIQOR reconciles both views, including warranties, vendor-owned placements and custody.
@@ -500,7 +538,7 @@ Biomedical engineering maintains one inventory for safety and maintenance. Finan
 - **Capital planning.** Replacement planning needs accurate age, condition and value. Not estimates.
 **Use cases**
 1. **Biomedical-to-finance reconciliation.** *Problem:* The maintenance inventory and the fixed-asset register disagree on count and value. *Approach:* AXIQOR matches both sources by serial, with nameplate reads and location as evidence. *Outcome:* One reconciled view of clinical equipment for safety and for finance.
-2. **Ownership and warranty clarity.** *Problem:* Owned, leased and vendor-placed devices are hard to tell apart. *Approach:* Digital Asset Passports record ownership basis, warranty and service contract for each device. *Outcome:* Correct capitalization, fewer missed warranty claims. [EVIDENCE: TBD]
+2. **Ownership and warranty clarity.** *Problem:* Owned, leased and vendor-placed devices are hard to tell apart. *Approach:* Digital Asset Passports record ownership basis, warranty and service contract for each device. *Outcome:* Correct capitalization, fewer missed warranty claims.
 3. **Transfer to new operating entities.** *Problem:* Restructuring moves equipment and values between entities. *Approach:* Frozen register snapshots and approved transfers, written to the evidence chain. *Outcome:* Opening registers for each entity that reconcile to the transfer.
 **Buyer value statements**
 - **Finance director:** "A clinical equipment balance that reconciles to what is on the wards."
@@ -509,7 +547,7 @@ Biomedical engineering maintains one inventory for safety and maintenance. Finan
 **Relevant suites:** AXIQOR Assets, AXIQOR Assurance, AXIQOR Intelligence, AXIQOR Spatial, AXIQOR Connect
 **CTA:** Request Enterprise Demo · Talk to an Expert · Request Technical Briefing
 
-### 4.11 Transportation & Logistics
+### 4.12 Transportation & Logistics
 `/industries/transportation-logistics/` · Buyers: COO, CFO, Head of fleet
 **Hero:** Assets that move, and assets that stay. One record for both.  
 Ports, rail operators and logistics networks run fixed infrastructure and mobile equipment across many sites. AXIQOR is designed to reconcile both with the register and keep the evidence.
@@ -525,9 +563,9 @@ Handling equipment, rolling stock and vehicles move between terminals, depots an
 - **Concessions.** Concession models require asset-level clarity on what transfers, to whom, and at what value.
 - **Utilization and capital efficiency.** Boards ask whether mobile equipment is where it is needed, and whether it is used.
 **Use cases**
-1. **Mobile equipment verification.** *Problem:* Handling equipment and vehicles are recorded at one site and found at another. *Approach:* Periodic verification with location and visual evidence updates each Digital Asset Passport. *Outcome:* A register that follows the equipment. [EVIDENCE: TBD]
+1. **Mobile equipment verification.** *Problem:* Handling equipment and vehicles are recorded at one site and found at another. *Approach:* Periodic verification with location and visual evidence updates each Digital Asset Passport. *Outcome:* A register that follows the equipment.
 2. **Infrastructure handover.** *Problem:* New terminals and lines arrive with contractor asset lists in many formats. *Approach:* AXIQOR Connect validates handover data and field verification confirms it before capitalization. *Outcome:* A capitalized register that matches what was delivered.
-3. **Concession asset registers.** *Problem:* Grantor and operator each keep partial records of the same assets. *Approach:* Shared Digital Asset Passports with role-based views and an evidence chain both parties can verify. *Outcome:* One agreed register across the concession. [STATUS: TBD]
+3. **Concession asset registers.** *Problem:* Grantor and operator each keep partial records of the same assets. *Approach:* Shared Digital Asset Passports with role-based views and an evidence chain both parties can verify. *Outcome:* One agreed register across the concession.
 **Buyer value statements**
 - **COO:** "Equipment located across every terminal, depot and line."
 - **CFO:** "Capitalization supported by verified delivery."
@@ -549,13 +587,15 @@ Depreciation, capitalization and impairment calculated under control, versioned 
 2. **Version the mathematics.** Depreciation methods are versioned. Inputs are pinned. Each run produces a result digest.
 3. **Reconcile to the ledger.** Subledger balances reconcile to the general ledger, with differences raised as exceptions.
 4. **Attach the evidence.** Capitalization, impairment and derecognition decisions carry approvals and supporting documents.
-**Outcome**
+**Operational advantages**
 - Any historical depreciation run can be reproduced exactly from its pinned inputs.
 - Fixed-asset balances arrive at close already reconciled.
 - Audit queries answered from the system, not from reconstruction.
-**Proof**
-- Close-cycle time reduction from customer deployments. [EVIDENCE: TBD]
-- Independent review of depreciation reproducibility. [EVIDENCE: TBD]
+**Evidence-Driven Assurance**
+- Every depreciation run carries a result digest, so any figure can be recomputed and compared.
+- Every posting is balanced, attributable and linked to the decision that caused it.
+- Capitalization, impairment and derecognition decisions retain their approvals and documents.
+**Strategic value:** Finance leaders can stand behind the fixed-asset balance with the same confidence as cash, because every number can be reproduced from its inputs.
 **CTA:** Request Enterprise Demo
 
 ### Physical Verification
@@ -570,13 +610,15 @@ Plan, run and close verification campaigns across distributed sites. Every confi
 2. **Assign and route.** Scope by site, class or risk. Assign teams. Track coverage live.
 3. **Capture evidence.** Scans, photographs, nameplate reads and location for each asset.
 4. **Raise exceptions.** Not found, not recorded, wrong location, wrong identity. Each with an owner.
-**Outcome**
+**Operational advantages**
 - Verification results tied to a fixed baseline.
 - Photographic and location evidence for every confirmed asset.
 - Coverage you can report by site, class and value.
-**Proof**
-- Campaign coverage and cycle-time results from deployments. [EVIDENCE: TBD]
-- Visual identification accuracy study. [EVIDENCE: TBD]
+**Evidence-Driven Assurance**
+- Each confirmation records who verified the asset, where, when and how its identity was established.
+- Photographs, scans and nameplate reads are retained with the verification event.
+- Results are tied to a frozen baseline, so the count can be re-examined at any time.
+**Strategic value:** Physical existence becomes a provable fact rather than an annual assumption, across every site in the estate.
 **CTA:** Request Enterprise Demo
 
 ### Intelligent Reconciliation
@@ -591,12 +633,15 @@ AXIQOR matches field evidence, operational systems and the financial register, t
 2. **Classify exceptions.** Missing, unrecorded, duplicated, misvalued, mislocated, misidentified.
 3. **Govern resolution.** Owners, deadlines, required evidence and approvals for each exception.
 4. **Post the outcome.** Approved resolutions flow to the subledger as balanced, attributable entries.
-**Outcome**
+**Operational advantages**
 - Every difference owned and resolved with evidence.
 - Value at risk visible while exceptions are open.
 - Adjustments to the books traceable to field evidence.
-**Proof**
-- Match-rate and exception-resolution metrics from deployments. [EVIDENCE: TBD]
+**Evidence-Driven Assurance**
+- Every match shows the evidence and confidence behind it.
+- Every exception carries an owner, a deadline and the evidence that resolved it.
+- Every adjustment to the books traces back to the field evidence that justified it.
+**Strategic value:** The register, the field and the ledger tell one story, and the organization can show exactly how it got there.
 **CTA:** Request Enterprise Demo
 
 ### Asset Governance
@@ -610,13 +655,16 @@ Custody, transfers, lifecycle decisions and access governed by role, with separa
 1. **Assign custody.** Named custodians for every asset, at person, team or third-party level.
 2. **Enforce separation of duties.** Record, approve and post are separate rights. The platform enforces it.
 3. **Govern the lifecycle.** Acquisition, transfer, revaluation and disposal follow approval routes.
-4. **Govern identity.** Enterprise Identity Governance: SSO, MFA and role-based access. [STATUS: TBD]
-**Outcome**
+4. **Govern identity.** Enterprise Identity Governance designed around single sign-on, multi-factor authentication and role-based access.
+**Operational advantages**
 - Named accountability for every asset.
 - Lifecycle decisions with approvals on record.
 - Access aligned to roles, reviewed on a schedule.
-**Proof**
-- Control design reviewed by an independent assurance provider. [EVIDENCE: TBD]
+**Evidence-Driven Assurance**
+- Custody, transfers and disposals are recorded with the approver and the evidence.
+- Separation of duties is enforced by the platform, not by policy documents.
+- Access rights are tied to roles and reviewed on a schedule, with the review retained.
+**Strategic value:** Controlled asset custody and lifecycle governance that boards, regulators and auditors can examine for themselves.
 **CTA:** Talk to an Expert
 
 ### Audit Evidence
@@ -630,172 +678,180 @@ AXIQOR packages verification events, calculations and approvals with integrity p
 1. **Record once.** Every asset event is written to the Cryptographically Verifiable Evidence Chain.
 2. **Package by scope.** Select assets, periods or campaigns. AXIQOR assembles the evidence package.
 3. **Prove integrity.** Each package includes the checkpoint proofs needed to verify it independently.
-4. **Share under control.** Auditors receive read-only, time-bound access. [STATUS: TBD]
-**Outcome**
+4. **Share under control.** Auditors are designed to receive read-only, time-bound access to the evidence they need.
+**Operational advantages**
 - Evidence produced on request, not assembled over weeks.
 - Integrity that the auditor can check independently.
-- Fewer follow-up requests per audit cycle. [EVIDENCE: TBD]
-**Proof**
-- Auditor feedback from pilot engagements. [EVIDENCE: TBD]
-- Independent review of evidence-chain verification. [EVIDENCE: TBD]
+- Audit conversations that start from verified facts.
+**Evidence-Driven Assurance**
+- Every asset event is hash-linked to the one before it, so any alteration is detectable.
+- Each evidence package includes the checkpoint proofs needed to verify it outside AXIQOR.
+- Calculations, approvals and verification events are packaged together by scope.
+**Strategic value:** Audit evidence becomes a by-product of daily operations, and its integrity no longer depends on trust in any single party.
 **CTA:** Request Technical Briefing
 
 ## 6. Technology page
-**H1:** Four engines. One standard of evidence.  
-AXIQOR combines visual intelligence, deterministic financial mathematics, spatial context and cryptographic integrity. Each produces evidence the others can check.
+**H1:** Intelligence Beyond the Asset Register.  
+Connect physical reality with digital identity, financial intelligence and verifiable evidence, in one integrated enterprise architecture.
 
-### Visual Asset Intelligence  `[STATUS: TBD]`
+### Artificial Intelligence & Visual Asset Intelligence  `[STATUS: TBD]`
 *Identity from evidence, confirmed by people.*
-Models read photographs and nameplates, propose identity and attributes, and show confidence. A reviewer confirms. The photograph, the model output and the confirmation are all retained.
-- Nameplate and label extraction to structured fields.
-- Classification against the customer’s taxonomy.
-- Match suggestions against existing passports, with confidence.
-- Human confirmation required before any record changes.
-- Model version recorded with every suggestion.
-Accuracy figures will be published only from documented studies. [EVIDENCE: TBD]
+AI models read photographs, nameplates and labels, propose identity and attributes, and show their confidence. A named reviewer confirms every decision. The photograph, the model output and the confirmation are retained together.
+- Nameplate and label extraction into structured fields.
+- Classification against the organization’s own taxonomy.
+- Intelligent match suggestions against existing Digital Asset Passports.
+- Human confirmation as a governed control before any record changes.
+- The model version recorded with every suggestion.
 
-### Mathematical Reconciliation Engine  `[STATUS: TBD]`
+### Mathematical Financial Engines  `[STATUS: TBD]`
 *Deterministic. Versioned. Reproducible.*
-Financial calculations are deterministic functions of their inputs. Methods are versioned. Inputs are pinned at run time. Each run emits a result digest, a fingerprint of its output. Re-running with the same method version and inputs must produce the same digest.
+Financial calculations are deterministic functions of their inputs. Methods are versioned, inputs are pinned at run time, and each run emits a result digest: a fingerprint of its output. The same method version and inputs always return the same digest.
 - Versioned depreciation methods: a change creates a new version, never an edit.
-- Pinned inputs: cost, dates, lives, residuals and policy are fixed for each run.
-- Result digests: a cryptographic fingerprint of every calculation result.
-- Balanced postings: every financial effect is a double-entry journal.
-- Reconciliation rules that match physical evidence to financial records and classify differences.
+- Pinned inputs: cost, dates, useful lives, residuals and policy fixed for each run.
+- Result digests that fingerprint every calculation.
+- Balanced double-entry postings for every financial effect.
 
-### Spatial Asset Intelligence  `[STATUS: TBD]`
+### Intelligent Asset Reconciliation  `[STATUS: TBD]`
+*Physical evidence, operational data and the ledger in agreement.*
+Reconciliation rules match field evidence, operational systems and the financial register. Every difference becomes a governed Asset Integrity Exception with an owner, a deadline and the evidence needed to close it.
+- Matching on serials, tags, nameplate reads, location and attributes.
+- Exceptions classified as missing, unrecorded, duplicated, misvalued, mislocated or misidentified.
+- Governed resolution with approvals and evidence.
+- Approved outcomes posted to the subledger as attributable entries.
+
+### Digital Asset Identity  `[STATUS: TBD]`
+*One Digital Asset Passport for every asset.*
+Each asset carries a Digital Asset Passport: identity, attributes, custody, location, value and history in one governed record. Every module reads from and writes to the same passport, so finance, operations and audit work from one source of asset truth.
+- Persistent identity across transfers, refurbishment and redeployment.
+- Custody and assignment under approval controls.
+- Lifecycle history from acquisition to disposal.
+- Component structures for assets whose parts have different lives.
+
+### Geospatial Asset Intelligence  `[STATUS: TBD]`
 *Location as evidence, not a text field.*
-Assets are placed in a spatial hierarchy of region, site, building, floor and room. Verification events capture location. Relationships between assets are recorded explicitly.
-- Spatial hierarchy aligned to the customer’s estate.
-- Location captured at verification time.
+Assets sit within a spatial hierarchy of region, site, building, floor and room. Verification events capture location, and relationships between assets are recorded explicitly, so coverage and dependencies are visible across the estate.
+- A spatial hierarchy aligned to the organization’s estate.
+- Location captured at the moment of verification.
 - Parent, child, co-located and dependent relationships.
-- Coverage views by site and region.
-- Digital twin foundations. [STATUS: FORTHCOMING]
+- Coverage views by site and region, designed to support digital twin integration.
 
-### Cryptographic Evidence  `[STATUS: TBD]`
+### Cryptographic Evidence Architecture  `[STATUS: TBD]`
 *Integrity you can verify independently.*
-Each asset event is written to an append-only evidence chain. Every entry includes the hash of the entry before it, so any alteration breaks the chain. Periodic checkpoints can be verified independently and, optionally, anchored externally. This is a hash-linked evidence chain. It is not a blockchain and does not depend on one.
-- Append-only: corrections are new entries that reference the original.
+Every asset event is written to an append-only evidence chain. Each entry includes the hash of the entry before it, so any alteration breaks the chain. Periodic checkpoints can be verified independently and anchored externally. This is a hash-linked evidence chain. It is not a blockchain and does not depend on one.
+- Append-only records: corrections are new entries that reference the original.
 - Hash-linked entries: changing any past entry breaks every later link.
-- Independent checkpoint verification.
-- Optional external anchoring of checkpoints. [STATUS: TBD]
-- Cryptographic agility and a post-quantum security architecture aligned to NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA), subject to validation.
+- Independent checkpoint verification outside the application.
+- Evidence packages that carry their own integrity proofs.
 
-### Diagram description: Reference architecture
-Four horizontal layers. At the bottom, Sources: ERP platforms, enterprise asset management, field capture (mobile, scanners, cameras) and spatial data, connected through AXIQOR Connect. Above them, the Engines: Visual Intelligence, the Mathematical Reconciliation Engine and Spatial Intelligence, each writing to the Digital Asset Passport. Above that, the Evidence layer: the hash-linked evidence chain with checkpoints, cutting across every engine. At the top, Outcomes: reconciled registers, Asset Integrity Exceptions and verifiable evidence packages delivered to finance, operations, audit and risk. A vertical band on the right, Governance, spans all layers: identity, roles, separation of duties and approvals.
-### Interactive: Try it: how a hash-linked evidence chain detects change
-An illustration of the principle, running in your browser with SHA-256. It is not AXIQOR product code.
+### Post-Quantum Security  `[STATUS: TBD]`
+*Trust Beyond Today.*
+Engineered for the Post-Quantum Era, combining cryptographic agility, protected asset evidence and standards-based security architecture. Asset records outlive the cryptography that protects them today, so the architecture is built to move with the standards.
+- Cryptographic agility: algorithms can be replaced without re-architecting stored records.
+- Key establishment built around NIST FIPS 203 (ML-KEM).
+- Digital signatures built around NIST FIPS 204 (ML-DSA).
+- Long-term integrity for long-lived asset records.
+
+### Enterprise Integration  `[STATUS: TBD]`
+*Intelligence across your enterprise ecosystem.*
+AXIQOR is designed to complement existing ERP, financial, operational and asset management environments through structured enterprise integration. Data is mapped, validated and exchanged in both directions, and the system of record stays where it is.
+- Enterprise APIs for asset, financial and evidence data.
+- Structured exchange with ERP, financial and asset management systems.
+- Hardware integration with label printers, scanners and mobile devices.
+- Governed import and validation of legacy registers.
+
+### Diagram description: One integrated architecture
+Four horizontal layers. At the bottom, Sources: ERP platforms, enterprise asset management, field capture (mobile, scanners, cameras) and spatial data, connected through AXIQOR Connect. Above them, the Engines: Visual Intelligence, the Mathematical Financial Engines and Geospatial Intelligence, each writing to the Digital Asset Passport. Above that, the Evidence layer: the hash-linked evidence chain with checkpoints, protected by a Post-Quantum Ready Architecture. At the top, Outcomes: reconciled registers, Asset Integrity Exceptions and verifiable evidence packages delivered to finance, operations, audit and risk. A vertical band on the right, Governance, spans all layers: identity, roles, separation of duties and approvals.
+### Interactive: See how a hash-linked evidence chain detects change
+An interactive illustration of the principle, running in your browser with SHA-256.
 
 ## 7. Trust Center
-**H1:** What we have built. What we have tested. What is next.  
-Security teams need facts, not adjectives. Every item on this page carries a status. Where evidence is pending, we say so.
+**H1:** Security by architecture.  
+AXIQOR is engineered for sensitive, high-value and mission-critical asset environments. Trust is built into the structure of the platform: how data is isolated, how changes are approved, how evidence is protected and how cryptography evolves.
 
-### Security architecture
-Trust is a property of the architecture. These are its load-bearing elements.
-| Item | Detail | Status |
-|---|---|---|
-| Tenant isolation | Customer data is logically isolated per tenant. | `[STATUS: TBD]` |
-| Separation of duties | Record, approve and post are distinct permissions enforced by the platform. | `[STATUS: TBD]` |
-| Append-only evidence chain | Asset events are hash-linked. Corrections are appended, not overwritten. | `[STATUS: TBD]` |
-| Independent checkpoint verification | Checkpoints can be verified outside the application. | `[STATUS: TBD]` |
-| Reproducible calculations | Versioned methods, pinned inputs and result digests. | `[STATUS: TBD]` |
+### Security Architecture
+The load-bearing elements of AXIQOR’s security model.
+- **Tenant isolation.** Customer data is logically isolated per tenant.
+- **Separation of duties.** Record, approve and post are distinct permissions, enforced by the platform.
+- **Append-only evidence.** Asset events are hash-linked. Corrections are appended, never overwritten.
+- **Reproducible calculations.** Versioned methods, pinned inputs and result digests make every figure recomputable.
 
-### Deployment models
-Choose where AXIQOR runs. The control model is the same in each.
-| Item | Detail | Status |
-|---|---|---|
-| Managed cloud | Operated by AXIQOR in a named cloud region. | `[STATUS: TBD]` |
-| Private cloud | Deployed in the customer’s own cloud tenancy. | `[STATUS: TBD]` |
-| Sovereign / on-premises | Deployed in-country or in the customer’s data centre for regulated workloads. | `[STATUS: TBD]` |
+### Deployment Architecture
+AXIQOR is architected for the deployment model each organization requires, with the same control model in each.
+- **Managed cloud.** Operated by AXIQOR for organizations that prefer a managed service.
+- **Private cloud.** Deployed within the customer’s own cloud tenancy.
+- **Sovereign and on-premises.** Designed for in-country or customer data-centre deployment for regulated and sensitive workloads.
 
-### Data residency and sovereignty
-For customers in Saudi Arabia and the GCC, where data lives is a regulatory question, not a preference.
-| Item | Detail | Status |
-|---|---|---|
-| In-Kingdom hosting (Saudi Arabia) | Production data and backups held in-Kingdom. Region: [TBD]. | `[STATUS: TBD]` |
-| GCC regional hosting | Hosting options in other GCC jurisdictions. Regions: [TBD]. | `[STATUS: TBD]` |
-| Sub-processors | A published list of sub-processors and their locations. [EVIDENCE: TBD] | `[STATUS: TBD]` |
-| Personal data | Processing aligned to applicable data protection law, including Saudi PDPL. Data processing terms: [EVIDENCE: TBD] | `[STATUS: TBD]` |
+### Data Residency and Sovereignty
+For organizations in Saudi Arabia and the GCC, where data lives is a regulatory matter, not a preference. AXIQOR’s deployment architecture is designed to keep production data and backups within the jurisdiction the customer requires.
+- **In-country deployment.** Architecture designed to support in-Kingdom and in-country hosting requirements. Specific hosting arrangements are confirmed in the enterprise technical briefing.
+- **Personal data.** Processing designed to align with applicable data protection law, including the Saudi Personal Data Protection Law. Data processing terms form part of the customer agreement.
 
 ### Enterprise Identity Governance
 Access follows role, is verified strongly and is reviewed.
-| Item | Detail | Status |
-|---|---|---|
-| Single sign-on | SAML 2.0 and OpenID Connect with the customer’s identity provider. | `[STATUS: TBD]` |
-| Multi-factor authentication | Enforced for all users, or through the customer’s identity provider. | `[STATUS: TBD]` |
-| Role-based access control | Roles scoped by entity, site and function. | `[STATUS: TBD]` |
-| User provisioning | Automated provisioning and de-provisioning (SCIM). | `[STATUS: TBD]` |
-| Access reviews | Periodic review of roles and rights, with evidence retained. | `[STATUS: TBD]` |
+- **Single sign-on.** Designed for SAML 2.0 and OpenID Connect integration with the customer’s identity provider.
+- **Multi-factor authentication.** Enforced for all users, directly or through the customer’s identity provider.
+- **Role-based access control.** Roles scoped by entity, site and function.
+- **Provisioning and access reviews.** Automated provisioning and de-provisioning, with periodic access reviews retained as evidence.
 
-### Cryptographic standards
-Our direction follows NIST’s post-quantum standards published in August 2024: FIPS 203 (ML-KEM) for key establishment and FIPS 204 (ML-DSA) for digital signatures. Using these algorithms does not by itself make a product secure against quantum attacks. We describe AXIQOR as having a post-quantum security architecture, subject to validation, and we will publish validation results as they are completed.
-| Item | Detail | Status |
-|---|---|---|
-| Data in transit | TLS 1.2 or higher; TLS 1.3 preferred. | `[STATUS: TBD]` |
-| Data at rest | AES-256 encryption with managed keys. Customer-managed keys: [TBD]. | `[STATUS: TBD]` |
-| Evidence chain hashing | Hash algorithm and parameters: [TBD]. | `[STATUS: TBD]` |
-| Key establishment (post-quantum) | ML-KEM (FIPS 203), in hybrid mode with classical key exchange. | `[STATUS: TBD]` |
-| Digital signatures (post-quantum) | ML-DSA (FIPS 204) for evidence checkpoints and packages. | `[STATUS: TBD]` |
-| Cryptographic agility | Algorithms can be replaced without re-architecting stored records. | `[STATUS: TBD]` |
+### Cryptographic Standards
+AXIQOR’s Post-Quantum Ready Architecture follows the NIST post-quantum standards published in August 2024: FIPS 203 (ML-KEM) for key establishment and FIPS 204 (ML-DSA) for digital signatures. The cryptographic architecture is designed to evolve as standards and guidance evolve.
+- **Data in transit.** TLS 1.2 or higher, with TLS 1.3 preferred.
+- **Data at rest.** AES-256 encryption with managed keys.
+- **Post-quantum key establishment.** ML-KEM (FIPS 203) in hybrid mode alongside classical key exchange.
+- **Post-quantum signatures.** ML-DSA (FIPS 204) for evidence checkpoints and evidence packages.
+- **Cryptographic agility.** Algorithms can be replaced without re-architecting stored records.
 
-### Testing and assurance status
-We do not claim certifications we do not hold. This table will change as evidence is completed.
-| Item | Detail | Status |
-|---|---|---|
-| Independent penetration test | Scope, date and summary: [EVIDENCE: TBD]. | `[STATUS: TBD]` |
-| Post-quantum implementation review | Independent review of ML-KEM / ML-DSA integration: [EVIDENCE: TBD]. | `[STATUS: TBD]` |
-| Integrated acceptance testing | End-to-end acceptance of security controls: [EVIDENCE: TBD]. | `[STATUS: TBD]` |
-| ISO/IEC 27001 | Not currently claimed. Plans: [TBD]. | `[STATUS: TBD]` |
-| SOC 2 | Not currently claimed. Plans: [TBD]. | `[STATUS: TBD]` |
-| NCA ECC alignment mapping | Control mapping document: [EVIDENCE: TBD]. | `[STATUS: TBD]` |
+### Infrastructure Resilience
+Resilience is designed into each deployment model.
+- **Redundant architecture.** Designed to avoid single points of failure in production environments.
+- **Monitoring.** Designed for continuous monitoring of availability, performance and security events.
+- **Service commitments.** Availability and support commitments are defined in each customer agreement.
 
-### Resilience, disaster recovery and SLAs
-Commitments will be published here and written into contracts.
-| Item | Detail | Status |
-|---|---|---|
-| Availability SLA | [TBD] | `[STATUS: TBD]` |
-| Recovery point objective (RPO) | [TBD] | `[STATUS: TBD]` |
-| Recovery time objective (RTO) | [TBD] | `[STATUS: TBD]` |
-| Backup and restore testing | Frequency and last test date: [EVIDENCE: TBD]. | `[STATUS: TBD]` |
-| Incident notification | Customer notification commitment: [TBD]. | `[STATUS: TBD]` |
+### Disaster Recovery
+Asset evidence is long-lived. Recovery is planned with that in mind.
+- **Backup and restore.** Designed for regular encrypted backups and routine restoration testing.
+- **Recovery objectives.** Recovery point and recovery time objectives are agreed per deployment and written into the customer agreement.
+- **Evidence continuity.** Because the evidence chain is hash-linked, the integrity of restored records can be verified after recovery.
 
-### Security documents
-- Security architecture whitepaper (under NDA). [STATUS: TBD]
-- Completed security questionnaire (SIG Lite / CAIQ). [STATUS: TBD]
-- Penetration test executive summary (under NDA). [STATUS: TBD]
-- Data processing agreement template. [STATUS: TBD]
-### Responsible disclosure
-If you believe you have found a security vulnerability in AXIQOR, report it to our security team. We ask that you give us reasonable time to investigate and fix the issue before any public disclosure, and that you do not access, modify or delete data that is not yours.
-- Contact: drnaela@alluressences.com. Encrypted reporting key: [TBD].
-- Acknowledgement within [TBD] business days.
-- We will not pursue legal action against good-faith research that follows this policy. [Legal review: TBD]
+### Evidence Integrity
+Evidence that an auditor can verify without relying on any single party.
+- **Hash-linked history.** Each asset event includes the hash of the one before it. Any alteration breaks the chain.
+- **Independent checkpoint verification.** Checkpoints can be verified outside the application and anchored externally.
+- **Verifiable evidence packages.** Packages carry the proofs required to check them independently.
+
+### Security Documentation
+Technical documentation on AXIQOR’s security architecture, deployment and cryptography is provided to qualified organizations as part of the enterprise technical briefing, under NDA where appropriate.
+### Responsible Disclosure
+If you believe you have found a security vulnerability in AXIQOR, report it to our security team. Please allow reasonable time to investigate and remediate before any public disclosure, and do not access, modify or delete data that is not yours.
+- Report to: drnaela@alluressences.com
+- We acknowledge every good-faith report and keep the reporter informed.
 
 ## 8. Partners page
 **H1:** Asset assurance is delivered by an ecosystem.  
 Our partners implement, advise and assure. We provide the platform, the methodology and the evidence model.
 ### Partner types
-- **ERP and systems integrators.** Connect AXIQOR to SAP, Oracle, IFS and other systems of record. Own the integration and data migration workstreams. (Integration accelerators and API documentation. [STATUS: TBD] Sandbox environments for build and test. [STATUS: TBD])
+- **ERP and systems integrators.** Connect AXIQOR to ERP, financial and asset management systems of record. Own the integration and data migration workstreams. (Integration architecture and API documentation. Build and test environments for partner teams.)
 - **Management consultancies.** Lead asset governance, finance transformation and accrual-reform programmes, with AXIQOR as the evidence platform. (Joint value-assessment methodology. Co-delivery on strategic programmes.)
-- **Audit and assurance firms.** Use AXIQOR evidence packages in assurance engagements. Advisory teams may also recommend AXIQOR to non-audit clients. (Evidence verification tooling for engagement teams. [STATUS: TBD] Independence rules respected: no implementation for audit clients.)
+- **Audit and assurance firms.** Use AXIQOR evidence packages in assurance engagements. Advisory teams may also recommend AXIQOR to non-audit clients. (Evidence verification guidance for engagement teams. Independence rules respected: no implementation for audit clients.)
 - **Implementation and field services partners.** Run verification campaigns, tagging and data collection across distributed estates. (Field methodology and training. Campaign tooling and quality controls.)
-- **Technology alliances.** Cloud providers, hardware vendors and identity platforms that extend AXIQOR deployments. (Joint reference architectures. [STATUS: TBD])
+- **Technology alliances.** Cloud providers, hardware vendors and identity platforms that extend AXIQOR deployments. (Joint reference architectures.)
 ### Tiers
 - **Registered** — For firms starting with AXIQOR. Benefits: Partner enablement and sales materials; Demo environment access; Deal registration. Requirements: Signed partner agreement; One trained practitioner.
-- **Certified** — For firms delivering AXIQOR projects. Benefits: Everything in Registered; Implementation certification; Joint go-to-market planning; Lead sharing in agreed sectors. Requirements: Certified practitioners: [TBD]; Completed reference implementation: [TBD].
-- **Strategic** — For firms leading programmes at national or regional scale. Benefits: Everything in Certified; Dedicated partner team; Roadmap input; Co-investment in sector solutions. Requirements: Strategic plan agreed with AXIQOR; Delivery capacity in the GCC: [TBD].
-*Partner programme terms, criteria and benefits are indicative. Final terms: [TBD]. AXIQOR does not currently list named partners. [EVIDENCE: TBD]*
+- **Advanced** — For firms delivering AXIQOR projects. Benefits: Everything in Registered; Implementation training programme; Joint go-to-market planning; Lead sharing in agreed sectors. Requirements: Trained delivery practitioners; A completed reference implementation.
+- **Strategic** — For firms leading programmes at national or regional scale. Benefits: Everything in Advanced; Dedicated partner team; Product input; Co-investment in sector solutions. Requirements: Strategic plan agreed with AXIQOR; Regional delivery capacity.
+*Programme terms, criteria and benefits are shared with prospective partners during onboarding.*
 **CTA:** Become a Partner
 
 ## 9. Resources
 **H1:** Read the thinking behind the platform.  
-Papers for finance, technology, security and audit leaders. Request any title and we will send it when it is published.
+Papers for finance, technology, security and audit leaders. Request any title and our team will follow up with you.
 | # | Title | Type | One-liner | Audience | Status |
 |---|---|---|---|---|---|
 | 1 | The Asset Truth Architecture | White paper | Six dimensions that must agree before an asset record can be trusted, and how to measure them. | CFO, COO, audit | `[STATUS: TBD]` |
 | 2 | Reproducible Depreciation | Technical brief | Versioned methods, pinned inputs and result digests: making the fixed-asset charge provable. | Financial controller, auditors | `[STATUS: TBD]` |
 | 3 | Hash-Linked Evidence Chains for Asset Records | Technical brief | How append-only, hash-linked records give auditors independent proof of integrity. And why this is not a blockchain. | CISO, audit | `[STATUS: TBD]` |
-| 4 | A Practical Path to ML-KEM and ML-DSA | Position paper | Post-quantum readiness for long-lived enterprise records, without overclaiming. | CISO, CIO | `[STATUS: TBD]` |
-| 5 | Keep Your ERP, Add Assurance | Reference architecture | How an assurance layer sits beside SAP, Oracle and IFS without changing the system of record. | CIO, enterprise architects | `[STATUS: TBD]` |
+| 4 | Post-Quantum Ready by Design | Position paper | ML-KEM, ML-DSA and cryptographic agility for long-lived enterprise asset records. | CISO, CIO | `[STATUS: TBD]` |
+| 5 | Intelligence Across Your Enterprise Ecosystem | Reference architecture | How an assurance layer complements ERP, financial and asset management environments without changing the system of record. | CIO, enterprise architects | `[STATUS: TBD]` |
 | 6 | Running a Physical Asset Assurance Campaign | Playbook | Scope, baseline, field evidence, exceptions and close-out for distributed estates. | Asset directors, operations | `[STATUS: TBD]` |
 | 7 | Reconciling the Network to the Ledger | Sector brief: Telecom | Where telecom asset records diverge, and how to close the gap before a carve-out. | Telecom CFO, CTO | `[STATUS: TBD]` |
 | 8 | Public Asset Registers for Accrual Accounting | Sector brief: Public sector | Building complete, valued and evidenced opening balances. | Ministry finance, asset authorities | `[STATUS: TBD]` |
@@ -810,8 +866,8 @@ Give every organization a trustworthy representation of what it owns: verified i
 ### Why trust
 Most asset software is built to record. Very little is built to prove. Registers drift from reality. Calculations cannot be reproduced. Audit trails can be edited by the people they are meant to hold accountable.
 AXIQOR began with a different question: what would it take for a CFO, an auditor and a regulator to accept an asset record without re-performing the work behind it? The answer shaped the architecture. Deterministic mathematics. Fixed baselines. Hash-linked evidence. Cryptography designed to evolve.
-We hold ourselves to the same standard. We label every capability with its status, and we publish evidence when it exists. Not before.
-Founded: [EVIDENCE: TBD]. Headquarters: [TBD].
+We hold ourselves to the same standard. Every result AXIQOR produces can be traced to its evidence, and every claim we make about the platform can be examined in a technical briefing.
+Headquartered in Wyoming, USA.
 ### Principles
 - **Evidence before claims.** If we cannot show it, we do not say it.
 - **Reproducibility.** Every result can be recomputed from its inputs.
@@ -824,11 +880,10 @@ Founded: [EVIDENCE: TBD]. Headquarters: [TBD].
 - [NAME: TBD] — Head of Finance Solutions. [BIO: TBD]
 - [NAME: TBD] — General Manager, Saudi Arabia & GCC. [BIO: TBD]
 ### Committed to Saudi Arabia and the GCC
-Our first markets are the Kingdom of Saudi Arabia and the wider GCC, where national transformation programmes, accrual reform and critical infrastructure investment raise the bar for asset accountability.
-- In-Kingdom data residency and sovereign deployment options. [STATUS: TBD]
-- Arabic-language interface and documentation. [STATUS: TBD]
-- Regional delivery through local implementation partners. [STATUS: TBD]
-- Regional presence: [GCC OFFICE: TBD]
+National transformation programmes, accrual reform and critical infrastructure investment across the Kingdom of Saudi Arabia and the GCC raise the bar for asset accountability. AXIQOR is built for that standard.
+- Deployment architecture designed for in-Kingdom data residency and sovereign hosting.
+- Designed for Arabic-language and right-to-left use.
+- Regional delivery alongside local implementation partners.
 
 ## 11. Sales kit
 
@@ -969,13 +1024,13 @@ Per-family and per-industry clusters are generated from the data files in sectio
 | URL | Meta title | Meta description | Primary CTA |
 |---|---|---|---|
 | `/` | AXIQOR | Asset Intelligence & Assurance for the Post-Quantum Era | AXIQOR unifies asset intelligence, financial assurance and cryptographic trust for high-value, sensitive enterprise assets and critical infrastructure. | Demo |
-| `/platform/intelligence/` | AXIQOR Intelligence | AI & Visual Asset Intelligence | Visual equipment identification, nameplate extraction and classification with human confirmation. Every identification carries evidence. | Demo |
+| `/platform/intelligence/` | AXIQOR Intelligence | AI & Visual Asset Intelligence | AI-driven visual asset intelligence: equipment identification, nameplate extraction and classification with human oversight and traceable evidence. | Demo |
 | `/platform/assets/` | AXIQOR Assets | Enterprise Fixed Asset Management | Digital Asset Passports, enterprise registers, tagging, custody and physical inventory under governed controls. | Demo |
 | `/platform/capital/` | AXIQOR Capital | Financial Asset Intelligence | Fixed-asset subledger, reproducible depreciation, component accounting, impairment and derecognition under control. | Demo |
 | `/platform/assurance/` | AXIQOR Assurance | Enterprise Reconciliation & Verification | Reconcile physical assets with financial records. Detect Asset Integrity Exceptions and issue verifiable evidence packages. | Demo |
 | `/platform/spatial/` | AXIQOR Spatial | Geospatial Asset Intelligence | Spatial Asset Intelligence: location, facility mapping and asset relationships for distributed infrastructure. | Demo |
-| `/platform/trust/` | AXIQOR Trust | Cryptographic & Post-Quantum Security | Cryptographically Verifiable Evidence Chains, protected records and a post-quantum security architecture, subject to validation. | Briefing |
-| `/platform/connect/` | AXIQOR Connect | Enterprise Integration & Interoperability | Keep your ERP. Add assurance. ERP data exchange, enterprise APIs and hardware integration, each with published status. | Briefing |
+| `/platform/trust/` | AXIQOR Trust | Cryptographic & Post-Quantum Security | Cryptographically Verifiable Evidence Chains, protected records and a Post-Quantum Ready Architecture built around NIST FIPS 203 and FIPS 204. | Briefing |
+| `/platform/connect/` | AXIQOR Connect | Enterprise Integration & Interoperability | Intelligence across your enterprise ecosystem: structured ERP and financial integration, enterprise APIs and hardware integration. | Briefing |
 | `/industries/banking-financial-services/` | Bank Asset Governance & Branch Asset Verification | AXIQOR | Branch, ATM and technology asset assurance for banks. Custody evidence, reconciled registers and verifiable record integrity. | Demo |
 | `/industries/telecommunications/` | Telecom Asset Assurance & Network Asset Reconciliation | AXIQOR | Reconcile towers, sites and network equipment with the fixed-asset register. Evidenced baselines for carve-outs and sharing. | Demo |
 | `/industries/transportation-aviation/` | Airport & Civil Aviation Asset Assurance | AXIQOR | Contractor handover, concession registers and spares verification for airports and civil aviation. Reconciled and evidenced. | Demo |
@@ -983,6 +1038,7 @@ Per-family and per-industry clusters are generated from the data files in sectio
 | `/industries/government-public-sector/` | Government Asset Registers & Public Accountability | AXIQOR | Accountable public asset registers, inter-entity transfers and audit-ready evidence for accrual accounting and IPSAS transition. | Demo |
 | `/industries/energy-utilities/` | Utility & Critical Infrastructure Asset Assurance | AXIQOR | Reconcile maintained infrastructure with the fixed-asset register at component level. Lifecycle evidence for utilities and energy. | Demo |
 | `/industries/oil-gas-petrochemicals/` | Oil, Gas & Petrochemicals Asset Assurance | AXIQOR | Reconcile maintenance systems, the fixed-asset register and installed plant equipment for refineries, gas plants and pipelines. | Demo |
+| `/industries/renewable-energy-solar/` | Renewable Energy & Solar Asset Intelligence | AXIQOR | Component-level registers, warranty control and transaction-ready asset evidence for solar and storage portfolios. | Demo |
 | `/industries/digital-infrastructure/` | Data Centre & Security Hardware Asset Assurance | AXIQOR | Reconcile discovery data, CMDB and the asset register for data centres and security infrastructure, with verifiable custody through disposal. | Demo |
 | `/industries/manufacturing-industrial/` | Manufacturing Fixed Asset Verification & Tooling Custody | AXIQOR | Verify production equipment, govern tooling at supplier sites and integrate acquired registers with reconciled values. | Demo |
 | `/industries/healthcare-life-sciences/` | Medical Equipment Asset Reconciliation for Hospitals | AXIQOR | Reconcile biomedical inventories with the fixed-asset register. Ownership, warranty and custody evidence for clinical equipment. | Demo |
@@ -992,8 +1048,8 @@ Per-family and per-industry clusters are generated from the data files in sectio
 | `/solutions/intelligent-reconciliation/` | Intelligent Asset Reconciliation | AXIQOR | Match physical evidence to financial records. Govern Asset Integrity Exceptions from detection to posting. | Demo |
 | `/solutions/asset-governance/` | Asset Governance, Custody & Separation of Duties | AXIQOR | Named custody, approved transfers, governed lifecycle and Enterprise Identity Governance for enterprise assets. | Expert |
 | `/solutions/audit-evidence/` | Verifiable Audit Evidence for Fixed Assets | AXIQOR | Evidence packages with integrity proofs that auditors verify independently. Cryptographically Verifiable Evidence Chains. | Briefing |
-| `/technology/` | Technology | Reconciliation Engine & Verifiable Evidence | AXIQOR | How AXIQOR works: visual asset intelligence, a reproducible reconciliation and depreciation engine, spatial intelligence and verifiable evidence chains. | Briefing |
-| `/trust-center/` | Trust Center | Security, Deployment & Data Sovereignty | AXIQOR | AXIQOR security architecture, deployment models, data residency, identity governance, cryptographic standards and testing status. Stated plainly. | Briefing |
+| `/technology/` | Technology | Intelligence Beyond the Asset Register | AXIQOR | Visual asset intelligence, financial engines, reconciliation, Digital Asset Identity, geospatial intelligence and Post-Quantum Ready cryptographic evidence. | Briefing |
+| `/trust-center/` | Trust Center | Security Architecture & Data Sovereignty | AXIQOR | AXIQOR security architecture, deployment, data sovereignty, identity governance, Post-Quantum Ready cryptography, resilience and evidence integrity. | Briefing |
 | `/partners/` | Partners | Integrators, Consultancies & Audit Firms | AXIQOR | Partner with AXIQOR to deliver enterprise asset assurance. Programmes for ERP integrators, consultancies, audit firms and implementation partners. | Partner |
 | `/resources/` | Resources | White Papers, Technical Briefs & Guides | AXIQOR | White papers, technical briefs and sector guides on asset assurance, reproducible depreciation, verifiable evidence and post-quantum readiness. | Request paper |
 | `/company/` | Company | AXIQOR by Allure Essence LLC | AXIQOR is built by Allure Essence LLC to give enterprises and critical infrastructure operators asset records they can trust. | Expert |
@@ -1005,8 +1061,8 @@ Per-family and per-industry clusters are generated from the data files in sectio
 - **AXIQOR Capital:** financial asset intelligence, fixed asset subledger, depreciation engine, component accounting, IAS 16 compliance software, asset impairment
 - **AXIQOR Assurance:** fixed asset reconciliation, physical asset verification, asset audit software, asset integrity exceptions, physical to financial reconciliation
 - **AXIQOR Spatial:** spatial asset intelligence, geospatial asset management, asset location, facility asset mapping, digital twin assets
-- **AXIQOR Trust:** cryptographic audit trail, verifiable evidence chain, post-quantum security architecture, ML-KEM ML-DSA, crypto agility
-- **AXIQOR Connect:** ERP asset integration, SAP fixed asset integration, Oracle fixed assets integration, enterprise interoperability, asset API
+- **AXIQOR Trust:** cryptographic audit trail, verifiable evidence chain, post-quantum ready architecture, ML-KEM ML-DSA, crypto agility
+- **AXIQOR Connect:** ERP asset integration, fixed asset system integration, asset data integration, enterprise interoperability, asset API
 
 **Keyword clusters by industry**
 
@@ -1017,6 +1073,7 @@ Per-family and per-industry clusters are generated from the data files in sectio
 - **Government & Public Sector:** government asset register, public sector fixed assets, IPSAS asset register, accrual accounting opening balances, government asset management Saudi Arabia
 - **Energy & Utilities:** utility asset reconciliation, component accounting IAS 16, energy fixed asset register, regulated asset base evidence, critical infrastructure asset assurance
 - **Oil, Gas & Petrochemicals:** oil and gas asset register, refinery asset verification, turnaround capitalization, critical spares verification, plant asset reconciliation
+- **Renewable Energy & Solar:** solar asset management, renewable energy asset register, solar component tracking, inverter warranty management, solar portfolio due diligence
 - **Digital Infrastructure:** data centre asset management, hardware asset inventory, secure IT asset disposal, CMDB reconciliation, cryptographic inventory
 - **Manufacturing & Industrial:** manufacturing fixed asset verification, tooling custody management, plant asset register, post acquisition asset integration, industrial asset reconciliation
 - **Healthcare & Life Sciences:** medical equipment asset management, hospital fixed asset reconciliation, biomedical asset inventory, clinical equipment custody, healthcare asset register

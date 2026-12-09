@@ -2,11 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
-import StatusBadge from '../../components/StatusBadge.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import Visual from '../../components/Visual.astro';
 import { solutions, type Solution } from '../../data/solutions';
 import { familyBySlug } from '../../data/families';
-import { fmt } from '../../lib/format';
+import { home } from '../../data/home';
 
 export function getStaticPaths() {
   return solutions.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -15,38 +15,71 @@ const { s } = Astro.props as { s: Solution };
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Solutions', href: '/solutions/' }, { label: s.name, href: `/solutions/${s.slug}/` }];
 const fams = s.families.map((f) => familyBySlug(f)!);
 const secondary = s.cta === 'briefing' ? 'demo' : 'briefing';
+const asImg = s.slug === 'audit-evidence'
+  ? { name: 'security/post-quantum-cryptography', alt: 'Macro view of a processor package on a circuit board, with a faint geometric lattice drawn over the die. Editorial image, not AXIQOR hardware.' }
+  : { name: 'platform/trust-enterprise-security-hardware', alt: 'Server chassis, expansion card, network transceiver and fiber-optic cable arranged on a dark surface.' };
 ---
 <Base title={s.metaTitle} description={s.metaDescription} crumbs={crumbs}>
-  <PageHero crumbs={crumbs} eyebrow={s.name} title={s.heroTitle} sub={s.heroSub} primary={s.cta} secondary={secondary} />
+  <PageHero crumbs={crumbs} eyebrow={s.name} title={s.heroTitle} sub={s.heroSub} primary={s.cta} secondary={secondary}>
+    <div slot="visual" class="hero-ph"><Visual name={s.image.name} alt={s.image.alt} ratio="4/3" priority sizes="(min-width: 1000px) 42vw, 100vw" /></div>
+  </PageHero>
 
-  <Section id="problem" eyebrow="01 · Problem" title={s.problem.title}>
+  <Section id="challenges" class="light" eyebrow="Business challenges" title={s.problem.title}>
     <div class="split">
-      <p class="lede" style="color:var(--text)">{s.problem.text}</p>
+      <p class="lede">{s.problem.text}</p>
       <ul class="ticks">{s.problem.points.map((p) => <li>{p}</li>)}</ul>
     </div>
   </Section>
 
-  <Section id="approach" tone="dark" eyebrow="02 · Approach" title="How AXIQOR does it.">
+  <Section id="approach" tone="dark" eyebrow="The AXIQOR Advantage" title="The AXIQOR approach.">
     <ol class="steps">
-      {s.approach.map((a) => (<li class="reveal"><div><h3>{a.step}</h3><p set:html={fmt(a.text)} /></div></li>))}
+      {s.approach.map((a) => (<li class="reveal"><div><h3>{a.step}</h3><p>{a.text}</p></div></li>))}
     </ol>
   </Section>
 
-  <Section id="outcome" eyebrow="03 · Outcome" title="What changes.">
+  <Section id="advantages" eyebrow="Operational advantages" title="What changes.">
     <div class="grid grid-3">
-      {s.outcomes.map((o) => <div class="card reveal"><p style="color:var(--text);font-size:var(--step-1);line-height:1.4" set:html={fmt(o)} /></div>)}
+      {s.outcomes.map((o) => <div class="card reveal"><p class="out">{o}</p></div>)}
     </div>
   </Section>
 
-  <Section id="proof" tone="alt" eyebrow="04 · Proof" title="Evidence, as it becomes available.">
-    <ul class="ticks">{s.proof.map((p) => <li set:html={fmt(p)} />)}</ul>
-    <p class="muted" style="margin-top:1.5rem;font-size:0.9rem">We publish results only from documented deployments and independent reviews.</p>
-    <h3 style="margin-top:3rem">Built with</h3>
-    <div class="grid grid-3">
+  <section id="assurance" class="section section--alt" aria-labelledby="as-h">
+    <div class="wrap as-grid">
+      <div class="as-media reveal"><Visual name={asImg.name} alt={asImg.alt} ratio="4/3" sizes="(min-width: 1000px) 45vw, 100vw" /></div>
+      <div>
+        <p class="eyebrow">Enterprise Assurance</p>
+        <h2 id="as-h">Evidence-Driven Assurance.</h2>
+        <ul class="ticks">{s.proof.map((p) => <li>{p}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <Section id="platform" eyebrow="Connected platform intelligence" title="Built on the AXIQOR platform.">
+    <div class="fam-grid">
       {fams.map((f) => (
-        <a class="card" href={`/platform/${f.slug}/`}><div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap"><span class="card-kicker">{f.category}</span><StatusBadge status={f.status} /></div><h3>{f.name}</h3><p>{f.promise}</p></a>
+        <a class="fam reveal" href={`/platform/${f.slug}/`}>
+          <Visual name={home.families.visuals[f.slug].name} alt="" ratio="4/3" sizes="(min-width: 1000px) 30vw, 100vw" />
+          <span class="card-kicker">{f.category}</span><span class="fam-t">{f.name}</span><span class="fam-l">{f.promise}</span>
+        </a>
       ))}
     </div>
   </Section>
+
+  <Section id="value" tone="dark" eyebrow="Strategic value" title={s.strategic}>
+    <p class="muted">Designed for {s.buyers.join(', ')}.</p>
+  </Section>
   <CtaBand title={`Discuss ${s.name.toLowerCase()} for your organization.`} primary={s.cta} secondary={s.cta === 'expert' ? 'demo' : 'expert'} tertiary={s.cta === 'briefing' ? null : 'briefing'} />
 </Base>
+<style>
+  .hero-ph { border-radius: var(--radius-lg); overflow: hidden; }
+  .out { color: var(--text); font-size: var(--step-1); line-height: 1.4; }
+  .as-grid { display: grid; gap: var(--space-7); align-items: center; }
+  @media (min-width: 1000px) { .as-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
+  .as-media :global(.visual) { border-radius: var(--radius-lg); }
+  .fam-grid { display: grid; gap: var(--space-6) var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+  .fam { display: grid; gap: 0.4rem; text-decoration: none; color: inherit; }
+  .fam :global(.visual) { border-radius: var(--radius); margin-block-end: 0.4rem; }
+  .fam-t { font: 600 1.1rem/1.3 var(--font-display); }
+  .fam-l { font-size: 0.92rem; color: var(--text-muted); }
+  #value :global(h2) { max-inline-size: 28ch; }
+</style>

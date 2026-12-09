@@ -1,13 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
+// Website legal notice. Reviewed text from legal counsel replaces this before public launch.
 ---
 <Base title="Cookie notice | AXIQOR" description="Cookie notice for the AXIQOR website, operated by Allure Essence LLC." noindex>
   <section class="section">
-    <div class="wrap" style="max-inline-size:46rem">
+    <div class="wrap legal" style="max-inline-size:46rem">
       <p class="eyebrow">Legal</p>
       <h1 style="font-size:var(--step-3)">Cookie notice</h1>
-      <p><span class="tbd">[LEGAL TEXT: TBD]</span> This page must be completed by legal counsel before launch, covering {site.legalEntity}, applicable law (including the Saudi Personal Data Protection Law where relevant), and the lead form's processing purposes.</p>
+      <p>This website does not use advertising or tracking cookies, and it does not set cookies to identify you.</p>
+      <h2>Session storage</h2>
+      <p>If you arrive through a campaign link, the website keeps the campaign source parameters in your browser's session storage for the duration of your visit, so that they can accompany an enquiry you choose to send. This information is cleared when you close the browser tab.</p>
+      <h2>If this changes</h2>
+      <p>If we introduce analytics or other cookies in future, we will update this notice and, where required, ask for your consent first.</p>
+      <h2>Contact</h2>
+      <p>{site.legalEntity}. Email <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
     </div>
   </section>
 </Base>
+<style>
+  .legal h2 { font-size: var(--step-1); margin-block: var(--space-6) var(--space-3); }
+  .legal p, .legal li { color: var(--text-muted); }
+</style>

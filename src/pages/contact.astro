@@ -20,7 +20,7 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Contact', href: '/contac
           <div><dt>Request Technical Briefing</dt><dd>Architecture, security, deployment and integration with your architects and security team.</dd></div>
           <div><dt>Talk to an Expert</dt><dd>A conversation on your asset assurance problem. No slides required.</dd></div>
         </dl>
-        <p class="muted" style="font-size:.85rem">{site.legalEntity} · {site.contact.headquarters}<br />Email: <a href={`mailto:${site.contact.salesEmail}`}>{site.contact.salesEmail}</a><br />Phone: <a href={site.contact.phoneHref}>{site.contact.phone}</a><br />Security reports: <a href={`mailto:${site.contact.securityEmail}`}>{site.contact.securityEmail}</a><br />Regional office: <span set:html={fmt(site.contact.regionalOffice)} /></p>
+        <p class="muted" style="font-size:.85rem">{site.legalEntity} · {site.contact.headquarters}<br />Email: <a href={`mailto:${site.contact.salesEmail}`}>{site.contact.salesEmail}</a><br />Phone: <a href={site.contact.phoneHref}>{site.contact.phone}</a><br />Security reports: <a href={`mailto:${site.contact.securityEmail}`}>{site.contact.securityEmail}</a></p>
       </div>
       <div class="form-card"><LeadForm /></div>
     </div>

@@ -27,7 +27,7 @@ p(doc('01-sitemap-navigation.md'));
 // 2. Homepage
 p(`## 2. Homepage copy`,
   `**Brand line:** ${site.brandLine}`, `**Supporting lines:**\n${li(site.supportingLines)}`,
-  `### 1 · Hero`, `**Category label:** ${home.hero.category.join(' · ')}`, `**Category note (always shown beside the label):** ${home.hero.categoryNote}`, `# ${home.hero.title}`, home.hero.sub,
+  `### 1 · Hero`, `**Category label:** ${home.hero.category.join(' · ')}`, `**Category note:** ${home.hero.categoryNote}`, `# ${home.hero.title}`, home.hero.sub,
   `**CTAs:** ${ctas.demo.label} · Explore Platform`, `*${home.hero.proofLine}*`,
   `**Hero visual:** full-bleed photograph (${home.hero.image.name}.webp): ${home.hero.image.alt} A compact illustrative Digital Asset Passport AX-000412 sits over the image.`,
   `### 2 · Trust strip`, li(home.strip.map((x) => x.label + (x.note ? ` (* ${x.note})` : ''))),
@@ -35,25 +35,25 @@ p(`## 2. Homepage copy`,
   `### 4 · ${home.families.eyebrow}: ${home.families.title}`, home.families.sub,
   ...families.map((f) => `- **${f.name}** — ${f.category}: ${f.promise} *(Image: ${home.families.visuals[f.slug].name}.webp)*`), '', `*${home.families.statusNote}*`,
   `### 5 · ${home.environments.eyebrow}: ${home.environments.title}`,
-  ...industries.map((i) => `- **${i.name}** — ${i.cardLine}${i.targetSector ? ' *(target sector)*' : ''}`), '', `*${home.environments.note}*`,
+  ...industries.map((i) => `- **${i.name}** — ${i.cardLine}`), '',
   `### 6 · ${home.pq.eyebrow}`, `## ${home.pq.title}`, home.pq.sub,
   `**Visual:** ${home.pq.image.alt}`,
   ...home.pq.items.map((x) => `- **${x.title}:** ${x.text}`), '', home.pq.standards,
   `### 7 · ${home.truth.eyebrow}`, `## ${home.truth.title}`, home.truth.sub,
   `| Dimension | Question | Evidence | Exception example |`, `|---|---|---|---|`,
   ...dimensions.map((d) => `| ${d.name} | ${d.question} | ${d.evidence} | ${d.exception} |`), '',
-  `### 8 · ${home.erp.title}`, home.erp.sub, `**Distinction strip:** ` + home.erp.distinction.map((d) => `${d.who} sell${d.who === 'AXIQOR' ? 's' : ''} ${d.sells}.`).join(' '),
+  `### 8 · ${home.erp.eyebrow}: ${home.erp.title}`, home.erp.sub, ...home.erp.points.map((x) => `- **${x.title}.** ${x.text}`), '',
   `### 9 · ${home.evidence.eyebrow}: ${home.evidence.title}`, ...home.evidence.items.map((x) => `- **${x.title}.** ${x.text}`), '',
-  `**${home.evidence.published.title}**`, li(home.evidence.published.items),
+  `**${home.evidence.published.title}**`, li(home.evidence.published.items), home.evidence.published.note,
   `### 10 · Final CTA`, `## ${home.finalCta.title}`, home.finalCta.sub, `**CTAs:** ${ctas.demo.label} · ${ctas.briefing.label} · ${ctas.expert.label}`);
 
 // 3. Platform
-p(`## 3. Platform page`, `**H1:** Seven product families. One source of asset truth.`,
-  `Status key: RELEASED = generally available · VALIDATED = acceptance-tested, not yet GA · FORTHCOMING = roadmap · TBD = not yet confirmed.`);
+p(`## 3. Platform page`, `**H1:** Seven modules. One source of asset truth.`,
+  `*Internal: status tags below are engineering records and are never shown on the public website.*`);
 for (const f of families) {
   p(`### ${f.name} — ${f.category}  ${st(f.status)}`, `**Promise:** ${f.promise}`, f.summary,
     f.bullets.map((b) => `- ${b.text}${b.status ? ' ' + st(b.status) : ''}`).join('\n'),
-    `**Buyer:** ${f.buyers.join(', ')}  \n**Replaces:** ${f.replaces}  \n**Enables:** ${f.enables}`);
+    `**Designed for:** ${f.buyers.join(', ')}  \n**Enterprise value:** ${f.enables}  \n**Operational advantage:** ${f.replaces}`, `**Benefits:** ${f.benefits.join(' · ')}`);
 }
 
 // 4. Industries
@@ -74,19 +74,19 @@ for (const s of solutions) {
   p(`### ${s.name}`, `\`/solutions/${s.slug}/\` · **H1:** ${s.heroTitle}  \n${s.heroSub}`,
     `**Problem — ${s.problem.title}** ${s.problem.text}\n${li(s.problem.points)}`,
     `**Approach**\n` + s.approach.map((a, n) => `${n + 1}. **${a.step}.** ${a.text}`).join('\n'),
-    `**Outcome**\n${li(s.outcomes)}`, `**Proof**\n${li(s.proof)}`, `**CTA:** ${ctas[s.cta].label}`);
+    `**Operational advantages**\n${li(s.outcomes)}`, `**Evidence-Driven Assurance**\n${li(s.proof)}`, `**Strategic value:** ${s.strategic}`, `**CTA:** ${ctas[s.cta].label}`);
 }
 
 // 6. Technology
 p(`## 6. Technology page`, `**H1:** ${technology.hero.title}  \n${technology.hero.sub}`);
-for (const l of technology.layers) p(`### ${l.name}  ${st(l.status)}`, `*${l.lead}*`, l.text, li(l.points), l.note || '');
+for (const l of technology.layers) p(`### ${l.name}  ${st(l.status)}`, `*${l.lead}*`, l.text, li(l.points));
 p(`### Diagram description: ${technology.diagram.title}`, technology.diagram.description,
   `### Interactive: ${technology.demo.title}`, technology.demo.sub);
 
 // 7. Trust Center
 p(`## 7. Trust Center`, `**H1:** ${trust.hero.title}  \n${trust.hero.sub}`);
-for (const s of trust.sections) p(`### ${s.title}`, s.intro, `| Item | Detail | Status |\n|---|---|---|\n` + s.rows.map((r) => `| ${r.item} | ${r.detail} | ${st(r.status)} |`).join('\n'));
-p(`### Security documents`, li(trust.documents), `### ${trust.disclosure.title}`, trust.disclosure.text, li(trust.disclosure.points));
+for (const s of trust.sections) p(`### ${s.title}`, s.intro, s.items.map((r) => `- **${r.title}.** ${r.text}`).join('\n'));
+p(`### ${trust.documentation.title}`, trust.documentation.text, `### ${trust.disclosure.title}`, trust.disclosure.text, li(trust.disclosure.points));
 
 // 8. Partners
 p(`## 8. Partners page`, `**H1:** ${partners.hero.title}  \n${partners.hero.sub}`, `### Partner types`,

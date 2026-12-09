@@ -1,82 +1,149 @@
-/** Technology page copy. */
+/**
+ * Technology page copy. Eight architecture sections, each with a photograph from the image library.
+ * `status` fields are internal engineering records and are never rendered publicly.
+ */
+type Layer = {
+  id: string;
+  name: string;
+  status: 'TBD';
+  lead: string;
+  text: string;
+  points: string[];
+  image: { name: string; alt: string };
+};
+
 export const technology = {
-  metaTitle: 'Technology | Reconciliation Engine & Verifiable Evidence | AXIQOR',
+  metaTitle: 'Technology | Intelligence Beyond the Asset Register | AXIQOR',
   metaDescription:
-    'How AXIQOR works: visual asset intelligence, a reproducible reconciliation and depreciation engine, spatial intelligence and verifiable evidence chains.',
+    'Visual asset intelligence, financial engines, reconciliation, Digital Asset Identity, geospatial intelligence and Post-Quantum Ready cryptographic evidence.',
   hero: {
-    eyebrow: 'Technology',
-    title: 'Four engines. One standard of evidence.',
-    sub: 'AXIQOR combines visual intelligence, deterministic financial mathematics, spatial context and cryptographic integrity. Each produces evidence the others can check.',
+    eyebrow: 'AXIQOR Technology',
+    title: 'Intelligence Beyond the Asset Register.',
+    sub: 'Connect physical reality with digital identity, financial intelligence and verifiable evidence, in one integrated enterprise architecture.',
+    image: { name: 'platform/intelligence-visual-asset-inspection', alt: 'Machine-vision camera reading the identification nameplate of an industrial electric motor (illustrative nameplate).' },
   },
   layers: [
     {
       id: 'visual',
-      name: 'Visual Asset Intelligence',
-      status: 'TBD' as const,
+      name: 'Artificial Intelligence & Visual Asset Intelligence',
+      status: 'TBD',
       lead: 'Identity from evidence, confirmed by people.',
-      text: 'Models read photographs and nameplates, propose identity and attributes, and show confidence. A reviewer confirms. The photograph, the model output and the confirmation are all retained.',
+      text: 'AI models read photographs, nameplates and labels, propose identity and attributes, and show their confidence. A named reviewer confirms every decision. The photograph, the model output and the confirmation are retained together.',
       points: [
-        'Nameplate and label extraction to structured fields.',
-        'Classification against the customer’s taxonomy.',
-        'Match suggestions against existing passports, with confidence.',
-        'Human confirmation required before any record changes.',
-        'Model version recorded with every suggestion.',
+        'Nameplate and label extraction into structured fields.',
+        'Classification against the organization’s own taxonomy.',
+        'Intelligent match suggestions against existing Digital Asset Passports.',
+        'Human confirmation as a governed control before any record changes.',
+        'The model version recorded with every suggestion.',
       ],
-      note: 'Accuracy figures will be published only from documented studies. [EVIDENCE: TBD]',
+      image: { name: 'platform/intelligence-visual-asset-inspection', alt: 'Machine-vision camera reading the identification nameplate of an industrial electric motor (illustrative nameplate).' },
     },
     {
       id: 'math',
-      name: 'Mathematical Reconciliation Engine',
-      status: 'TBD' as const,
+      name: 'Mathematical Financial Engines',
+      status: 'TBD',
       lead: 'Deterministic. Versioned. Reproducible.',
-      text: 'Financial calculations are deterministic functions of their inputs. Methods are versioned. Inputs are pinned at run time. Each run emits a result digest, a fingerprint of its output. Re-running with the same method version and inputs must produce the same digest.',
+      text: 'Financial calculations are deterministic functions of their inputs. Methods are versioned, inputs are pinned at run time, and each run emits a result digest: a fingerprint of its output. The same method version and inputs always return the same digest.',
       points: [
         'Versioned depreciation methods: a change creates a new version, never an edit.',
-        'Pinned inputs: cost, dates, lives, residuals and policy are fixed for each run.',
-        'Result digests: a cryptographic fingerprint of every calculation result.',
-        'Balanced postings: every financial effect is a double-entry journal.',
-        'Reconciliation rules that match physical evidence to financial records and classify differences.',
+        'Pinned inputs: cost, dates, useful lives, residuals and policy fixed for each run.',
+        'Result digests that fingerprint every calculation.',
+        'Balanced double-entry postings for every financial effect.',
       ],
-      note: '',
+      image: { name: 'platform/capital-financial-ledger', alt: 'Open financial ledger, calculator, tablet displaying charts and compact server on a desk.' },
+    },
+    {
+      id: 'reconciliation',
+      name: 'Intelligent Asset Reconciliation',
+      status: 'TBD',
+      lead: 'Physical evidence, operational data and the ledger in agreement.',
+      text: 'Reconciliation rules match field evidence, operational systems and the financial register. Every difference becomes a governed Asset Integrity Exception with an owner, a deadline and the evidence needed to close it.',
+      points: [
+        'Matching on serials, tags, nameplate reads, location and attributes.',
+        'Exceptions classified as missing, unrecorded, duplicated, misvalued, mislocated or misidentified.',
+        'Governed resolution with approvals and evidence.',
+        'Approved outcomes posted to the subledger as attributable entries.',
+      ],
+      image: { name: 'platform/assurance-field-verification-kit', alt: 'Rugged tablet, handheld scanner, sealed transport case and industrial valve on a dark surface.' },
+    },
+    {
+      id: 'identity',
+      name: 'Digital Asset Identity',
+      status: 'TBD',
+      lead: 'One Digital Asset Passport for every asset.',
+      text: 'Each asset carries a Digital Asset Passport: identity, attributes, custody, location, value and history in one governed record. Every module reads from and writes to the same passport, so finance, operations and audit work from one source of asset truth.',
+      points: [
+        'Persistent identity across transfers, refurbishment and redeployment.',
+        'Custody and assignment under approval controls.',
+        'Lifecycle history from acquisition to disposal.',
+        'Component structures for assets whose parts have different lives.',
+      ],
+      image: { name: 'platform/assets-tagged-precision-components', alt: 'Machined actuator-like component, rugged electronic module, metal identification tag and fasteners on a dark surface.' },
     },
     {
       id: 'spatial',
-      name: 'Spatial Asset Intelligence',
-      status: 'TBD' as const,
+      name: 'Geospatial Asset Intelligence',
+      status: 'TBD',
       lead: 'Location as evidence, not a text field.',
-      text: 'Assets are placed in a spatial hierarchy of region, site, building, floor and room. Verification events capture location. Relationships between assets are recorded explicitly.',
+      text: 'Assets sit within a spatial hierarchy of region, site, building, floor and room. Verification events capture location, and relationships between assets are recorded explicitly, so coverage and dependencies are visible across the estate.',
       points: [
-        'Spatial hierarchy aligned to the customer’s estate.',
-        'Location captured at verification time.',
+        'A spatial hierarchy aligned to the organization’s estate.',
+        'Location captured at the moment of verification.',
         'Parent, child, co-located and dependent relationships.',
-        'Coverage views by site and region.',
-        'Digital twin foundations. [STATUS: FORTHCOMING]',
+        'Coverage views by site and region, designed to support digital twin integration.',
       ],
-      note: '',
+      image: { name: 'platform/spatial-infrastructure-map', alt: 'Rugged tablet displaying an aerial map beside an industrial valve, binder and metal identification plate.' },
     },
     {
       id: 'crypto',
-      name: 'Cryptographic Evidence',
-      status: 'TBD' as const,
+      name: 'Cryptographic Evidence Architecture',
+      status: 'TBD',
       lead: 'Integrity you can verify independently.',
-      text: 'Each asset event is written to an append-only evidence chain. Every entry includes the hash of the entry before it, so any alteration breaks the chain. Periodic checkpoints can be verified independently and, optionally, anchored externally. This is a hash-linked evidence chain. It is not a blockchain and does not depend on one.',
+      text: 'Every asset event is written to an append-only evidence chain. Each entry includes the hash of the entry before it, so any alteration breaks the chain. Periodic checkpoints can be verified independently and anchored externally. This is a hash-linked evidence chain. It is not a blockchain and does not depend on one.',
       points: [
-        'Append-only: corrections are new entries that reference the original.',
+        'Append-only records: corrections are new entries that reference the original.',
         'Hash-linked entries: changing any past entry breaks every later link.',
-        'Independent checkpoint verification.',
-        'Optional external anchoring of checkpoints. [STATUS: TBD]',
-        'Cryptographic agility and a post-quantum security architecture aligned to NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA), subject to validation.',
+        'Independent checkpoint verification outside the application.',
+        'Evidence packages that carry their own integrity proofs.',
       ],
-      note: '',
+      image: { name: 'platform/trust-enterprise-security-hardware', alt: 'Server chassis, expansion card, network transceiver and fiber-optic cable arranged on a dark surface.' },
     },
-  ],
+    {
+      id: 'post-quantum',
+      name: 'Post-Quantum Security',
+      status: 'TBD',
+      lead: 'Trust Beyond Today.',
+      text: 'Engineered for the Post-Quantum Era, combining cryptographic agility, protected asset evidence and standards-based security architecture. Asset records outlive the cryptography that protects them today, so the architecture is built to move with the standards.',
+      points: [
+        'Cryptographic agility: algorithms can be replaced without re-architecting stored records.',
+        'Key establishment built around NIST FIPS 203 (ML-KEM).',
+        'Digital signatures built around NIST FIPS 204 (ML-DSA).',
+        'Long-term integrity for long-lived asset records.',
+      ],
+      image: { name: 'security/post-quantum-cryptography', alt: 'Macro view of a processor package on a circuit board, with a faint geometric lattice drawn over the die. Editorial image, not AXIQOR hardware.' },
+    },
+    {
+      id: 'integration',
+      name: 'Enterprise Integration',
+      status: 'TBD',
+      lead: 'Intelligence across your enterprise ecosystem.',
+      text: 'AXIQOR is designed to complement existing ERP, financial, operational and asset management environments through structured enterprise integration. Data is mapped, validated and exchanged in both directions, and the system of record stays where it is.',
+      points: [
+        'Enterprise APIs for asset, financial and evidence data.',
+        'Structured exchange with ERP, financial and asset management systems.',
+        'Hardware integration with label printers, scanners and mobile devices.',
+        'Governed import and validation of legacy registers.',
+      ],
+      image: { name: 'platform/connect-fiber-network-integration', alt: 'Network switch, open fiber distribution enclosure with yellow cables and a tagged compact device.' },
+    },
+  ] as Layer[],
   diagram: {
-    title: 'Reference architecture',
+    title: 'One integrated architecture',
     description:
-      'Four horizontal layers. At the bottom, Sources: ERP platforms, enterprise asset management, field capture (mobile, scanners, cameras) and spatial data, connected through AXIQOR Connect. Above them, the Engines: Visual Intelligence, the Mathematical Reconciliation Engine and Spatial Intelligence, each writing to the Digital Asset Passport. Above that, the Evidence layer: the hash-linked evidence chain with checkpoints, cutting across every engine. At the top, Outcomes: reconciled registers, Asset Integrity Exceptions and verifiable evidence packages delivered to finance, operations, audit and risk. A vertical band on the right, Governance, spans all layers: identity, roles, separation of duties and approvals.',
+      'Four horizontal layers. At the bottom, Sources: ERP platforms, enterprise asset management, field capture (mobile, scanners, cameras) and spatial data, connected through AXIQOR Connect. Above them, the Engines: Visual Intelligence, the Mathematical Financial Engines and Geospatial Intelligence, each writing to the Digital Asset Passport. Above that, the Evidence layer: the hash-linked evidence chain with checkpoints, protected by a Post-Quantum Ready Architecture. At the top, Outcomes: reconciled registers, Asset Integrity Exceptions and verifiable evidence packages delivered to finance, operations, audit and risk. A vertical band on the right, Governance, spans all layers: identity, roles, separation of duties and approvals.',
   },
   demo: {
-    title: 'Try it: how a hash-linked evidence chain detects change',
-    sub: 'An illustration of the principle, running in your browser with SHA-256. It is not AXIQOR product code.',
+    title: 'See how a hash-linked evidence chain detects change',
+    sub: 'An interactive illustration of the principle, running in your browser with SHA-256.',
   },
 };

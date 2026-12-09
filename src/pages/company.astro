@@ -5,44 +5,48 @@ import Section from '../components/Section.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { company as c } from '../data/company';
 import { site } from '../data/site';
-import { fmt } from '../lib/format';
+import Visual from '../components/Visual.astro';
+const leaders = c.leadership.filter((l) => !/TBD/.test(l.name));
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Company', href: '/company/' }];
 ---
 <Base title={c.metaTitle} description={c.metaDescription} crumbs={crumbs}>
-  <PageHero crumbs={crumbs} eyebrow={c.hero.eyebrow} title={c.hero.title} sub={c.hero.sub} primary="expert" secondary={null} />
+  <PageHero crumbs={crumbs} eyebrow={c.hero.eyebrow} title={c.hero.title} sub={c.hero.sub} primary="expert" secondary={null}>
+    <div slot="visual" class="hero-ph"><Visual name="industries/defense-aircraft-asset-inspection" alt="Technician inspecting an open equipment compartment on a military aircraft inside a hangar." ratio="4/3" priority sizes="(min-width: 1000px) 40vw, 100vw" /></div>
+  </PageHero>
   <Section id="mission" eyebrow={c.mission.title}>
     <p class="insight" style="max-inline-size:30ch;font-size:var(--step-3)">{c.mission.text}</p>
   </Section>
   <Section id="why-trust" tone="dark" eyebrow={c.origin.title} title="Most asset software is built to record. AXIQOR is built to prove.">
     <div class="split">
-      <div><p class="muted" set:html={fmt(c.origin.founding)} /><p class="muted">{site.legalEntity}</p></div>
+      <div><p class="muted">{site.legalEntity}</p><p class="muted">{c.origin.founding}</p></div>
       <div>{c.origin.paragraphs.map((p) => <p class="lede" style="color:var(--text)">{p}</p>)}</div>
     </div>
   </Section>
   <Section id="principles" eyebrow="Principles" title="How we work.">
     <div class="grid grid-4">{c.principles.map((p) => <div class="card reveal"><h3>{p.title}</h3><p>{p.text}</p></div>)}</div>
   </Section>
+  {leaders.length > 0 && (
   <Section id="leadership" tone="alt" eyebrow="Leadership" title="The team accountable for AXIQOR.">
     <div class="grid grid-3">
-      {c.leadership.map((l) => (
+      {leaders.map((l) => (
         <div class="card leader">
-          <div class="avatar" aria-hidden="true"></div>
-          <h3 set:html={fmt(l.name)} />
+          <h3>{l.name}</h3>
           <p class="card-kicker">{l.role}</p>
-          <p set:html={fmt(l.bio)} />
+          <p>{l.bio}</p>
         </div>
       ))}
     </div>
   </Section>
+  )}
   <Section id="gcc" tone="dark" eyebrow="Saudi Arabia & GCC" title={c.gcc.title}>
     <div class="split">
       <p class="lede" style="color:var(--text)">{c.gcc.text}</p>
-      <ul class="ticks">{c.gcc.points.map((p) => <li set:html={fmt(p)} />)}</ul>
+      <ul class="ticks">{c.gcc.points.map((p) => <li>{p}</li>)}</ul>
     </div>
   </Section>
   <CtaBand />
 </Base>
 <style>
-  .avatar { inline-size: 64px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(57,214,255,0.25), rgba(108,99,255,0.15) 60%, transparent 70%), var(--graphite); border: 1px dashed var(--line); }
+  .hero-ph { border-radius: var(--radius-lg); overflow: hidden; }
   .leader h3 { margin-block-start: 0.75rem; }
 </style>

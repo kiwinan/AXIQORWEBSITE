@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
-import StatusBadge from '../components/StatusBadge.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { resources as r } from '../data/company';
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Resources', href: '/resources/' }];
@@ -18,7 +17,7 @@ const topics = [...new Set(r.items.map((i) => i.topic))];
     <div class="grid grid-3" data-items>
       {r.items.map((i) => (
         <article class="card reveal" data-topic={i.topic}>
-          <div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="card-kicker">{i.type}</span><StatusBadge status={i.status} /></div>
+          <span class="card-kicker">{i.type}</span>
           <h2 class="res-h">{i.title}</h2>
           <p>{i.text}</p>
           <p class="res-aud">For: {i.audience}</p>

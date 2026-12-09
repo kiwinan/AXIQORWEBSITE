@@ -3,11 +3,10 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
 import AssetTruth from '../../components/AssetTruth.astro';
-import StatusBadge from '../../components/StatusBadge.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import Visual from '../../components/Visual.astro';
 import { families } from '../../data/families';
-import { statusMeaning } from '../../data/types';
-import { fmt } from '../../lib/format';
+import { home } from '../../data/home';
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Platform', href: '/platform/' }];
 const schema = [{
   '@type': 'SoftwareApplication',
@@ -15,66 +14,72 @@ const schema = [{
   applicationCategory: 'BusinessApplication',
   applicationSubCategory: 'Enterprise Asset Intelligence & Assurance',
   operatingSystem: 'Web',
-  description: 'Enterprise Asset Intelligence & Assurance platform with seven product families.',
+  description: 'Post-Quantum Ready Enterprise Asset Intelligence & Assurance platform with seven integrated modules.',
   publisher: { '@id': new URL('/#organization', Astro.site).toString() },
 }];
 ---
-<Base title="Platform | Enterprise Asset Intelligence & Assurance | AXIQOR" description="Seven AXIQOR product families on one platform: Intelligence, Assets, Capital, Assurance, Spatial, Trust and Connect. Status labelled for each." crumbs={crumbs} schema={schema}>
-  <PageHero crumbs={crumbs} eyebrow="Platform" title="Seven product families. One source of asset truth." sub="Each family answers a different question about your assets. Together they keep all six dimensions of the Asset Truth Architecture consistent, with evidence." />
+<Base title="Platform | Post-Quantum Ready Asset Intelligence | AXIQOR" description="Seven integrated AXIQOR modules on one platform, sharing one Digital Asset Passport, one evidence chain and one governance model." crumbs={crumbs} schema={schema}>
+  <PageHero crumbs={crumbs} eyebrow="AXIQOR Platform" title="Seven modules. One source of asset truth." sub="Each module answers a different question about your assets. Together they keep every dimension of the Asset Truth Architecture consistent, protected by cryptographic evidence and a Post-Quantum Ready Architecture.">
+    <div slot="visual" class="hero-ph"><Visual name="platform/assets-tagged-precision-components" alt="Machined actuator-like component, rugged electronic module, metal identification tag and fasteners on a dark surface." ratio="4/3" priority sizes="(min-width: 1000px) 42vw, 100vw" /></div>
+  </PageHero>
 
-  <Section id="status-key" tight tone="alt">
-    <div class="key">
-      <h2 class="key-h">How to read status labels</h2>
-      <dl class="key-dl">
-        {(['RELEASED', 'VALIDATED', 'FORTHCOMING', 'TBD'] as const).map((s) => (
-          <div><dt><StatusBadge status={s} /></dt><dd>{statusMeaning[s]}</dd></div>
-        ))}
-      </dl>
-    </div>
-  </Section>
+  <nav class="mod-nav" aria-label="Modules">
+    <ul class="wrap" role="list">
+      {families.map((f) => <li><a href={`#${f.slug}`}>{f.short}</a></li>)}
+    </ul>
+  </nav>
 
   {families.map((f, idx) => (
-    <Section id={f.slug} tone={idx % 2 ? 'alt' : 'light'}>
-      <article class="fam">
-        <header class="fam-head">
-          <p class="eyebrow">{String(idx + 1).padStart(2, '0')} · {f.category}</p>
-          <h2>{f.name}</h2>
-          <StatusBadge status={f.status} />
-          <p class="fam-promise">{f.promise}</p>
-          <a class="btn btn--ghost" href={`/platform/${f.slug}/`}>Full {f.short} overview</a>
-        </header>
-        <div class="fam-body">
-          <ul class="ticks">
-            {f.bullets.map((b) => (
-              <li><span set:html={fmt(b.text)} />{b.status && <StatusBadge status={b.status} />}</li>
-            ))}
-          </ul>
-          <dl class="fam-meta">
-            <div><dt>Buyer</dt><dd>{f.buyers.join(', ')}</dd></div>
-            <div><dt>Replaces</dt><dd>{f.replaces}</dd></div>
-            <div><dt>Enables</dt><dd>{f.enables}</dd></div>
-          </dl>
+    <section id={f.slug} class:list={['section', 'mod', idx % 2 ? 'section--alt' : 'light']} aria-labelledby={`${f.slug}-h`}>
+      <div class:list={['wrap', 'mod-grid', { 'mod-grid--flip': idx % 2 }]}>
+        <div class="mod-media reveal">
+          <Visual name={home.families.visuals[f.slug].name} alt={home.families.visuals[f.slug].alt} ratio="4/3" sizes="(min-width: 1000px) 48vw, 100vw" />
         </div>
-      </article>
-    </Section>
+        <div class="mod-copy">
+          <p class="eyebrow">{String(idx + 1).padStart(2, '0')} · {f.category}</p>
+          <h2 id={`${f.slug}-h`}>{f.promise}</h2>
+          <p class="mod-name">{f.name}</p>
+          <p class="mod-sum">{f.summary}</p>
+          <ul class="ticks mod-caps">{f.bullets.slice(0, 4).map((b) => <li>{b.text}</li>)}</ul>
+          <ul class="mod-ben" role="list">{f.benefits.map((b) => <li>{b}</li>)}</ul>
+          <dl class="mod-meta">
+            <div><dt>Designed for</dt><dd>{f.buyers.join(', ')}</dd></div>
+            <div><dt>Enterprise value</dt><dd>{f.enables}</dd></div>
+            <div><dt>Operational advantage</dt><dd>{f.replaces}</dd></div>
+          </dl>
+          <a class="btn btn--ghost" href={`/platform/${f.slug}/`}>{f.name} overview</a>
+        </div>
+      </div>
+    </section>
   ))}
 
-  <Section id="asset-truth" tone="dark" eyebrow="The Asset Truth Architecture" title="How the families fit together." sub="Every family writes to the same Digital Asset Passport. Select a dimension to see which families serve it.">
+  <Section id="asset-truth" tone="dark" eyebrow="The Asset Truth Architecture" title="How the modules fit together." sub="Every module writes to the same Digital Asset Passport. Select a dimension to see which modules serve it.">
     <AssetTruth />
   </Section>
   <CtaBand />
 </Base>
 <style>
-  .key { display: grid; gap: var(--space-5); }
-  @media (min-width: 900px) { .key { grid-template-columns: 1fr 3fr; align-items: start; } }
-  .key-h { font-size: var(--step-1); }
-  .key-dl { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 0; }
-  .key-dl dd { margin: 0.5rem 0 0; font-size: 0.88rem; color: var(--text-muted); }
-  .fam { display: grid; gap: var(--space-7); }
-  @media (min-width: 960px) { .fam { grid-template-columns: 5fr 7fr; } }
-  .fam-head h2 { margin-block-end: var(--space-4); }
-  .fam-promise { font-size: var(--step-1); line-height: 1.4; margin-block: var(--space-5); }
-  .fam-meta { display: grid; gap: var(--space-4); margin: var(--space-6) 0 0; padding-block-start: var(--space-5); border-block-start: 1px solid var(--border); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
-  .fam-meta dt { font: 600 0.8rem/1.25 var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--cyan); margin-block-end: 0.4rem; }
-  .fam-meta dd { margin: 0; font-size: 0.92rem; }
+  .hero-ph { border-radius: var(--radius-lg); overflow: hidden; }
+  .mod-nav { background: var(--obsidian); border-block: 1px solid var(--border); }
+  .mod-nav ul { list-style: none; display: flex; gap: var(--space-5); overflow-x: auto; padding-block: 0.8rem; margin-block: 0; }
+  .mod-nav a { color: var(--silver); text-decoration: none; font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
+  .mod-nav a:hover { color: var(--ice); }
+  .mod { scroll-margin-block-start: 140px; }
+  .mod-grid { display: grid; gap: var(--space-7); align-items: center; }
+  @media (min-width: 1000px) {
+    .mod-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); }
+    .mod-grid--flip .mod-media { order: 2; }
+  }
+  .mod-media :global(.visual) { border-radius: var(--radius-lg); }
+  .mod-copy h2 { font-size: var(--step-3); line-height: 1.08; margin-block-end: var(--space-3); }
+  .mod-name { font-weight: 600; color: var(--cyan); margin-block-end: var(--space-4); }
+  :global(.light) .mod-name { color: #0a6d8c; }
+  .mod-sum { font-size: var(--step-0); max-inline-size: 58ch; }
+  .mod-caps { margin-block: var(--space-5); }
+  .mod-ben { list-style: none; padding: 0; margin: 0 0 var(--space-5); display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .mod-ben li { font-size: 0.85rem; font-weight: 500; padding: 0.4rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); }
+  .mod-meta { display: grid; gap: var(--space-4); margin: 0 0 var(--space-6); padding-block-start: var(--space-5); border-block-start: 1px solid var(--border); grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+  .mod-meta dt { font: 600 0.8rem/1.25 var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--cyan); margin-block-end: 0.4rem; }
+  :global(.light) .mod-meta dt { color: #0a6d8c; }
+  .mod-meta dd { margin: 0; font-size: 0.92rem; }
 </style>

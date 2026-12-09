@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
-import StatusBadge from '../../components/StatusBadge.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Visual from '../../components/Visual.astro';
 import PassportCard from '../../components/PassportCard.astro';
@@ -11,7 +10,6 @@ import { families, type Family } from '../../data/families';
 import { dimensions } from '../../data/dimensions';
 import { industries } from '../../data/industries';
 import { solutions } from '../../data/solutions';
-import { fmt } from '../../lib/format';
 
 export function getStaticPaths() {
   return families.map((f) => ({ params: { slug: f.slug }, props: { f } }));
@@ -34,17 +32,16 @@ const schema = [{
 ---
 <Base title={f.metaTitle} description={f.metaDescription} crumbs={crumbs} schema={schema}>
   <PageHero crumbs={crumbs} eyebrow={f.category} title={f.promise} sub={f.summary}>
-    <StatusBadge slot="badges" status={f.status} />
     <div slot="visual" class="fam-visual"><Visual name={home.families.visuals[f.slug].name} alt={home.families.visuals[f.slug].alt} ratio="1/1" priority sizes="(min-width: 1000px) 40vw, 100vw" /></div>
   </PageHero>
 
-  <Section id="capabilities" eyebrow={f.name} title="Capabilities" sub="Each capability carries its own status. Where a capability differs from the family status, it is labelled.">
+  <Section id="capabilities" eyebrow={f.name} title="Enterprise capabilities" sub={f.enables}>
     <div class="split">
       <div>
         <dl class="meta">
-          <div><dt>Buyer</dt><dd>{f.buyers.join(', ')}</dd></div>
-          <div><dt>Replaces</dt><dd>{f.replaces}</dd></div>
-          <div><dt>Enables</dt><dd>{f.enables}</dd></div>
+          <div><dt>Designed for</dt><dd>{f.buyers.join(', ')}</dd></div>
+          <div><dt>Enterprise value</dt><dd>{f.enables}</dd></div>
+          <div><dt>Operational advantage</dt><dd>{f.replaces}</dd></div>
         </dl>
         <div class="iface">
           <p class="iface-k">In the interface</p>
@@ -53,17 +50,23 @@ const schema = [{
       </div>
       <ul class="caps">
         {f.bullets.map((b) => (
-          <li class="reveal"><span set:html={fmt(b.text)} /><StatusBadge status={b.status ?? f.status} /></li>
+          <li class="reveal">{b.text}</li>
         ))}
       </ul>
     </div>
   </Section>
 
-  <Section id="questions" tone="dark" eyebrow="Questions it answers" title="What you will be able to say with confidence.">
-    <div class="grid grid-2">
-      {f.questions.map((q) => <p class="insight reveal">“{q}”</p>)}
+  <section id="questions" class="section dark q-band" aria-labelledby="q-h">
+    <div class="wrap q-grid">
+      <div class="q-media reveal"><Visual name={home.families.visuals[f.slug].name} alt={home.families.visuals[f.slug].alt} ratio="16/10" sizes="(min-width: 1000px) 50vw, 100vw" /></div>
+      <div>
+        <p class="eyebrow">Questions it answers</p>
+        <h2 id="q-h">What you will be able to say with confidence.</h2>
+        {f.questions.map((q) => <p class="insight reveal">“{q}”</p>)}
+        <ul class="q-ben" role="list">{f.benefits.map((b) => <li>{b}</li>)}</ul>
+      </div>
     </div>
-  </Section>
+  </section>
 
   <Section id="truth" tone="alt" eyebrow="Asset Truth Architecture" title={`Dimensions served by ${f.name}`}>
     <div class="grid grid-3">
@@ -88,10 +91,13 @@ const schema = [{
         <ul class="ticks">{sols.map((s) => <li><a href={`/solutions/${s.slug}/`}>{s.name}</a></li>)}</ul>
       </div>
     </div>
-    <h3 style="margin-top:3rem">Other product families</h3>
-    <div class="grid grid-3">
+    <h3 style="margin-top:3rem">Other AXIQOR modules</h3>
+    <div class="other-grid">
       {others.map((o) => (
-        <a class="card" href={`/platform/${o.slug}/`}><span class="card-kicker">{o.category}</span><h3>{o.name}</h3><p>{o.promise}</p></a>
+        <a class="other reveal" href={`/platform/${o.slug}/`}>
+          <Visual name={home.families.visuals[o.slug].name} alt="" ratio="4/3" sizes="(min-width: 1000px) 30vw, 50vw" />
+          <span class="card-kicker">{o.category}</span><span class="other-t">{o.name}</span><span class="other-l">{o.promise}</span>
+        </a>
       ))}
     </div>
   </Section>
@@ -105,6 +111,17 @@ const schema = [{
   .meta dt { font: 600 0.8rem/1.25 var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--cyan); margin-block-end: 0.4rem; }
   .meta dd { margin: 0; font-size: var(--step-0); }
   .caps { list-style: none; margin: 0; padding: 0; display: grid; }
-  .caps li { display: flex; justify-content: space-between; gap: var(--space-5); align-items: start; padding-block: var(--space-5); border-block-start: 1px solid var(--border); font-size: var(--step-0); }
+  .caps li { padding-block: var(--space-5); padding-inline-start: 1.6rem; position: relative; border-block-start: 1px solid var(--border); font-size: var(--step-0); }
+  .caps li::before { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: calc(var(--space-5) + 0.6em); inline-size: 0.7rem; block-size: 2px; background: var(--cyan); }
+  .q-grid { display: grid; gap: var(--space-7); align-items: center; }
+  @media (min-width: 1000px) { .q-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
+  .q-media :global(.visual) { border-radius: var(--radius-lg); }
+  .q-ben { list-style: none; padding: 0; margin: var(--space-6) 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .q-ben li { font-size: 0.85rem; font-weight: 500; padding: 0.4rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); }
+  .other-grid { display: grid; gap: var(--space-6) var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin-block-start: var(--space-5); }
+  .other { display: grid; gap: 0.4rem; text-decoration: none; color: inherit; }
+  .other :global(.visual) { border-radius: var(--radius); margin-block-end: 0.4rem; }
+  .other-t { font: 600 1.05rem/1.3 var(--font-display); }
+  .other-l { font-size: 0.9rem; color: var(--text-muted); }
   .caps li:last-child { border-block-end: 1px solid var(--border); }
 </style>

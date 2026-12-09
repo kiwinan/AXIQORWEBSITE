@@ -1,13 +1,28 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
+// Website legal notice. Reviewed text from legal counsel replaces this before public launch.
 ---
 <Base title="Privacy notice | AXIQOR" description="Privacy notice for the AXIQOR website, operated by Allure Essence LLC." noindex>
   <section class="section">
-    <div class="wrap" style="max-inline-size:46rem">
+    <div class="wrap legal" style="max-inline-size:46rem">
       <p class="eyebrow">Legal</p>
       <h1 style="font-size:var(--step-3)">Privacy notice</h1>
-      <p><span class="tbd">[LEGAL TEXT: TBD]</span> This page must be completed by legal counsel before launch, covering {site.legalEntity}, applicable law (including the Saudi Personal Data Protection Law where relevant), and the lead form's processing purposes.</p>
+      <p>This notice explains how {site.legalEntity} ("we"), the company behind AXIQOR, handles personal information collected through this website.</p>
+      <h2>Information we collect</h2>
+      <p>When you submit the contact or demonstration form, we collect the details you provide: your name, business email, organization, role, phone number if given, your enquiry type and your message. If you arrived through a campaign link, the campaign source parameters are sent with your enquiry.</p>
+      <h2>How we use it</h2>
+      <p>We use this information only to respond to your enquiry, arrange briefings or demonstrations you request, and manage our business relationship with you. We do not sell personal information.</p>
+      <h2>Retention</h2>
+      <p>We keep enquiry information for as long as needed to respond and to manage any resulting relationship, and then delete it.</p>
+      <h2>Your rights</h2>
+      <p>You may ask to access, correct or delete the personal information we hold about you, subject to applicable law, including the Saudi Personal Data Protection Law where it applies.</p>
+      <h2>Contact</h2>
+      <p>{site.legalEntity}, {site.contact.headquarters}. Email <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
     </div>
   </section>
 </Base>
+<style>
+  .legal h2 { font-size: var(--step-1); margin-block: var(--space-6) var(--space-3); }
+  .legal p, .legal li { color: var(--text-muted); }
+</style>

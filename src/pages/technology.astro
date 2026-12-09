@@ -2,23 +2,28 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
-import StatusBadge from '../components/StatusBadge.astro';
+import Visual from '../components/Visual.astro';
 import AssetTruth from '../components/AssetTruth.astro';
 import EvidenceChain from '../components/EvidenceChain.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { technology as t } from '../data/technology';
-import { fmt } from '../lib/format';
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Technology', href: '/technology/' }];
 ---
 <Base title={t.metaTitle} description={t.metaDescription} crumbs={crumbs}>
-  <PageHero crumbs={crumbs} eyebrow={t.hero.eyebrow} title={t.hero.title} sub={t.hero.sub} primary="briefing" secondary="demo" />
+  <PageHero crumbs={crumbs} eyebrow={t.hero.eyebrow} title={t.hero.title} sub={t.hero.sub} primary="briefing" secondary="demo">
+    <div slot="visual" class="hero-ph"><Visual name={t.hero.image.name} alt={t.hero.image.alt} ratio="4/3" priority sizes="(min-width: 1000px) 42vw, 100vw" /></div>
+  </PageHero>
 
-  <Section id="architecture" eyebrow="Reference architecture" title={t.diagram.title}>
+  <nav class="tech-nav" aria-label="Architecture sections">
+    <ul class="wrap" role="list">{t.layers.map((l) => <li><a href={`#${l.id}`}>{l.name}</a></li>)}</ul>
+  </nav>
+
+  <Section id="architecture" eyebrow="Integrated architecture" title={t.diagram.title}>
     <div class="arch" role="img" aria-label={t.diagram.description}>
       <div class="arch-main">
         <div class="arch-layer l-out"><span class="arch-k">Outcomes</span><div class="arch-items"><span>Reconciled registers</span><span>Asset Integrity Exceptions</span><span>Verifiable evidence packages</span></div></div>
-        <div class="arch-layer l-ev"><span class="arch-k">Evidence</span><div class="arch-items"><span>Hash-linked evidence chain · checkpoints · optional external anchoring</span></div></div>
-        <div class="arch-layer l-eng"><span class="arch-k">Engines</span><div class="arch-items"><span>Visual Intelligence</span><span>Reconciliation Engine</span><span>Spatial Intelligence</span></div><div class="arch-passport">Digital Asset Passport</div></div>
+        <div class="arch-layer l-ev"><span class="arch-k">Evidence · Post-Quantum Ready Architecture</span><div class="arch-items"><span>Hash-linked evidence chain · checkpoints · external anchoring · ML-KEM · ML-DSA</span></div></div>
+        <div class="arch-layer l-eng"><span class="arch-k">Engines</span><div class="arch-items"><span>Visual Intelligence</span><span>Financial Engines</span><span>Reconciliation</span><span>Geospatial Intelligence</span></div><div class="arch-passport">Digital Asset Passport</div></div>
         <div class="arch-layer l-src"><span class="arch-k">Sources · via AXIQOR Connect</span><div class="arch-items"><span>ERP</span><span>EAM</span><span>Field capture</span><span>Spatial data</span></div></div>
       </div>
       <div class="arch-gov"><span>Governance</span><small>Identity · roles · separation of duties · approvals</small></div>
@@ -30,33 +35,45 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Technology', href: '/tec
   </Section>
 
   {t.layers.map((l, i) => (
-    <Section id={l.id} tone={i % 2 ? 'light' : 'alt'}>
-      <div class="split">
+    <section id={l.id} class:list={['section', 'layer', l.id === 'post-quantum' ? 'dark layer--pq' : i % 2 ? 'section--alt' : 'light']} aria-labelledby={`${l.id}-h`}>
+      {l.id === 'post-quantum' && <div class="pq-lattice" aria-hidden="true"></div>}
+      <div class:list={['wrap', 'layer-grid', { 'layer-grid--flip': i % 2 }]}>
+        <div class="layer-media reveal"><Visual name={l.image.name} alt={l.image.alt} ratio="4/3" sizes="(min-width: 1000px) 48vw, 100vw" /></div>
         <div>
-          <p class="eyebrow">{String(i + 1).padStart(2, '0')} · Engine</p>
-          <h2>{l.name}</h2>
-          <StatusBadge status={l.status} />
-          <p class="insight" style="margin-top:1.5rem">{l.lead}</p>
-        </div>
-        <div>
-          <p class="lede" style="color:var(--text)" set:html={fmt(l.text)} />
-          <ul class="ticks">{l.points.map((p) => <li set:html={fmt(p)} />)}</ul>
-          {l.note && <p class="muted" style="margin-top:1.25rem;font-size:0.9rem" set:html={fmt(l.note)} />}
+          <p class="eyebrow">{String(i + 1).padStart(2, '0')} · {l.lead}</p>
+          <h2 id={`${l.id}-h`}>{l.name}</h2>
+          <p class="layer-text">{l.text}</p>
+          <ul class="ticks">{l.points.map((p) => <li>{p}</li>)}</ul>
+          {l.id === 'post-quantum' && <p class="layer-link"><a href="/trust-center/#cryptography">Cryptographic standards in the Trust Center</a></p>}
         </div>
       </div>
-    </Section>
+    </section>
   ))}
 
   <Section id="evidence-demo" tone="dark" eyebrow="Interactive" title={t.demo.title} sub={t.demo.sub}>
     <EvidenceChain />
   </Section>
 
-  <Section id="asset-truth" tone="dark-alt" eyebrow="The Asset Truth Architecture" title="Four engines keep six dimensions consistent.">
+  <Section id="asset-truth" tone="dark-alt" eyebrow="The Asset Truth Architecture" title="One architecture keeps six dimensions consistent.">
     <AssetTruth />
   </Section>
   <CtaBand title="Go deeper with our architects." sub="A technical briefing for your enterprise architecture, security and finance systems teams." primary="briefing" secondary="expert" tertiary={null} />
 </Base>
 <style>
+  .hero-ph { border-radius: var(--radius-lg); overflow: hidden; }
+  .tech-nav { background: var(--obsidian); border-block: 1px solid var(--border); }
+  .tech-nav ul { list-style: none; display: flex; gap: var(--space-5); overflow-x: auto; padding-block: 0.8rem; margin-block: 0; }
+  .tech-nav a { color: var(--silver); text-decoration: none; font-size: 0.88rem; font-weight: 500; white-space: nowrap; }
+  .tech-nav a:hover { color: var(--ice); }
+  .layer { position: relative; overflow: hidden; }
+  .layer-grid { position: relative; display: grid; gap: var(--space-7); align-items: center; }
+  @media (min-width: 1000px) { .layer-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--space-8); } .layer-grid--flip .layer-media { order: 2; } }
+  .layer-media :global(.visual) { border-radius: var(--radius-lg); }
+  .layer h2 { font-size: var(--step-3); line-height: 1.08; }
+  .layer-text { font-size: var(--step-0); max-inline-size: 60ch; }
+  .layer-link a { color: var(--cyan); }
+  .layer--pq { background: #070c18; }
+  .pq-lattice { position: absolute; inset: 0; opacity: 0.35; background-image: linear-gradient(rgba(108,99,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(108,99,255,0.12) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(circle at 70% 40%, #000, transparent 70%); }
   .arch { display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
   @media (min-width: 900px) { .arch { grid-template-columns: 1fr 180px; } }
   .arch-main { display: grid; gap: 0.75rem; }
