@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Visual from '../../components/Visual.astro';
+import PassportCard from '../../components/PassportCard.astro';
+import TwinJourney from '../../components/TwinJourney.astro';
+import { twin, shots } from '../../data/digitalTwin';
+import { industries } from '../../data/industries';
+import { ctas } from '../../data/site';
+const p = twin.page;
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Solutions', href: '/solutions/' }, { label: 'Enterprise Digital Twin', href: '/solutions/digital-twin/' }];
+const apps = industries.filter((i) => twin.industries[i.slug]);
+const hero = shots.building;
+const schema = [{
+  '@type': 'WebPage',
+  name: p.title,
+  description: p.metaDescription,
+  about: { '@type': 'SoftwareApplication', name: 'AXIQOR Spatial', applicationCategory: 'BusinessApplication', applicationSubCategory: twin.category, operatingSystem: 'Web' },
+}];
+---
+<Base title={p.metaTitle} description={p.metaDescription} crumbs={crumbs} schema={schema}>
+  <PageHero crumbs={crumbs} eyebrow={p.title} title={p.heroTitle} sub={p.heroSub} primary="demo" secondary="briefing">
+    <div slot="visual" class="hero-ph"><Visual name={hero.name} alt={hero.alt} fallback={hero.fallback} ratio="4/3" priority sizes="(min-width: 1000px) 42vw, 100vw" /></div>
+  </PageHero>
+
+  <nav class="dt-nav" aria-label="Digital Twin sections">
+    <ul class="wrap" role="list">
+      {p.sections.map((s) => <li><a href={`#${s.id}`}>{s.eyebrow}</a></li>)}
+      <li><a href="#industries">Industry Applications</a></li>
+    </ul>
+  </nav>
+
+  <Section id="journey" tone="dark" eyebrow="AXIQOR Spatial" title={twin.headline} sub="From an entire building down to a single asset, and from that asset to its verified record.">
+    <TwinJourney />
+  </Section>
+
+  {p.sections.map((s, i) => {
+    const shot = shots[s.shot];
+    const extra = (s.extra ?? []).map((k) => shots[k]);
+    return (
+      <section id={s.id} class:list={['section', 'dt-sec', i % 2 ? 'section--alt' : 'light']} aria-labelledby={`${s.id}-h`}>
+        <div class:list={['wrap', 'dt-grid', { 'dt-grid--flip': i % 2 }]}>
+          <div class="dt-media reveal">
+            <Visual name={shot.name} alt={shot.alt} fallback={shot.fallback} ratio="16/10" sizes="(min-width: 1000px) 52vw, 100vw" />
+            {extra.length > 0 && (
+              <div class="dt-extra">
+                {extra.map((x) => <Visual name={x.name} alt={x.alt} fallback={x.fallback} ratio="16/10" sizes="(min-width: 1000px) 26vw, 50vw" />)}
+              </div>
+            )}
+          </div>
+          <div>
+            <p class="eyebrow">{String.fromCharCode(65 + i)} · {s.eyebrow}</p>
+            <h2 id={`${s.id}-h`}>{s.title}</h2>
+            <p class="dt-text">{s.text}</p>
+            <ul class="ticks">{s.points.map((pt) => <li>{pt}</li>)}</ul>
+            {s.passport && <div class="dt-pp"><PassportCard compact subject="Facility equipment · Floor 2 · Room 214" id="AX-002318" /></div>}
+            {s.id === 'assurance' && <p class="dt-link"><a href="/technology/#digital-twin">Spatial Computing &amp; Digital Twin Architecture</a></p>}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <Section id="industries" tone="dark" eyebrow="G · Industry Applications" title="Digital twins for critical environments.">
+    <ul class="dt-ind" role="list">
+      {apps.map((i) => (
+        <li class="reveal">
+          <a href={`/industries/${i.slug}/`}>
+            <Visual name={i.image} alt={i.imageAlt} ratio="16/10" sizes="(min-width: 1100px) 30vw, (min-width: 640px) 45vw, 100vw" />
+            <span class="dt-ind-t">{i.name}</span>
+            <span class="dt-ind-l">{twin.industries[i.slug]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <CtaBand title="See your facility as a digital twin." sub="A guided demonstration of AXIQOR Spatial: from the complete building to a single asset and its Digital Asset Passport." primary="demo" secondary="briefing" tertiary={null} />
+</Base>
+<style>
+  .hero-ph { border-radius: var(--radius-lg); overflow: hidden; }
+  .dt-nav { background: var(--obsidian); border-block: 1px solid var(--border); }
+  .dt-nav ul { list-style: none; display: flex; gap: var(--space-5); overflow-x: auto; padding-block: 0.8rem; margin-block: 0; }
+  .dt-nav a { color: var(--silver); text-decoration: none; font-size: 0.88rem; font-weight: 500; white-space: nowrap; }
+  .dt-nav a:hover { color: var(--ice); }
+  .dt-grid { display: grid; gap: var(--space-7); align-items: center; }
+  @media (min-width: 1000px) { .dt-grid { grid-template-columns: minmax(0,1.1fr) minmax(0,0.9fr); gap: var(--space-8); } .dt-grid--flip .dt-media { order: 2; } .dt-grid--flip { grid-template-columns: minmax(0,0.9fr) minmax(0,1.1fr); } }
+  .dt-media :global(.visual) { border-radius: var(--radius-lg); }
+  .dt-extra { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-block-start: 0.75rem; }
+  .dt-extra :global(.visual) { border-radius: var(--radius); }
+  .dt-sec h2 { font-size: var(--step-3); line-height: 1.08; }
+  .dt-text { font-size: var(--step-0); max-inline-size: 60ch; }
+  .dt-pp { margin-block-start: var(--space-5); max-inline-size: 420px; }
+  .dt-link a { color: var(--cyan); }
+  .dt-ind { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6) var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .dt-ind a { display: grid; gap: 0.4rem; text-decoration: none; color: inherit; }
+  .dt-ind :global(.visual) { border-radius: var(--radius); margin-block-end: 0.4rem; }
+  .dt-ind-t { font: 600 1.08rem/1.3 var(--font-display); color: #f5f8fc; }
+  .dt-ind-l { font-size: 0.9rem; color: #a5adb8; }
+</style>

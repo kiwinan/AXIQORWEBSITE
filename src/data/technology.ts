@@ -1,3 +1,4 @@
+import { shots } from './digitalTwin';
 /**
  * Technology page copy. Eight architecture sections, each with a photograph from the image library.
  * `status` fields are internal engineering records and are never rendered publicly.
@@ -9,13 +10,13 @@ type Layer = {
   lead: string;
   text: string;
   points: string[];
-  image: { name: string; alt: string };
+  image: { name: string; alt: string; fallback?: { name: string; alt: string } };
 };
 
 export const technology = {
   metaTitle: 'Technology | Intelligence Beyond the Asset Register | AXIQOR',
   metaDescription:
-    'Visual asset intelligence, financial engines, reconciliation, Digital Asset Identity, geospatial intelligence and Post-Quantum Ready cryptographic evidence.',
+    'Visual asset intelligence, financial engines, reconciliation, Digital Asset Identity, spatial digital twins and Post-Quantum Ready cryptographic evidence.',
   hero: {
     eyebrow: 'AXIQOR Technology',
     title: 'Intelligence Beyond the Asset Register.',
@@ -81,18 +82,20 @@ export const technology = {
       image: { name: 'platform/assets-tagged-precision-components', alt: 'Machined actuator-like component, rugged electronic module, metal identification tag and fasteners on a dark surface.' },
     },
     {
-      id: 'spatial',
-      name: 'Geospatial Asset Intelligence',
+      id: 'digital-twin',
+      name: 'Spatial Computing & Digital Twin Architecture',
       status: 'TBD',
-      lead: 'Location as evidence, not a text field.',
-      text: 'Assets sit within a spatial hierarchy of region, site, building, floor and room. Verification events capture location, and relationships between assets are recorded explicitly, so coverage and dependencies are visible across the estate.',
+      lead: 'Your physical enterprise, digitally reconstructed.',
+      text: 'Facilities are onboarded into a spatial hierarchy of sites, buildings, floors and rooms. Floor layouts drawn in the 2D Floor Plan Studio generate 3D building geometry automatically, composed into multi-storey digital twins in which every placed asset links to its Digital Asset Passport. Building models in IFC format can be imported as an additional input.',
       points: [
-        'A spatial hierarchy aligned to the organization’s estate.',
-        'Location captured at the moment of verification.',
-        'Parent, child, co-located and dependent relationships.',
-        'Coverage views by site and region, designed to support digital twin integration.',
+        'Spatial onboarding with facility readiness assessment.',
+        '2D Floor Plan Studio with governed asset placement.',
+        'Automatic 2D-to-3D geometry and multi-storey composition.',
+        'Exploded, isolated, cutaway, walkthrough, orthographic and directional views.',
+        'Asset selection with direct navigation to the Digital Asset Passport.',
+        'Location discrepancy and unplaced-asset detection.',
       ],
-      image: { name: 'platform/spatial-infrastructure-map', alt: 'Rugged tablet displaying an aerial map beside an industrial valve, binder and metal identification plate.' },
+      image: shots.exploded,
     },
     {
       id: 'crypto',
@@ -140,7 +143,7 @@ export const technology = {
   diagram: {
     title: 'One integrated architecture',
     description:
-      'Four horizontal layers. At the bottom, Sources: ERP platforms, enterprise asset management, field capture (mobile, scanners, cameras) and spatial data, connected through AXIQOR Connect. Above them, the Engines: Visual Intelligence, the Mathematical Financial Engines and Geospatial Intelligence, each writing to the Digital Asset Passport. Above that, the Evidence layer: the hash-linked evidence chain with checkpoints, protected by a Post-Quantum Ready Architecture. At the top, Outcomes: reconciled registers, Asset Integrity Exceptions and verifiable evidence packages delivered to finance, operations, audit and risk. A vertical band on the right, Governance, spans all layers: identity, roles, separation of duties and approvals.',
+      'Four horizontal layers. At the bottom, Sources: ERP platforms, enterprise asset management, field capture (mobile, scanners, cameras) and spatial data, connected through AXIQOR Connect. Above them, the Engines: Visual Intelligence, the Mathematical Financial Engines and Spatial Intelligence & Digital Twin, each writing to the Digital Asset Passport. Above that, the Evidence layer: the hash-linked evidence chain with checkpoints, protected by a Post-Quantum Ready Architecture. At the top, Outcomes: reconciled registers, Asset Integrity Exceptions and verifiable evidence packages delivered to finance, operations, audit and risk. A vertical band on the right, Governance, spans all layers: identity, roles, separation of duties and approvals.',
   },
   demo: {
     title: 'See how a hash-linked evidence chain detects change',

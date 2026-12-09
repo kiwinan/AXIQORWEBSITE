@@ -7,6 +7,7 @@ import AssetTruth from '../components/AssetTruth.astro';
 import EvidenceChain from '../components/EvidenceChain.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { technology as t } from '../data/technology';
+import { twin } from '../data/digitalTwin';
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Technology', href: '/technology/' }];
 ---
 <Base title={t.metaTitle} description={t.metaDescription} crumbs={crumbs}>
@@ -23,7 +24,7 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Technology', href: '/tec
       <div class="arch-main">
         <div class="arch-layer l-out"><span class="arch-k">Outcomes</span><div class="arch-items"><span>Reconciled registers</span><span>Asset Integrity Exceptions</span><span>Verifiable evidence packages</span></div></div>
         <div class="arch-layer l-ev"><span class="arch-k">Evidence · Post-Quantum Ready Architecture</span><div class="arch-items"><span>Hash-linked evidence chain · checkpoints · external anchoring · ML-KEM · ML-DSA</span></div></div>
-        <div class="arch-layer l-eng"><span class="arch-k">Engines</span><div class="arch-items"><span>Visual Intelligence</span><span>Financial Engines</span><span>Reconciliation</span><span>Geospatial Intelligence</span></div><div class="arch-passport">Digital Asset Passport</div></div>
+        <div class="arch-layer l-eng"><span class="arch-k">Engines</span><div class="arch-items"><span>Visual Intelligence</span><span>Financial Engines</span><span>Reconciliation</span><span>Spatial Intelligence &amp; Digital Twin</span></div><div class="arch-passport">Digital Asset Passport</div></div>
         <div class="arch-layer l-src"><span class="arch-k">Sources · via AXIQOR Connect</span><div class="arch-items"><span>ERP</span><span>EAM</span><span>Field capture</span><span>Spatial data</span></div></div>
       </div>
       <div class="arch-gov"><span>Governance</span><small>Identity · roles · separation of duties · approvals</small></div>
@@ -38,15 +39,25 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Technology', href: '/tec
     <section id={l.id} class:list={['section', 'layer', l.id === 'post-quantum' ? 'dark layer--pq' : i % 2 ? 'section--alt' : 'light']} aria-labelledby={`${l.id}-h`}>
       {l.id === 'post-quantum' && <div class="pq-lattice" aria-hidden="true"></div>}
       <div class:list={['wrap', 'layer-grid', { 'layer-grid--flip': i % 2 }]}>
-        <div class="layer-media reveal"><Visual name={l.image.name} alt={l.image.alt} ratio="4/3" sizes="(min-width: 1000px) 48vw, 100vw" /></div>
+        <div class="layer-media reveal"><Visual name={l.image.name} alt={l.image.alt} fallback={l.image.fallback} ratio="4/3" sizes="(min-width: 1000px) 48vw, 100vw" /></div>
         <div>
           <p class="eyebrow">{String(i + 1).padStart(2, '0')} · {l.lead}</p>
           <h2 id={`${l.id}-h`}>{l.name}</h2>
           <p class="layer-text">{l.text}</p>
           <ul class="ticks">{l.points.map((p) => <li>{p}</li>)}</ul>
           {l.id === 'post-quantum' && <p class="layer-link"><a href="/trust-center/#cryptography">Cryptographic standards in the Trust Center</a></p>}
+          {l.id === 'digital-twin' && <p class="layer-link"><a href="/solutions/digital-twin/">Explore Enterprise Digital Twin</a></p>}
         </div>
       </div>
+      {l.id === 'digital-twin' && (
+        <div class="wrap twin-flow reveal">
+          <p class="twin-flow-k">Digital twin workflow</p>
+          <ol class="twin-flow-list" role="list">
+            {twin.workflow.map((w, n) => <li><span class="twin-flow-n">{String(n + 1).padStart(2, '0')}</span>{w}</li>)}
+          </ol>
+          <p class="twin-flow-alt"><span aria-hidden="true">+</span> Additional input: {twin.workflowAlt}, rendered alongside the facility’s spatial model.</p>
+        </div>
+      )}
     </section>
   ))}
 
@@ -72,6 +83,14 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Technology', href: '/tec
   .layer h2 { font-size: var(--step-3); line-height: 1.08; }
   .layer-text { font-size: var(--step-0); max-inline-size: 60ch; }
   .layer-link a { color: var(--cyan); }
+  .twin-flow { position: relative; margin-block-start: var(--space-7); }
+  .twin-flow-k { font: 600 0.8rem/1.25 var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--cyan); margin-block-end: 0.75rem; }
+  .twin-flow-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+  .twin-flow-list li { position: relative; display: grid; gap: 0.35rem; align-content: start; padding: 0.85rem 0.9rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); color: var(--text); font-weight: 600; font-size: 0.9rem; line-height: 1.3; }
+  .twin-flow-list li:last-child { border-color: var(--cyan); }
+  .twin-flow-n { font: 500 0.72rem/1 var(--font-mono, monospace); color: var(--cyan); }
+  @media (min-width: 1100px) { .twin-flow-list li:not(:last-child)::after { content: '→'; position: absolute; inset-inline-end: -0.55rem; inset-block-start: 50%; transform: translateY(-50%); color: var(--cyan); font-size: 0.85rem; } }
+  .twin-flow-alt { margin-block-start: 0.75rem; font-size: 0.9rem; color: var(--text-muted); }
   .layer--pq { background: #070c18; }
   .pq-lattice { position: absolute; inset: 0; opacity: 0.35; background-image: linear-gradient(rgba(108,99,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(108,99,255,0.12) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(circle at 70% 40%, #000, transparent 70%); }
   .arch { display: grid; gap: 0.75rem; grid-template-columns: 1fr; }

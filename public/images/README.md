@@ -27,3 +27,21 @@ Provisional, with replacements requested (switch `image` to `imageReplacement` i
 Also supplied but not placed: hero/enterprise-asset-trust-hero.webp (conceptual network illustration),
 kept as an alternative hero. Do not hotlink third-party images. Industry images are illustrative of target
 markets and must not imply customers or accreditation.
+
+## digital-twin/ (application screenshots, requested 2026-12-09)
+
+Real AXIQOR application screenshots from the synthetic demonstration environment, 16:10 or wider, WebP,
+at least 1600px wide. No customer data, internal URLs or credentials. Until a file exists, the page shows
+the library photograph named as its fallback in src/data/digitalTwin.ts.
+
+- digital-twin/multi-storey-building.webp: complete multi-storey building in 3D
+- digital-twin/facility-hierarchy.webp: sites, buildings, floors and rooms
+- digital-twin/floor-plan-studio.webp: 2D Floor Plan Studio with placed assets
+- digital-twin/exploded-view.webp: exploded 3D building view
+- digital-twin/floor-isolation.webp: one floor isolated
+- digital-twin/walkthrough.webp: walkthrough navigation inside the building
+- digital-twin/asset-selection.webp: an asset selected with its properties
+- digital-twin/asset-passport.webp: the Digital Asset Passport opened from the twin
+- digital-twin/bim-ifc-model.webp: an imported IFC model rendered
+
+Run `npm run images:optimize` after adding files.

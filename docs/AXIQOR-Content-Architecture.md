@@ -73,7 +73,7 @@ Five columns: **Platform** (overview + 7 families) · **Industries** (7) · **So
 **Category label:** Post-Quantum Ready · Enterprise Asset Intelligence & Assurance
 **Category note:** Post-Quantum Ready Architecture built around NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). Cryptographic standards are detailed in the Trust Center.
 # Secure the future of high-value assets.
-AXIQOR unifies asset intelligence, financial assurance and cryptographic trust for sensitive, high-value and mission-critical enterprise environments.
+AXIQOR unifies artificial intelligence, interactive spatial digital twins, financial intelligence and cryptographic trust for sensitive, high-value and mission-critical enterprise assets.
 **CTAs:** Request Enterprise Demo · Explore Platform
 *Beyond Asset Management. Engineering Enterprise Trust.*
 **Hero visual:** full-bleed photograph (industries/defense-aircraft-asset-inspection.webp): Technician inspecting an open equipment compartment on a military aircraft inside a hangar. A compact illustrative Digital Asset Passport AX-000412 sits over the image.
@@ -96,7 +96,7 @@ One Digital Asset Passport, one evidence chain and one governance model beneath 
 - **AXIQOR Assets** — Enterprise Fixed Asset Management: One governed Digital Asset Passport for every asset you own. *(Image: platform/assets-tagged-precision-components.webp)*
 - **AXIQOR Capital** — Financial Asset Intelligence: Fixed-asset accounting you can re-run, reconcile and defend. *(Image: platform/capital-financial-ledger.webp)*
 - **AXIQOR Assurance** — Enterprise Reconciliation & Verification: Prove that what you own matches what you report. *(Image: platform/assurance-field-verification-kit.webp)*
-- **AXIQOR Spatial** — Geospatial Asset Intelligence: Know where every asset is, and what it depends on. *(Image: platform/spatial-infrastructure-map.webp)*
+- **AXIQOR Spatial** — Spatial Intelligence & Digital Twin Technology: Your Physical Enterprise. Digitally Reconstructed. *(Image: platform/spatial-infrastructure-map.webp)*
 - **AXIQOR Trust** — Cryptographic & Post-Quantum Security: Records whose integrity can be verified, not assumed. *(Image: platform/trust-enterprise-security-hardware.webp)*
 - **AXIQOR Connect** — Enterprise Integration: Intelligence across your enterprise ecosystem. *(Image: platform/connect-fiber-network-integration.webp)*
 
@@ -134,7 +134,7 @@ Six dimensions must agree. When one does not, AXIQOR raises an Asset Integrity E
 | Physical | Does this asset exist? | Verification events, scans and counts against a frozen register snapshot. | Recorded in the register. Not found in the field. |
 | Financial | Is its recorded value correct? | Balanced subledger postings and reproducible depreciation with result digests. | Fully depreciated in the ledger. Still in productive use. |
 | Operational | Who controls it, and what is its status? | Custody assignments, approved transfers and lifecycle state. | Assigned to a custodian who has left the organization. |
-| Spatial | Where is it? | Site, building and floor placement captured at verification. | Recorded in Riyadh. Verified in Jeddah. |
+| Spatial | Where is it? | Site, building and floor placement captured at verification. | Recorded at one site. Verified at another. |
 | Visual | Can its identity be established visually? | Photographs, nameplate reads and reviewer confirmation. | Nameplate serial does not match the registered serial. |
 | Cryptographic | Can the integrity of its record be verified? | Hash-linked evidence chain with independent checkpoint verification. | History changed without an appended, attributable correction. |
 
@@ -219,18 +219,20 @@ AXIQOR Assurance reconciles the physical estate with the financial register. Dif
 **Operational advantage:** Continuous, governed reconciliation in place of annual count-and-chase exercises.
 **Benefits:** Every difference owned and resolved · Value at risk always visible · Evidence packages auditors can verify
 
-### AXIQOR Spatial — Geospatial Asset Intelligence  `[STATUS: TBD]`
-**Promise:** Know where every asset is, and what it depends on.
-Location becomes evidence, not a free-text field. AXIQOR Spatial places assets on sites, buildings and floors, records their relationships and flags location exceptions.
-- Location intelligence across regions, sites, buildings, floors and rooms. `[STATUS: TBD]`
-- Facility mapping of assets against site and floor plans. `[STATUS: TBD]`
-- Spatial relationships: parent, child, co-located and dependent assets. `[STATUS: TBD]`
-- Location evidence captured with each verification event. `[STATUS: TBD]`
-- An architecture designed to support digital twin integration. `FORTHCOMING`
+### AXIQOR Spatial — Spatial Intelligence & Digital Twin Technology  `[STATUS: TBD]`
+**Promise:** Your Physical Enterprise. Digitally Reconstructed.
+AXIQOR Spatial connects buildings, facilities and physical assets within interactive digital environments, bringing spatial intelligence, asset identity and enterprise governance into a unified platform.
+- Interactive 2D Floor Plan Studio with governed asset placement. `[STATUS: TBD]`
+- Multi-storey 3D digital twins, generated automatically from 2D floor plans. `[STATUS: TBD]`
+- Exploded, isolated, cutaway, walkthrough, orthographic and directional views. `[STATUS: TBD]`
+- Asset selection in the twin, with direct navigation to the Digital Asset Passport. `[STATUS: TBD]`
+- Location discrepancy and unplaced-asset detection. `[STATUS: TBD]`
+- BIM/IFC building model import and rendering. `[STATUS: TBD]`
+- Spatial onboarding that guides each facility into the model. `[STATUS: TBD]`
 **Designed for:** Infrastructure director, Facilities director, Operations director  
-**Enterprise value:** Verification routes, coverage checks and location-based exceptions across distributed estates.  
-**Operational advantage:** Location becomes structured evidence, refreshed with every verification event.
-**Benefits:** Geospatial intelligence across the estate · Coverage you can see by site · Dependencies made explicit
+**Enterprise value:** Navigate from an entire facility to a single asset and its verified record, with location exceptions raised and governed.  
+**Operational advantage:** Buildings, floors and equipment become an interactive, asset-linked digital environment instead of static drawings and free-text locations.
+**Benefits:** Interactive 2D and 3D digital twins · Every asset placed and linked to its passport · Location integrity across every facility
 
 ### AXIQOR Trust — Cryptographic & Post-Quantum Security  `[STATUS: TBD]`
 **Promise:** Records whose integrity can be verified, not assumed.
@@ -575,6 +577,20 @@ Handling equipment, rolling stock and vehicles move between terminals, depots an
 
 ## 5. Solutions pages
 
+### Enterprise Digital Twin
+`/solutions/digital-twin/` · **H1:** From Physical Infrastructure to Intelligent Digital Environments.  
+Interactive, asset-linked digital twins of buildings and facilities.
+**Problem — ** 
+
+**Approach**
+
+**Operational advantages**
+
+**Evidence-Driven Assurance**
+
+**Strategic value:** 
+**CTA:** Request Enterprise Demo
+
 ### Financial Assurance
 `/solutions/financial-assurance/` · **H1:** Fixed-asset numbers you can reproduce on demand.  
 Depreciation, capitalization and impairment calculated under control, versioned and provable. The close arrives reconciled.
@@ -727,13 +743,15 @@ Each asset carries a Digital Asset Passport: identity, attributes, custody, loca
 - Lifecycle history from acquisition to disposal.
 - Component structures for assets whose parts have different lives.
 
-### Geospatial Asset Intelligence  `[STATUS: TBD]`
-*Location as evidence, not a text field.*
-Assets sit within a spatial hierarchy of region, site, building, floor and room. Verification events capture location, and relationships between assets are recorded explicitly, so coverage and dependencies are visible across the estate.
-- A spatial hierarchy aligned to the organization’s estate.
-- Location captured at the moment of verification.
-- Parent, child, co-located and dependent relationships.
-- Coverage views by site and region, designed to support digital twin integration.
+### Spatial Computing & Digital Twin Architecture  `[STATUS: TBD]`
+*Your physical enterprise, digitally reconstructed.*
+Facilities are onboarded into a spatial hierarchy of sites, buildings, floors and rooms. Floor layouts drawn in the 2D Floor Plan Studio generate 3D building geometry automatically, composed into multi-storey digital twins in which every placed asset links to its Digital Asset Passport. Building models in IFC format can be imported as an additional input.
+- Spatial onboarding with facility readiness assessment.
+- 2D Floor Plan Studio with governed asset placement.
+- Automatic 2D-to-3D geometry and multi-storey composition.
+- Exploded, isolated, cutaway, walkthrough, orthographic and directional views.
+- Asset selection with direct navigation to the Digital Asset Passport.
+- Location discrepancy and unplaced-asset detection.
 
 ### Cryptographic Evidence Architecture  `[STATUS: TBD]`
 *Integrity you can verify independently.*
@@ -760,7 +778,7 @@ AXIQOR is designed to complement existing ERP, financial, operational and asset 
 - Governed import and validation of legacy registers.
 
 ### Diagram description: One integrated architecture
-Four horizontal layers. At the bottom, Sources: ERP platforms, enterprise asset management, field capture (mobile, scanners, cameras) and spatial data, connected through AXIQOR Connect. Above them, the Engines: Visual Intelligence, the Mathematical Financial Engines and Geospatial Intelligence, each writing to the Digital Asset Passport. Above that, the Evidence layer: the hash-linked evidence chain with checkpoints, protected by a Post-Quantum Ready Architecture. At the top, Outcomes: reconciled registers, Asset Integrity Exceptions and verifiable evidence packages delivered to finance, operations, audit and risk. A vertical band on the right, Governance, spans all layers: identity, roles, separation of duties and approvals.
+Four horizontal layers. At the bottom, Sources: ERP platforms, enterprise asset management, field capture (mobile, scanners, cameras) and spatial data, connected through AXIQOR Connect. Above them, the Engines: Visual Intelligence, the Mathematical Financial Engines and Spatial Intelligence & Digital Twin, each writing to the Digital Asset Passport. Above that, the Evidence layer: the hash-linked evidence chain with checkpoints, protected by a Post-Quantum Ready Architecture. At the top, Outcomes: reconciled registers, Asset Integrity Exceptions and verifiable evidence packages delivered to finance, operations, audit and risk. A vertical band on the right, Governance, spans all layers: identity, roles, separation of duties and approvals.
 ### Interactive: See how a hash-linked evidence chain detects change
 An interactive illustration of the principle, running in your browser with SHA-256.
 
@@ -1028,7 +1046,7 @@ Per-family and per-industry clusters are generated from the data files in sectio
 | `/platform/assets/` | AXIQOR Assets | Enterprise Fixed Asset Management | Digital Asset Passports, enterprise registers, tagging, custody and physical inventory under governed controls. | Demo |
 | `/platform/capital/` | AXIQOR Capital | Financial Asset Intelligence | Fixed-asset subledger, reproducible depreciation, component accounting, impairment and derecognition under control. | Demo |
 | `/platform/assurance/` | AXIQOR Assurance | Enterprise Reconciliation & Verification | Reconcile physical assets with financial records. Detect Asset Integrity Exceptions and issue verifiable evidence packages. | Demo |
-| `/platform/spatial/` | AXIQOR Spatial | Geospatial Asset Intelligence | Spatial Asset Intelligence: location, facility mapping and asset relationships for distributed infrastructure. | Demo |
+| `/platform/spatial/` | AXIQOR Spatial | Spatial Intelligence & Digital Twin | Interactive 2D floor plans, multi-storey 3D digital twins and BIM/IFC models, with every asset linked to its Digital Asset Passport. | Demo |
 | `/platform/trust/` | AXIQOR Trust | Cryptographic & Post-Quantum Security | Cryptographically Verifiable Evidence Chains, protected records and a Post-Quantum Ready Architecture built around NIST FIPS 203 and FIPS 204. | Briefing |
 | `/platform/connect/` | AXIQOR Connect | Enterprise Integration & Interoperability | Intelligence across your enterprise ecosystem: structured ERP and financial integration, enterprise APIs and hardware integration. | Briefing |
 | `/industries/banking-financial-services/` | Bank Asset Governance & Branch Asset Verification | AXIQOR | Branch, ATM and technology asset assurance for banks. Custody evidence, reconciled registers and verifiable record integrity. | Demo |
@@ -1043,12 +1061,13 @@ Per-family and per-industry clusters are generated from the data files in sectio
 | `/industries/manufacturing-industrial/` | Manufacturing Fixed Asset Verification & Tooling Custody | AXIQOR | Verify production equipment, govern tooling at supplier sites and integrate acquired registers with reconciled values. | Demo |
 | `/industries/healthcare-life-sciences/` | Medical Equipment Asset Reconciliation for Hospitals | AXIQOR | Reconcile biomedical inventories with the fixed-asset register. Ownership, warranty and custody evidence for clinical equipment. | Demo |
 | `/industries/transportation-logistics/` | Ports, Rail & Logistics Asset Assurance | AXIQOR | Verify mobile equipment, validate infrastructure handovers and agree concession registers across ports, rail and logistics networks. | Demo |
+| `/solutions/digital-twin/` | Enterprise Digital Twin & Spatial Asset Intelligence | AXIQOR | Interactive 2D floor plans, multi-storey 3D digital twins and BIM/IFC models, with every physical asset linked to its Digital Asset Passport. | Demo |
 | `/solutions/financial-assurance/` | Financial Assurance & Reproducible Depreciation | AXIQOR | Controlled fixed-asset subledger with versioned, reproducible depreciation and reconciled close. Evidence for every number. | Demo |
 | `/solutions/physical-verification/` | Physical Asset Verification & Asset Count Campaigns | AXIQOR | Physical Asset Assurance: campaigns against frozen baselines, with visual, location and identity evidence for every asset. | Demo |
 | `/solutions/intelligent-reconciliation/` | Intelligent Asset Reconciliation | AXIQOR | Match physical evidence to financial records. Govern Asset Integrity Exceptions from detection to posting. | Demo |
 | `/solutions/asset-governance/` | Asset Governance, Custody & Separation of Duties | AXIQOR | Named custody, approved transfers, governed lifecycle and Enterprise Identity Governance for enterprise assets. | Expert |
 | `/solutions/audit-evidence/` | Verifiable Audit Evidence for Fixed Assets | AXIQOR | Evidence packages with integrity proofs that auditors verify independently. Cryptographically Verifiable Evidence Chains. | Briefing |
-| `/technology/` | Technology | Intelligence Beyond the Asset Register | AXIQOR | Visual asset intelligence, financial engines, reconciliation, Digital Asset Identity, geospatial intelligence and Post-Quantum Ready cryptographic evidence. | Briefing |
+| `/technology/` | Technology | Intelligence Beyond the Asset Register | AXIQOR | Visual asset intelligence, financial engines, reconciliation, Digital Asset Identity, spatial digital twins and Post-Quantum Ready cryptographic evidence. | Briefing |
 | `/trust-center/` | Trust Center | Security Architecture & Data Sovereignty | AXIQOR | AXIQOR security architecture, deployment, data sovereignty, identity governance, Post-Quantum Ready cryptography, resilience and evidence integrity. | Briefing |
 | `/partners/` | Partners | Integrators, Consultancies & Audit Firms | AXIQOR | Partner with AXIQOR to deliver enterprise asset assurance. Programmes for ERP integrators, consultancies, audit firms and implementation partners. | Partner |
 | `/resources/` | Resources | White Papers, Technical Briefs & Guides | AXIQOR | White papers, technical briefs and sector guides on asset assurance, reproducible depreciation, verifiable evidence and post-quantum readiness. | Request paper |
@@ -1060,7 +1079,7 @@ Per-family and per-industry clusters are generated from the data files in sectio
 - **AXIQOR Assets:** enterprise fixed asset management, digital asset passport, fixed asset register, asset tagging, physical inventory
 - **AXIQOR Capital:** financial asset intelligence, fixed asset subledger, depreciation engine, component accounting, IAS 16 compliance software, asset impairment
 - **AXIQOR Assurance:** fixed asset reconciliation, physical asset verification, asset audit software, asset integrity exceptions, physical to financial reconciliation
-- **AXIQOR Spatial:** spatial asset intelligence, geospatial asset management, asset location, facility asset mapping, digital twin assets
+- **AXIQOR Spatial:** enterprise digital twin, spatial asset intelligence, facility digital twin, BIM IFC asset management, 3D building asset mapping, floor plan asset management
 - **AXIQOR Trust:** cryptographic audit trail, verifiable evidence chain, post-quantum ready architecture, ML-KEM ML-DSA, crypto agility
 - **AXIQOR Connect:** ERP asset integration, fixed asset system integration, asset data integration, enterprise interoperability, asset API
 
@@ -1081,6 +1100,7 @@ Per-family and per-industry clusters are generated from the data files in sectio
 
 **Keyword clusters by solution**
 
+- **Enterprise Digital Twin:** enterprise digital twin, facility digital twin, spatial asset management, BIM asset management, 3D asset visualization
 - **Financial Assurance:** fixed asset accounting control, reproducible depreciation, fixed asset subledger reconciliation, fixed asset close process
 - **Physical Verification:** physical asset verification, fixed asset physical count, asset verification campaign, asset audit app
 - **Intelligent Reconciliation:** intelligent asset reconciliation, fixed asset reconciliation software, asset discrepancy management, asset integrity exceptions
@@ -1210,6 +1230,10 @@ WCAG 2.2 AA target: contrast-checked tokens, visible focus rings, skip link, lan
 ## Logo (approved 2026-12-09)
 
 naela approved concept A, the AX monogram. `src/components/Logo.astro` draws it inline (colour follows `currentColor`, X slash in cyan, `mono` prop for one-colour use). Final files: `brand/final/` (lockup and mark; dark, light, mono black, mono white; SVG + transparent PNG). `public/favicon.svg`, `public/favicon-32.png`, `public/apple-touch-icon.png` and `public/og/axiqor-default.png` are generated from it by `npm run make:og`. Concepts B and C remain in `brand/concepts/` for reference only.
+
+## Public messaging rule (naela, 2026-12-09, supersedes earlier status-label rules)
+
+The public website is premium enterprise marketing, not a development report. No status badges, status legend, `[STATUS: …]`, `[EVIDENCE: …]`, "TBD", "Forthcoming" or validation qualifiers in public output. Planned capabilities are described in design-oriented language ("designed to…"). Competitor platforms are not named unless an integration is documented. Implementation status stays in the internal `status` fields in `src/data/*.ts`, which are never rendered. `scripts/check-public-content.mjs` runs after every build and fails it if any of this reaches `dist/`.
 ## Strategic summary for the investor deck
 
 AXIQOR, from Allure Essence LLC, is building the category of Enterprise Asset Intelligence & Assurance: the layer that proves an organization's asset records are true. ERP platforms sell resource control, maintenance platforms sell asset performance and industrial suites sell operational performance; none is designed to prove, to an auditor or regulator, that the physical estate, the financial register and the operational record agree. AXIQOR's Asset Truth Architecture keeps six dimensions of every asset (physical, financial, operational, spatial, visual and cryptographic) consistent, using reproducible financial mathematics, frozen verification baselines and a hash-linked evidence chain, with a post-quantum security architecture, subject to validation, aligned to NIST ML-KEM and ML-DSA. Because AXIQOR complements SAP, Oracle and IFS instead of replacing them, it enters large accounts as an assurance layer with low switching cost, and can also run standalone. The initial focus is Saudi Arabia and the GCC, where accrual-accounting reform, critical infrastructure investment, privatization and national cybersecurity controls are raising the standard of evidence for asset accountability. The company's commercial discipline is part of the thesis: every capability is labelled Released, Validated or Forthcoming, and evidence is published as it is earned. Market sizing, traction and validation milestones: [EVIDENCE: TBD].

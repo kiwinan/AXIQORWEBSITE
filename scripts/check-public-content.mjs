@@ -23,6 +23,9 @@ const RULES = [
   { re: /\bblockchain\b/i, ok: /not a blockchain/i, msg: 'blockchain wording' },
   { re: /\b(ISO\/IEC 27001|SOC 2)\b/, msg: 'certification reference (publish only when held and approved)' },
   { re: /\b(certified|accredited)\b/i, msg: 'certification claim' },
+  { re: /\bschema \d+|\bDT-\d+/i, msg: 'internal engineering reference (schema number or acceptance label)' },
+  { re: /\bIoT\b|real[- ]time sync|LiDAR|point[- ]cloud|predictive simulation|manufacturer[- ]accurate/i, msg: 'digital twin capability not established (IoT sync, LiDAR, simulation, manufacturer models)' },
+  { re: /Image pending/, msg: 'empty image slot on a public page' },
 ];
 
 const files = [];

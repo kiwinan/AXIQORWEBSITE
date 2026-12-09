@@ -7,6 +7,8 @@ import PassportCard from '../components/PassportCard.astro';
 import Visual from '../components/Visual.astro';
 import ModuleExplorer from '../components/ModuleExplorer.astro';
 import { home } from '../data/home';
+import TwinJourney from '../components/TwinJourney.astro';
+import { twin, shots } from '../data/digitalTwin';
 import { industries } from '../data/industries';
 import { ctas } from '../data/site';
 import { fmt } from '../lib/format';
@@ -64,11 +66,58 @@ const rest = industries.filter((i) => !featuredSlugs.includes(i.slug));
     </div>
   </section>
 
+  <!-- 3b. Four flagship technologies -->
+  <section id="flagship" class="section light" aria-labelledby="flag-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow">{home.flagship.eyebrow}</p>
+        <h2 id="flag-title">{home.flagship.title}</h2>
+        <p>{home.flagship.sub}</p>
+      </header>
+      <ul class="flag-grid" role="list">
+        {home.flagship.items.map((it) => {
+          const img = it.shot ? shots[it.shot] : { ...it.image!, fallback: undefined };
+          return (
+            <li class="reveal">
+              <a href={it.href}>
+                <Visual name={img.name} alt={img.alt} fallback={img.fallback} ratio="4/3" sizes="(min-width: 1100px) 24vw, (min-width: 640px) 45vw, 100vw" />
+                <span class="flag-n">{it.n}</span>
+                <span class="flag-t">{it.title}</span>
+                <span class="flag-l">{it.text}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
   <!-- 4. Platform modules: explorer -->
   <Section id="platform" tone="alt" eyebrow={home.families.eyebrow} title={home.families.title} sub={home.families.sub}>
     <ModuleExplorer />
     <p class="status-note">{home.families.statusNote} <a href="/platform/">Explore the platform</a></p>
   </Section>
+
+  <!-- 4b. Spatial Intelligence & Digital Twin: flagship showcase -->
+  <section id="digital-twin" class="dtw dark" aria-labelledby="dtw-title">
+    <div class="dtw-media">
+      <Visual name={shots.building.name} alt={shots.building.alt} fallback={shots.building.fallback} ratio="21/9" sizes="100vw" class="dtw-img" />
+      <div class="dtw-shade" aria-hidden="true"></div>
+    </div>
+    <div class="wrap dtw-body">
+      <div class="dtw-copy reveal">
+        <p class="eyebrow">{twin.home.eyebrow}</p>
+        <h2 id="dtw-title">{twin.home.title}</h2>
+        <p class="dtw-sub">{twin.home.sub}</p>
+        <ul class="dtw-hl" role="list">{twin.home.highlights.map((h) => <li>{h}</li>)}</ul>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/solutions/digital-twin/">Explore Digital Twin</a>
+          <a class="btn btn--secondary" href={ctas.demo.href} data-cta="demo">{ctas.demo.label}</a>
+        </div>
+      </div>
+      <TwinJourney />
+    </div>
+  </section>
 
   <!-- 5. Industries: large photographs, then an index -->
   <section id="environments" class="section light" aria-labelledby="env-title">
@@ -297,4 +346,20 @@ const rest = industries.filter((i) => !featuredSlugs.includes(i.slug));
   .pub-h { font-size: var(--step-1); margin: 0; }
   .pub-note { margin-block-start: var(--space-4); font-size: 0.92rem; color: var(--text-muted); }
   .published ul { margin-block-start: var(--space-4); }
+  .flag-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6) var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+  .flag-grid a { display: grid; gap: 0.35rem; text-decoration: none; color: inherit; }
+  .flag-grid :global(.visual) { border-radius: var(--radius-lg); margin-block-end: 0.6rem; }
+  .flag-n { font: 500 0.75rem/1 var(--font-mono, monospace); color: var(--cyan-ink, #0b7ea3); letter-spacing: 0.04em; }
+  .flag-t { font: 600 var(--step-1)/1.2 var(--font-display); color: var(--navy, #0a1020); }
+  .flag-l { font-size: 0.92rem; color: var(--text-muted); }
+  .dtw { position: relative; background: #070c18; color: #f5f8fc; overflow: hidden; }
+  .dtw-media { position: relative; }
+  .dtw-media :global(.dtw-img) { inline-size: 100%; min-block-size: 360px; max-block-size: 640px; }
+  .dtw-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,12,24,0.15) 0%, rgba(7,12,24,0.55) 55%, #070c18 100%); }
+  .dtw-body { position: relative; margin-block-start: clamp(-260px, -18vw, -120px); padding-block-end: var(--space-9, 6rem); display: grid; gap: var(--space-7); }
+  .dtw-copy { max-inline-size: 760px; }
+  .dtw-copy h2 { font-size: var(--step-4); line-height: 1.04; margin-block: 0.4rem 0.8rem; }
+  .dtw-sub { font-size: var(--step-1); color: #c9d0da; max-inline-size: 60ch; }
+  .dtw-hl { list-style: none; margin: var(--space-5) 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .dtw-hl li { border: 1px solid rgba(57,214,255,0.35); border-radius: 999px; padding: 0.38rem 0.8rem; font-size: 0.85rem; color: #e6ebf2; background: rgba(10,16,32,0.6); }
 </style>

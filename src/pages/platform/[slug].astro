@@ -10,6 +10,8 @@ import { families, type Family } from '../../data/families';
 import { dimensions } from '../../data/dimensions';
 import { industries } from '../../data/industries';
 import { solutions } from '../../data/solutions';
+import TwinJourney from '../../components/TwinJourney.astro';
+import { shots } from '../../data/digitalTwin';
 
 export function getStaticPaths() {
   return families.map((f) => ({ params: { slug: f.slug }, props: { f } }));
@@ -55,6 +57,23 @@ const schema = [{
       </ul>
     </div>
   </Section>
+
+  {f.slug === 'spatial' && (
+    <section id="digital-twin" class="section dark" aria-labelledby="sdt-h">
+      <div class="wrap sdt">
+        <div class="sdt-grid">
+          <div class="reveal"><Visual name={shots.floorplan.name} alt={shots.floorplan.alt} fallback={shots.floorplan.fallback} ratio="16/10" sizes="(min-width: 1000px) 50vw, 100vw" /></div>
+          <div>
+            <p class="eyebrow">Interactive Digital Twin</p>
+            <h2 id="sdt-h">From the complete building to a single asset.</h2>
+            <p>Floor plans become multi-storey 3D digital twins. Explode the building, isolate a floor, walk through it, select a piece of equipment and open its Digital Asset Passport.</p>
+            <div class="btn-row"><a class="btn btn--primary" href="/solutions/digital-twin/">Explore Enterprise Digital Twin</a><a class="btn btn--secondary" href="/technology/#digital-twin">Digital Twin Architecture</a></div>
+          </div>
+        </div>
+        <TwinJourney />
+      </div>
+    </section>
+  )}
 
   <section id="questions" class="section dark q-band" aria-labelledby="q-h">
     <div class="wrap q-grid">
@@ -124,4 +143,9 @@ const schema = [{
   .other-t { font: 600 1.05rem/1.3 var(--font-display); }
   .other-l { font-size: 0.9rem; color: var(--text-muted); }
   .caps li:last-child { border-block-end: 1px solid var(--border); }
+  .sdt { display: grid; gap: var(--space-7); }
+  .sdt-grid { display: grid; gap: var(--space-7); align-items: center; }
+  @media (min-width: 1000px) { .sdt-grid { grid-template-columns: minmax(0,1.1fr) minmax(0,0.9fr); } }
+  .sdt-grid :global(.visual) { border-radius: var(--radius-lg); }
+  .sdt h2 { font-size: var(--step-3); line-height: 1.08; }
 </style>

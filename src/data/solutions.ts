@@ -27,6 +27,27 @@ export type Solution = {
 
 export const solutions: Solution[] = [
   {
+    // Rendered by its own page, src/pages/solutions/digital-twin.astro (copy in src/data/digitalTwin.ts).
+    // This entry feeds navigation, the solutions index and cross-links.
+    slug: 'digital-twin',
+    name: 'Enterprise Digital Twin',
+    navDesc: 'Spatial Intelligence & Digital Twin',
+    heroTitle: 'From Physical Infrastructure to Intelligent Digital Environments.',
+    heroSub: 'Interactive, asset-linked digital twins of buildings and facilities.',
+    problem: { title: '', text: '', points: [] },
+    approach: [],
+    outcomes: [],
+    proof: [],
+    strategic: '',
+    image: { name: 'hero/enterprise-asset-trust-hero', alt: 'Conceptual illustration connecting aircraft, telecom towers, industrial pumps, a financial building, data centre and power infrastructure to a central processor.' },
+    families: ['spatial', 'assets', 'assurance'],
+    buyers: ['Facilities director', 'Infrastructure director', 'Operations director'],
+    cta: 'demo',
+    metaTitle: 'Enterprise Digital Twin & Spatial Asset Intelligence | AXIQOR',
+    metaDescription: 'Interactive 2D floor plans, multi-storey 3D digital twins and BIM/IFC models, with every physical asset linked to its Digital Asset Passport.',
+    keywords: ['enterprise digital twin', 'facility digital twin', 'spatial asset management', 'BIM asset management', '3D asset visualization'],
+  },
+  {
     slug: 'financial-assurance',
     name: 'Financial Assurance',
     navDesc: 'Subledger, depreciation and close you can defend',

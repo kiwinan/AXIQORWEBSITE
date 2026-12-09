@@ -14,7 +14,7 @@ export const home = {
     categoryNote:
       'Post-Quantum Ready Architecture built around NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). Cryptographic standards are detailed in the Trust Center.',
     title: 'Secure the future of high-value assets.',
-    sub: 'AXIQOR unifies asset intelligence, financial assurance and cryptographic trust for sensitive, high-value and mission-critical enterprise environments.',
+    sub: 'AXIQOR unifies artificial intelligence, interactive spatial digital twins, financial intelligence and cryptographic trust for sensitive, high-value and mission-critical enterprise assets.',
     // Hero photograph. The directive's preferred concept (aerospace maintenance facility, aircraft, engineer
     // performing asset inspection) matches the defense hangar image. naela's manifest also supplies
     // hero/enterprise-asset-trust-hero (conceptual network illustration) as an alternative.
@@ -37,6 +37,17 @@ export const home = {
       { title: 'Financial Assurance', text: 'Values you can reproduce, reconcile and defend.', href: '/solutions/financial-assurance/' },
       { title: 'Cryptographic Trust', text: 'Records whose integrity can be verified, not assumed.', href: '/platform/trust/' },
       { title: 'Enterprise Governance', text: 'Every asset has an owner. Every change has an approver.', href: '/solutions/asset-governance/' },
+    ],
+  },
+  flagship: {
+    eyebrow: 'Flagship technologies',
+    title: 'Four Technologies. One Enterprise Platform.',
+    sub: 'From individual equipment to entire enterprise facilities, AXIQOR connects physical infrastructure with digital identity, financial records, spatial intelligence and verifiable evidence.',
+    items: [
+      { n: '01', title: 'Post-Quantum Security', text: 'Cryptographic trust for sensitive enterprise assets.', href: '/platform/trust/', image: { name: 'security/post-quantum-cryptography', alt: 'Macro view of a processor package on a circuit board, with a faint geometric lattice drawn over the die. Editorial image, not AXIQOR hardware.' } },
+      { n: '02', title: 'Artificial Intelligence', text: 'Intelligent asset identification and evidence analysis.', href: '/platform/intelligence/', image: { name: 'platform/intelligence-visual-asset-inspection', alt: 'Machine-vision camera reading the identification nameplate of an industrial electric motor (illustrative nameplate).' } },
+      { n: '03', title: 'Spatial Digital Twins', text: 'Interactive, asset-linked digital environments.', href: '/solutions/digital-twin/', shot: 'building' },
+      { n: '04', title: 'Financial & Mathematical Intelligence', text: 'Reproducible financial calculations and enterprise reconciliation.', href: '/platform/capital/', image: { name: 'platform/capital-financial-ledger', alt: 'Open financial ledger, calculator, tablet displaying charts and compact server on a desk.' } },
     ],
   },
   families: {

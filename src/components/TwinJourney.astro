@@ -1,0 +1,28 @@
+---
+/** Building → floor → asset → Digital Asset Passport. Text only; no generated illustration. */
+import { twin } from '../data/digitalTwin';
+interface Props { tone?: 'dark' | 'light' }
+const { tone = 'dark' } = Astro.props;
+---
+<ol class:list={['tj', `tj--${tone}`]} aria-label="From building to Digital Asset Passport">
+  {twin.journey.map((s, i) => (
+    <li class="tj-step reveal">
+      <span class="tj-n">{String(i + 1).padStart(2, '0')} · {s.k}</span>
+      <span class="tj-t">{s.t}</span>
+      <span class="tj-d">{s.d}</span>
+    </li>
+  ))}
+</ol>
+<style>
+  .tj { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); counter-reset: tj; }
+  .tj-step { position: relative; display: grid; gap: 0.3rem; padding: 1rem 1.1rem 1.1rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface-alt); }
+  .tj--dark .tj-step { background: rgba(255,255,255,0.03); border-color: rgba(165,173,184,0.22); }
+  .tj-step:last-child { border-color: var(--cyan); }
+  .tj-n { font: 500 0.72rem/1.2 var(--font-mono, monospace); letter-spacing: 0.04em; text-transform: uppercase; color: var(--cyan); }
+  .tj-t { font: 600 1.02rem/1.3 var(--font-display); }
+  .tj-d { font-size: 0.86rem; color: var(--text-muted); }
+  .tj--dark .tj-d { color: #a5adb8; }
+  @media (min-width: 900px) {
+    .tj-step:not(:last-child)::after { content: '→'; position: absolute; inset-inline-end: -0.62rem; inset-block-start: 50%; transform: translateY(-50%); color: var(--cyan); font-size: 0.9rem; z-index: 1; }
+  }
+</style>

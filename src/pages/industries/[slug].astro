@@ -7,6 +7,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import { industries, type Industry } from '../../data/industries';
 import { familyBySlug } from '../../data/families';
 import { home } from '../../data/home';
+import { twin } from '../../data/digitalTwin';
 
 export function getStaticPaths() {
   return industries.map((i) => ({ params: { slug: i.slug }, props: { ind: i } }));
@@ -65,6 +66,21 @@ const suites = ind.suites.map((s) => familyBySlug(s)!).filter(Boolean);
     </div>
   </Section>
 
+  {twin.industries[ind.slug] && (
+    <section id="digital-twin" class="section section--alt ind-twin" aria-labelledby="itw-h">
+      <div class="wrap itw">
+        <div>
+          <p class="eyebrow">Spatial Intelligence &amp; Digital Twin</p>
+          <h2 id="itw-h">See every asset in its place.</h2>
+        </div>
+        <div>
+          <p class="itw-text">{twin.industries[ind.slug]}</p>
+          <p class="itw-link"><a href="/solutions/digital-twin/">Explore Enterprise Digital Twin <span aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+    </section>
+  )}
+
   <section id="post-quantum" class="section dark ind-pq" aria-labelledby="ipq-h">
     <div class="wrap ipq-grid">
       <div>
@@ -92,6 +108,11 @@ const suites = ind.suites.map((s) => familyBySlug(s)!).filter(Boolean);
 <style>
   .ind-band { margin: 0; background: var(--obsidian); }
   .ind-band :global(.visual) { max-block-size: 72vh; }
+  .itw { display: grid; gap: var(--space-5) var(--space-8); align-items: end; }
+  @media (min-width: 1000px) { .itw { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
+  .itw h2 { font-size: var(--step-3); line-height: 1.08; margin: 0; }
+  .itw-text { font-size: var(--step-1); line-height: 1.45; color: var(--text); margin: 0 0 0.75rem; }
+  .itw-link a { color: var(--cyan); font-weight: 500; }
   .ipq-grid { display: grid; gap: var(--space-7); align-items: center; }
   @media (min-width: 1000px) { .ipq-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
   .ipq-media :global(.visual) { border-radius: var(--radius-lg); }

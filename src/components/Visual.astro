@@ -7,7 +7,9 @@
  * - Uses <name>.webp (or .jpg/.png) plus the -640w / -1280w variants made by `npm run images:optimize`.
  * - Declares the file's real width and height, lazy-loads unless priority is set (hero only).
  * - If the file has not been supplied yet, renders a clearly labelled, correctly proportioned empty slot.
- *   It never substitutes another image.
+ *   It never substitutes another image silently. A page may pass an explicit `fallback` (name + its own alt):
+ *   used for product-screenshot slots (digital-twin/*), so the page shows an approved library photo until
+ *   the real application screenshot is supplied under `name`.
  */
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -21,11 +23,19 @@ interface Props {
   class?: string;
   sizes?: string;
   position?: string;     // object-position, e.g. "70% 40%"
+  fallback?: { name: string; alt: string; position?: string };
 }
-const { name, alt, ratio = '16/9', priority = false, class: cls = '', sizes = '100vw', position = '50% 50%' } = Astro.props;
+const { ratio = '16/9', priority = false, class: cls = '', sizes = '100vw' } = Astro.props;
+let { name, alt, position = '50% 50%' } = Astro.props;
 
 const pub = join(process.cwd(), 'public', 'images');
-const ext = ['webp', 'jpg', 'jpeg', 'png'].find((e) => existsSync(join(pub, `${name}.${e}`)));
+const findExt = (n: string) => ['webp', 'jpg', 'jpeg', 'png'].find((e) => existsSync(join(pub, `${n}.${e}`)));
+let ext = findExt(name);
+if (!ext && Astro.props.fallback) {
+  const f = Astro.props.fallback;
+  ext = findExt(f.name);
+  if (ext) { name = f.name; alt = f.alt; position = f.position ?? position; }
+}
 let img: { src: string; width: number; height: number; srcset: string } | null = null;
 if (ext) {
   const meta = await sharp(join(pub, `${name}.${ext}`)).metadata();
