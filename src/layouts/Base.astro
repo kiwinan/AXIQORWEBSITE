@@ -1,0 +1,131 @@
+---
+/**
+ * Base layout: SEO head, Open Graph, JSON-LD, header, footer.
+ * Every page passes title + description. Canonical URLs come from `site` in astro.config.mjs.
+ */
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import { plain } from '../lib/format';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  title: string;
+  description: string;
+  crumbs?: { label: string; href: string }[];
+  schema?: Record<string, unknown>[];
+  ogImage?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+}
+const { title, description, crumbs = [], schema = [], ogImage = '/og/axiqor-default.png', noindex = false, type = 'website' } = Astro.props;
+const base = Astro.site ?? new URL('https://www.axiqor.com');
+const canonical = new URL(Astro.url.pathname, base).toString();
+const metaDesc = plain(description);
+const ogUrl = new URL(ogImage, base).toString();
+const lang = site.locale;
+const dir = site.dir;
+
+const orgId = new URL('/#organization', base).toString();
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: site.legalEntity,
+    url: base.toString(),
+    logo: new URL('/apple-touch-icon.png', base).toString(),
+    brand: { '@type': 'Brand', name: site.name, slogan: site.taglinePrimary },
+    email: site.contact.email,
+    telephone: site.contact.phoneHref.replace('tel:', ''),
+    address: { '@type': 'PostalAddress', addressRegion: site.contact.addressRegion, addressCountry: site.contact.addressCountry },
+    contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: site.contact.salesEmail, telephone: site.contact.phoneHref.replace('tel:', '') }],
+    ...(site.social.linkedin ? { sameAs: [site.social.linkedin] } : {}),
+  },
+  {
+    '@type': 'WebSite',
+    '@id': new URL('/#website', base).toString(),
+    url: base.toString(),
+    name: site.name,
+    description: site.defaultDescription,
+    publisher: { '@id': orgId },
+    inLanguage: lang,
+  },
+  {
+    '@type': 'WebPage',
+    '@id': canonical + '#webpage',
+    url: canonical,
+    name: title,
+    description: metaDesc,
+    isPartOf: { '@id': new URL('/#website', base).toString() },
+    inLanguage: lang,
+  },
+];
+if (crumbs.length) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href, base).toString() })),
+  });
+}
+graph.push(...schema);
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+<!doctype html>
+<html lang={lang} dir={dir} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={metaDesc} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#0a1020" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaDesc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={metaDesc} />
+    <meta name="twitter:image" content={ogUrl} />
+    <script type="application/ld+json" set:html={jsonLd} />
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui.en.skip}</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      // Reveal-on-scroll. Content is visible without JS and with reduced motion.
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -8% 0px' });
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('in'));
+      }
+      // Keep UTM parameters for the session so the lead form can attribute the request.
+      const qp = new URLSearchParams(location.search);
+      for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) { const v = qp.get(k); if (v) sessionStorage.setItem(k, v); }
+      // CTA click events for analytics. Hook your analytics tool to the 'axiqor:cta' event.
+      document.addEventListener('click', (ev) => {
+        const a = (ev.target as Element).closest('[data-cta]');
+        if (a) window.dispatchEvent(new CustomEvent('axiqor:cta', { detail: { cta: a.getAttribute('data-cta'), page: location.pathname } }));
+      });
+    </script>
+  </body>
+</html>

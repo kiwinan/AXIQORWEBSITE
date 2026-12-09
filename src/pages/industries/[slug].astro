@@ -1,0 +1,101 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Visual from '../../components/Visual.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { industries, type Industry } from '../../data/industries';
+import { familyBySlug } from '../../data/families';
+import { fmt } from '../../lib/format';
+
+export function getStaticPaths() {
+  return industries.map((i) => ({ params: { slug: i.slug }, props: { ind: i } }));
+}
+const { ind } = Astro.props as { ind: Industry };
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Industries', href: '/industries/' }, { label: ind.short, href: `/industries/${ind.slug}/` }];
+const suites = ind.suites.map((s) => familyBySlug(s)!).filter(Boolean);
+---
+<Base title={ind.metaTitle} description={ind.metaDescription} crumbs={crumbs}>
+  <PageHero crumbs={crumbs} eyebrow={ind.name} title={ind.heroTitle} sub={ind.heroSub}>
+    <p class="buyers">For: {ind.buyers.join(' · ')}</p>
+    {ind.targetSector && <p class="fine scope-note">Target sector. This page describes how AXIQOR is designed to apply here. It does not indicate existing customers, accreditations or sector certifications.</p>}
+  </PageHero>
+  <figure class="ind-band">
+    <Visual name={ind.image} alt={ind.imageAlt} ratio="21/9" priority sizes="100vw" />
+    <figcaption class="wrap">Illustrative image of the sector. It does not depict an AXIQOR customer or site.</figcaption>
+  </figure>
+
+  <Section id="problem" class="light" eyebrow="The asset truth problem" title={ind.problemTitle}>
+    <div class="split">
+      <p class="lede" style="color:var(--text)">{ind.problem}</p>
+      <div>
+        <h3 class="small-h">Your asset reality</h3>
+        <ul class="ticks">{ind.realities.map((r) => <li>{r}</li>)}</ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="pressure" tone="alt" eyebrow="Regulatory and market pressure" title="Why it matters now.">
+    <div class="grid grid-3">
+      {ind.pressures.map((p) => (
+        <div class="card reveal"><h3>{p.title}</h3><p>{p.text}</p></div>
+      ))}
+    </div>
+    <p class="fine">References describe the environment our customers operate in. They are not claims of certification or compliance. Control mappings: <span class="tbd">[EVIDENCE: TBD]</span></p>
+  </Section>
+
+  <Section id="use-cases" tone="dark" eyebrow="Use cases" title={`Three places AXIQOR starts in ${ind.short.toLowerCase()}.`}>
+    <div class="uc-list">
+      {ind.useCases.map((u, n) => (
+        <article class="uc reveal">
+          <span class="uc-n">{String(n + 1).padStart(2, '0')}</span>
+          <h3>{u.title}</h3>
+          <dl>
+            <div><dt>Problem</dt><dd set:html={fmt(u.problem)} /></div>
+            <div><dt>Approach</dt><dd set:html={fmt(u.approach)} /></div>
+            <div><dt>Outcome</dt><dd set:html={fmt(u.outcome)} /></div>
+          </dl>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="value" eyebrow="Buyer value" title="What each leader gets.">
+    <div class="grid grid-2">
+      {ind.values.map((v) => (
+        <blockquote class="value reveal"><p>“{v.statement}”</p><cite>{v.buyer}</cite></blockquote>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="suites" tone="alt" eyebrow="Relevant product families" title="The platform for this sector.">
+    <div class="grid grid-3">
+      {suites.map((f) => (
+        <a class="card reveal" href={`/platform/${f.slug}/`}>
+          <div class="row"><span class="card-kicker">{f.category}</span><StatusBadge status={f.status} /></div>
+          <h3>{f.name}</h3><p>{f.promise}</p>
+        </a>
+      ))}
+    </div>
+  </Section>
+  <CtaBand title={`Talk to our ${ind.short.toLowerCase()} team.`} sub={`A working session on your ${ind.short.toLowerCase()} asset estate: where records diverge, what it costs and how to evidence it.`} />
+</Base>
+<style>
+  .ind-band { margin: 0; background: var(--obsidian); padding-block-end: var(--space-4); }
+  .ind-band :global(.visual) { max-block-size: 72vh; }
+  .ind-band figcaption { font-size: 0.82rem; color: var(--silver); padding-block-start: 0.6rem; }
+  .scope-note { max-width: 52ch; border-inline-start: 2px solid var(--amber); padding-inline-start: var(--space-3); }
+  .buyers { font-size: 0.92rem; color: var(--text-muted); margin-block-start: var(--space-5); }
+  .small-h { font: 600 0.8rem/1.25 var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--cyan); margin-block-end: var(--space-5); }
+  :global(.light) .small-h { color: #0a6d8c; }
+  .fine { font-size: 0.85rem; color: var(--text-muted); margin-block-start: var(--space-5); }
+  .uc-list { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .uc { border-block-start: 1px solid var(--cyan); padding-block-start: var(--space-5); }
+  .uc-n { color: var(--cyan); font-size: 0.8rem; }
+  .uc h3 { margin-block: var(--space-3) var(--space-5); }
+  .uc dl { margin: 0; display: grid; gap: var(--space-4); }
+  .uc dt { font: 600 0.8rem/1.25 var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); margin-block-end: 0.35rem; }
+  .uc dd { margin: 0; font-size: 0.95rem; }
+  .row { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+</style>

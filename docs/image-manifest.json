@@ -1,0 +1,208 @@
+[
+  {
+    "group": "hero",
+    "original_filename": "Enterprise Network Infrastructure Hub(1).webp",
+    "filename": "hero/enterprise-asset-trust-hero.webp",
+    "alt": "Conceptual illustration connecting aircraft, telecom towers, industrial pumps, a financial building, data centre and power infrastructure to a central processor.",
+    "status": "retain",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "group": "industries",
+    "original_filename": "ATM Technician at Modern Bank Entrance-5.webp",
+    "filename": "industries/banking-atm-asset-inspection.webp",
+    "alt": "Technician using a tablet beside an ATM at a modern bank entrance.",
+    "status": "retain",
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "group": "industries",
+    "original_filename": "Telecom Network Cabinet and Radio Unit-7.webp",
+    "filename": "industries/telecom-network-cabinet.webp",
+    "alt": "Open telecommunications network cabinet with fiber cables and a pole-mounted antenna and radio unit.",
+    "status": "provisional: replace with tower at real site",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "group": "industries",
+    "original_filename": "Airport Systems Miniature Showcase-12.webp",
+    "filename": "industries/airport-baggage-and-ground-equipment.webp",
+    "alt": "Conceptual display of airport baggage screening, terminal infrastructure, ground vehicle and equipment components.",
+    "status": "provisional: replace with full-scale airport scene",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "group": "industries",
+    "original_filename": "Military Jet Maintenance Hangar-13.webp",
+    "filename": "industries/defense-aircraft-asset-inspection.webp",
+    "alt": "Technician inspecting an open equipment compartment on a military aircraft inside a hangar.",
+    "status": "retain",
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "group": "industries",
+    "original_filename": "Gulf Government Complex Facilities Inspection-17.webp",
+    "filename": "industries/government-facility-inspection.webp",
+    "alt": "Facilities inspector in a hard hat using a tablet outside a contemporary government-style building.",
+    "status": "retain",
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "group": "industries",
+    "original_filename": "Photorealistic Substation Bushing Assembly-24.webp",
+    "filename": "industries/utility-electrical-component.webp",
+    "alt": "Conceptual electrical component with a ribbed insulator and gauge, with power infrastructure, solar panels and wind turbines in the background.",
+    "status": "provisional: replace with realistic substation",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "group": "industries",
+    "original_filename": "Premium Enterprise Security Hardware Cluster-19.webp",
+    "filename": "industries/digital-infrastructure-server-network.webp",
+    "alt": "Enterprise server chassis, network switches and a compact hardware appliance connected by colored cables.",
+    "status": "retain",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "group": "platform",
+    "original_filename": "Aerospace Hardware Custody Display-16.webp",
+    "filename": "platform/assets-tagged-precision-components.webp",
+    "alt": "Machined actuator-like component, rugged electronic module, metal identification tag and fasteners on a dark surface.",
+    "status": "retain",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "group": "platform",
+    "original_filename": "Enterprise Finance Audit Still Life-23.webp",
+    "filename": "platform/capital-financial-ledger.webp",
+    "alt": "Open financial ledger, calculator, tablet displaying charts and compact server on a desk.",
+    "status": "retain",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "group": "platform",
+    "original_filename": "Rugged Infrastructure Inspection Workstation-18.webp",
+    "filename": "platform/assurance-field-verification-kit.webp",
+    "alt": "Rugged tablet, handheld scanner, sealed transport case and industrial valve on a dark surface.",
+    "status": "retain",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "group": "platform",
+    "original_filename": "Municipal Infrastructure Management Still Life-20.webp",
+    "filename": "platform/spatial-infrastructure-map.webp",
+    "alt": "Rugged tablet displaying an aerial map beside an industrial valve, binder and metal identification plate.",
+    "status": "retain",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "group": "platform",
+    "original_filename": "Cybersecurity Hardware Still Life-22.webp",
+    "filename": "platform/trust-enterprise-security-hardware.webp",
+    "alt": "Server chassis, expansion card, network transceiver and fiber-optic cable arranged on a dark surface.",
+    "status": "retain",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "group": "platform",
+    "original_filename": "Telecom Fiber Network Equipment Setup-8.webp",
+    "filename": "platform/connect-fiber-network-integration.webp",
+    "alt": "Network switch, open fiber distribution enclosure with yellow cables and a tagged compact device.",
+    "status": "retain",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "group": "industries",
+    "original_filename": "",
+    "filename": "industries/oil-gas-refinery.webp",
+    "alt": "Industrial refinery with distillation towers, process piping, storage tanks and pump equipment.",
+    "status": "missing",
+    "prompt": "A real full-scale Gulf petrochemical refinery, distillation towers, large process piping, pumps, storage tanks and realistic daylight, industrial documentary photography, landscape 16:9."
+  },
+  {
+    "group": "industries",
+    "original_filename": "",
+    "filename": "industries/renewable-energy-solar-farm.webp",
+    "alt": "Rows of photovoltaic panels at a utility-scale solar farm with inverter stations.",
+    "status": "missing",
+    "prompt": "A vast utility-scale photovoltaic solar farm in a Gulf desert, rows of dark blue solar panels, realistic inverter stations, natural early morning light, no oil infrastructure or telecom towers, landscape 16:9."
+  },
+  {
+    "group": "industries",
+    "original_filename": "",
+    "filename": "industries/manufacturing-robotics.webp",
+    "alt": "Industrial robots and production machinery on an automated factory floor.",
+    "status": "missing",
+    "prompt": "Full-scale advanced manufacturing facility, robotic arms and precision CNC production equipment, natural industrial lighting, believable machinery, landscape 16:9."
+  },
+  {
+    "group": "industries",
+    "original_filename": "",
+    "filename": "industries/healthcare-medical-imaging.webp",
+    "alt": "MRI scanner and patient table in a modern medical imaging suite.",
+    "status": "missing",
+    "prompt": "Realistic modern hospital MRI imaging room with scanner and patient table, medical equipment, clean white architecture, no patient, landscape 16:9."
+  },
+  {
+    "group": "industries",
+    "original_filename": "",
+    "filename": "industries/transportation-container-port.webp",
+    "alt": "Container cranes, cargo stacks and transport equipment at a maritime port.",
+    "status": "missing",
+    "prompt": "Full-scale commercial container port, towering gantry cranes, organized cargo containers and yard vehicles, realistic coastal daylight, landscape 16:9."
+  },
+  {
+    "group": "platform",
+    "original_filename": "",
+    "filename": "platform/intelligence-visual-asset-inspection.webp",
+    "alt": "Industrial camera inspecting the identification plate on an electric motor.",
+    "status": "missing",
+    "prompt": "Tangible industrial electric motor, small optical inspection camera aimed at attached nameplate, realistic studio product photograph, dark navy backdrop and restrained cyan reflections, square 1:1."
+  },
+  {
+    "group": "security",
+    "original_filename": "",
+    "filename": "security/post-quantum-cryptography.webp",
+    "alt": "Conceptual macro view of a semiconductor processor with a subtle geometric lattice overlay.",
+    "status": "missing",
+    "prompt": "Macro photograph-style depiction of real-looking silicon processor on a circuit board, brushed metal shielding and subtle mathematical lattice overlay as an editorial metaphor for post-quantum cryptography, navy and silver with restrained violet and cyan, landscape 16:9. No proprietary hardware claim."
+  },
+  {
+    "group": "industries",
+    "original_filename": "",
+    "filename": "industries/telecom-tower-field-infrastructure.webp",
+    "alt": "Telecommunications tower with panel antennas, microwave dishes and equipment cabinets at a field site.",
+    "status": "replacement requested",
+    "prompt": "Full-scale telecommunications tower in a Gulf landscape with realistic panel antennas, microwave dishes and a base station cabinet, documentary industrial photography, landscape 16:9."
+  },
+  {
+    "group": "industries",
+    "original_filename": "",
+    "filename": "industries/airport-terminal-ground-operations.webp",
+    "alt": "Passenger aircraft at a terminal gate with a boarding bridge and ground support vehicle.",
+    "status": "replacement requested",
+    "prompt": "Real full-scale airport apron, passenger aircraft at glass terminal, boarding bridge, ground support vehicle and control tower, realistic architectural photography, landscape 16:9."
+  },
+  {
+    "group": "industries",
+    "original_filename": "",
+    "filename": "industries/energy-power-substation.webp",
+    "alt": "High-voltage electrical substation with transformers, insulators and steel transmission structures.",
+    "status": "replacement requested",
+    "prompt": "Real full-scale electrical substation with large transformers, ceramic insulators, steel gantries, transmission lines, daylight, physically plausible equipment, landscape 16:9. No solar panels or wind turbines."
+  }
+]

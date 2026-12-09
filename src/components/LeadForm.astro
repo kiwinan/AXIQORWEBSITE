@@ -1,0 +1,148 @@
+---
+/**
+ * Enterprise lead form. Posts form data to PUBLIC_FORM_ENDPOINT (set at build time).
+ * Works with any endpoint that accepts multipart/form-data POST: CRM webhook, HubSpot, Salesforce Web-to-Lead
+ * via middleware, Formspree, a serverless function, etc. Captures UTM parameters and the CTA intent.
+ */
+import { site } from '../data/site';
+import { industries } from '../data/industries';
+import { families } from '../data/families';
+const endpoint = site.formEndpoint;
+const intents = [
+  { v: 'demo', l: 'Request Enterprise Demo' },
+  { v: 'briefing', l: 'Request Technical Briefing' },
+  { v: 'expert', l: 'Talk to an Expert' },
+  { v: 'partner', l: 'Become a Partner' },
+  { v: 'resource', l: 'Request a paper or resource' },
+];
+const roles = ['CFO / Finance leadership', 'Financial controller / Accounting', 'CIO / IT leadership', 'CISO / Security', 'COO / Operations', 'Asset management', 'Internal audit / Risk', 'Procurement', 'Consultant / Partner', 'Other'];
+const countries = ['Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Kuwait', 'Bahrain', 'Oman', 'Other — Middle East & Africa', 'Other — Europe', 'Other — Americas', 'Other — Asia-Pacific'];
+const sizes = ['Under 1,000 assets', '1,000–10,000', '10,000–100,000', '100,000–1,000,000', 'Over 1,000,000', 'Not sure'];
+---
+<form class="form lead" method="post" action={endpoint || undefined} data-lead data-endpoint={endpoint} novalidate>
+  <div class="field">
+    <label for="lf-intent">I would like to</label>
+    <select id="lf-intent" name="intent" required>
+      {intents.map((i) => <option value={i.v}>{i.l}</option>)}
+    </select>
+  </div>
+  <div class="form-row">
+    <div class="field"><label for="lf-first">First name</label><input id="lf-first" name="first_name" autocomplete="given-name" required /></div>
+    <div class="field"><label for="lf-last">Last name</label><input id="lf-last" name="last_name" autocomplete="family-name" required /></div>
+  </div>
+  <div class="form-row">
+    <div class="field">
+      <label for="lf-email">Business email</label>
+      <input id="lf-email" name="email" type="email" autocomplete="email" required aria-describedby="lf-email-hint" />
+      <span class="hint" id="lf-email-hint">Please use your work address.</span>
+    </div>
+    <div class="field"><label for="lf-phone">Phone <span class="muted">(optional)</span></label><input id="lf-phone" name="phone" type="tel" autocomplete="tel" /></div>
+  </div>
+  <div class="form-row">
+    <div class="field"><label for="lf-company">Organization</label><input id="lf-company" name="company" autocomplete="organization" required /></div>
+    <div class="field"><label for="lf-title">Job title</label><input id="lf-title" name="job_title" autocomplete="organization-title" required /></div>
+  </div>
+  <div class="form-row">
+    <div class="field">
+      <label for="lf-role">Function</label>
+      <select id="lf-role" name="function" required><option value="">Select</option>{roles.map((r) => <option>{r}</option>)}</select>
+    </div>
+    <div class="field">
+      <label for="lf-industry">Industry</label>
+      <select id="lf-industry" name="industry" required><option value="">Select</option>{industries.map((i) => <option>{i.name}</option>)}<option>Other</option></select>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="field">
+      <label for="lf-country">Country</label>
+      <select id="lf-country" name="country" required><option value="">Select</option>{countries.map((c) => <option>{c}</option>)}</select>
+    </div>
+    <div class="field">
+      <label for="lf-size">Approximate number of assets</label>
+      <select id="lf-size" name="asset_volume"><option value="">Select</option>{sizes.map((s) => <option>{s}</option>)}</select>
+    </div>
+  </div>
+  <fieldset class="field">
+    <legend>Areas of interest <span class="muted">(optional)</span></legend>
+    <div class="checks">
+      {families.map((f) => (
+        <label class="check"><input type="checkbox" name="interests" value={f.name} /> {f.name.replace('AXIQOR ', '')} <span class="muted">· {f.category}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="field">
+    <label for="lf-msg">What should we prepare for the conversation? <span class="muted">(optional)</span></label>
+    <textarea id="lf-msg" name="message" rows="4"></textarea>
+  </div>
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off" /></label></div>
+  {['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'page', 'referrer'].map((n) => <input type="hidden" name={n} />)}
+  <label class="check">
+    <input type="checkbox" name="consent" value="yes" required />
+    <span>I agree that {site.legalEntity} may contact me about this request and process my details under the <a href="/legal/privacy/">privacy notice</a>.</span>
+  </label>
+  <div class="btn-row">
+    <button type="submit" class="btn btn--primary">Submit request</button>
+    <span class="muted" style="font-size:0.82rem">A specialist responds within [TBD] business days.</span>
+  </div>
+  <div class="form-msg" role="status" aria-live="polite" hidden data-msg></div>
+</form>
+
+<script>
+  const FREE = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'live.com', 'icloud.com', 'aol.com', 'proton.me', 'protonmail.com'];
+  document.querySelectorAll<HTMLFormElement>('[data-lead]').forEach((form) => {
+    const params = new URLSearchParams(location.search);
+    const intent = params.get('intent');
+    const sel = form.querySelector<HTMLSelectElement>('[name="intent"]')!;
+    if (intent && [...sel.options].some((o) => o.value === intent)) sel.value = intent;
+    for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
+      const el = form.querySelector<HTMLInputElement>(`[name="${k}"]`);
+      if (el) el.value = params.get(k) || sessionStorage.getItem(k) || '';
+    }
+    form.querySelector<HTMLInputElement>('[name="page"]')!.value = location.pathname + location.search;
+    form.querySelector<HTMLInputElement>('[name="referrer"]')!.value = document.referrer;
+    const interest = params.get('interest');
+    if (interest) form.querySelectorAll<HTMLInputElement>('[name="interests"]').forEach((c) => { if (c.value.toLowerCase().includes(interest.toLowerCase())) c.checked = true; });
+    const topic = params.get('topic');
+    if (topic) { const m = form.querySelector<HTMLTextAreaElement>('[name="message"]'); if (m && !m.value) m.value = `Requested: ${topic}`; }
+
+    const msg = form.querySelector<HTMLElement>('[data-msg]')!;
+    const show = (kind: 'ok' | 'err', text: string) => { msg.hidden = false; msg.dataset.kind = kind; msg.textContent = text; };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let firstInvalid: HTMLElement | null = null;
+      form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]').forEach((el) => {
+        const ok = el.type === 'checkbox' ? (el as HTMLInputElement).checked : el.checkValidity() && el.value.trim() !== '';
+        el.setAttribute('aria-invalid', String(!ok));
+        if (!ok && !firstInvalid) firstInvalid = el;
+      });
+      if (firstInvalid) { (firstInvalid as HTMLElement).focus(); show('err', 'Please complete the highlighted fields.'); return; }
+      const email = form.querySelector<HTMLInputElement>('[name="email"]')!.value.toLowerCase();
+      const domain = email.split('@')[1] || '';
+      if (FREE.includes(domain) && !form.dataset.warned) {
+        form.dataset.warned = '1';
+        show('err', 'This looks like a personal address. A work email helps us route your request. Submit again to continue anyway.');
+        return;
+      }
+      const fd = new FormData(form);
+      if (fd.get('company_website')) return; // bot
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        console.info('[AXIQOR] Lead form endpoint not configured. Payload:', Object.fromEntries(fd));
+        show('err', 'This form is not yet connected. Set PUBLIC_FORM_ENDPOINT and rebuild. (Payload logged to the console.)');
+        return;
+      }
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      btn.disabled = true;
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        window.dispatchEvent(new CustomEvent('axiqor:lead', { detail: { intent: fd.get('intent') } }));
+        location.href = `/thank-you/?intent=${encodeURIComponent(String(fd.get('intent') || ''))}`;
+      } catch {
+        show('err', 'We could not send your request. Please try again, or email us directly.');
+        btn.disabled = false;
+      }
+    });
+  });
+</script>

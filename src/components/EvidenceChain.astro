@@ -1,0 +1,91 @@
+---
+/**
+ * Illustrative, in-browser demonstration of a hash-linked evidence chain (SHA-256 via Web Crypto).
+ * Edit any record, then verify: that record and every later one fail. Not product code.
+ */
+const records = [
+  'AX-000412 · Acquired · Cost SAR 1,240,000 · 2024-03-14',
+  'AX-000412 · Tagged TAG-88A1 · Site: Riyadh DC-2',
+  'AX-000412 · Verified · Photo + nameplate read · Reviewer: Field lead 07',
+  'AX-000412 · Custody transfer · Infrastructure Ops → Network Engineering',
+  'AX-000412 · Depreciation run · Method v3 · Result digest 7c1e…9b02',
+];
+---
+<div class="ec" data-ec>
+  <ol class="ec-list">
+    {records.map((r, i) => (
+      <li class="ec-row" data-i={i}>
+        <span class="ec-n mono">#{String(i + 1).padStart(2, '0')}</span>
+        <label class="sr-only" for={`ec-in-${i}`}>Record {i + 1}</label>
+        <input id={`ec-in-${i}`} class="ec-in" value={r} data-orig={r} spellcheck="false" />
+        <span class="ec-hash mono" aria-live="off">…</span>
+        <span class="ec-ok" aria-live="polite"></span>
+      </li>
+    ))}
+  </ol>
+  <div class="btn-row ec-actions">
+    <button type="button" class="btn btn--primary" data-ec-verify>Verify chain</button>
+    <button type="button" class="btn btn--secondary" data-ec-reset>Reset</button>
+    <p class="ec-result mono" role="status" data-ec-result>Edit any record, then verify.</p>
+  </div>
+</div>
+<style>
+  .ec-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .ec-row { display: grid; grid-template-columns: 2.6rem 1fr 8.5rem 1.6rem; gap: 0.75rem; align-items: center; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); background: rgba(255,255,255,0.02); position: relative; }
+  .ec-row + .ec-row::before { content: ''; position: absolute; inset-inline-start: 1.9rem; inset-block-start: -0.55rem; block-size: 0.55rem; border-inline-start: 1px solid var(--cyan); }
+  .ec-n { color: var(--cyan); font-size: 0.8rem; }
+  .ec-in { background: transparent; border: 1px solid transparent; color: var(--text); padding: 0.35rem 0.5rem; font-size: 0.88rem; }
+  .ec-in:hover { border-color: var(--border); }
+  .ec-hash { font-size: 0.75rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; }
+  .ec-ok { font-weight: 700; text-align: center; }
+  .ec-row.good .ec-ok { color: var(--signal-500); }
+  .ec-row.bad { border-color: var(--exception-500); }
+  .ec-row.bad .ec-ok { color: var(--exception-500); }
+  .ec-actions { margin-block-start: var(--space-5); }
+  .ec-result { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+  @media (max-width: 640px) { .ec-row { grid-template-columns: 2.2rem 1fr 1.4rem; } .ec-hash { display: none; } }
+</style>
+<script>
+  const hex = (buf: ArrayBuffer) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  const sha = async (s: string) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
+  const GENESIS = '0'.repeat(64);
+
+  document.querySelectorAll<HTMLElement>('[data-ec]').forEach(async (root) => {
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('.ec-row'));
+    const inputs = rows.map((r) => r.querySelector<HTMLInputElement>('.ec-in')!);
+    const result = root.querySelector<HTMLElement>('[data-ec-result]')!;
+    if (!window.crypto?.subtle) { result.textContent = 'This browser does not expose Web Crypto.'; return; }
+
+    const chain = async (values: string[]) => {
+      const out: string[] = []; let prev = GENESIS;
+      for (const v of values) { prev = await sha(prev + '|' + v); out.push(prev); }
+      return out;
+    };
+    // The recorded chain: what was written when each event happened.
+    const recorded = await chain(inputs.map((i) => i.dataset.orig || ''));
+    rows.forEach((r, i) => (r.querySelector('.ec-hash')!.textContent = recorded[i].slice(0, 12) + '…'));
+
+    const clear = () => rows.forEach((r) => { r.classList.remove('good', 'bad'); r.querySelector('.ec-ok')!.textContent = ''; });
+
+    root.querySelector('[data-ec-verify]')!.addEventListener('click', async () => {
+      const now = await chain(inputs.map((i) => i.value));
+      let firstBad = -1;
+      rows.forEach((r, i) => {
+        const ok = now[i] === recorded[i];
+        r.classList.toggle('good', ok); r.classList.toggle('bad', !ok);
+        r.querySelector('.ec-ok')!.textContent = ok ? '✓' : '✗';
+        r.querySelector('.ec-hash')!.textContent = now[i].slice(0, 12) + '…';
+        if (!ok && firstBad < 0) firstBad = i;
+      });
+      result.textContent = firstBad < 0
+        ? 'Chain verified. Every entry matches its recorded hash.'
+        : `Integrity failure from record #${String(firstBad + 1).padStart(2, '0')}. Every later link is broken too.`;
+    });
+    root.querySelector('[data-ec-reset]')!.addEventListener('click', () => {
+      inputs.forEach((i) => (i.value = i.dataset.orig || ''));
+      rows.forEach((r, i) => (r.querySelector('.ec-hash')!.textContent = recorded[i].slice(0, 12) + '…'));
+      clear(); result.textContent = 'Edit any record, then verify.';
+    });
+    inputs.forEach((i) => i.addEventListener('input', clear));
+  });
+</script>

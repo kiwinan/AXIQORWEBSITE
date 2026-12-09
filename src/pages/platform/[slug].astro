@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Visual from '../../components/Visual.astro';
+import PassportCard from '../../components/PassportCard.astro';
+import { home } from '../../data/home';
+import { families, type Family } from '../../data/families';
+import { dimensions } from '../../data/dimensions';
+import { industries } from '../../data/industries';
+import { solutions } from '../../data/solutions';
+import { fmt } from '../../lib/format';
+
+export function getStaticPaths() {
+  return families.map((f) => ({ params: { slug: f.slug }, props: { f } }));
+}
+const { f } = Astro.props as { f: Family };
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Platform', href: '/platform/' }, { label: f.name, href: `/platform/${f.slug}/` }];
+const dims = dimensions.filter((d) => f.dimensions.includes(d.id));
+const inds = industries.filter((i) => i.suites.includes(f.slug));
+const sols = solutions.filter((s) => s.families.includes(f.slug));
+const others = families.filter((o) => o.slug !== f.slug);
+const schema = [{
+  '@type': 'SoftwareApplication',
+  name: f.name,
+  applicationCategory: 'BusinessApplication',
+  applicationSubCategory: f.category,
+  operatingSystem: 'Web',
+  description: f.summary,
+  isPartOf: { '@type': 'SoftwareApplication', name: 'AXIQOR' },
+}];
+---
+<Base title={f.metaTitle} description={f.metaDescription} crumbs={crumbs} schema={schema}>
+  <PageHero crumbs={crumbs} eyebrow={f.category} title={f.promise} sub={f.summary}>
+    <StatusBadge slot="badges" status={f.status} />
+    <div slot="visual" class="fam-visual"><Visual name={home.families.visuals[f.slug].name} alt={home.families.visuals[f.slug].alt} ratio="1/1" priority sizes="(min-width: 1000px) 40vw, 100vw" /></div>
+  </PageHero>
+
+  <Section id="capabilities" eyebrow={f.name} title="Capabilities" sub="Each capability carries its own status. Where a capability differs from the family status, it is labelled.">
+    <div class="split">
+      <div>
+        <dl class="meta">
+          <div><dt>Buyer</dt><dd>{f.buyers.join(', ')}</dd></div>
+          <div><dt>Replaces</dt><dd>{f.replaces}</dd></div>
+          <div><dt>Enables</dt><dd>{f.enables}</dd></div>
+        </dl>
+        <div class="iface">
+          <p class="iface-k">In the interface</p>
+          <PassportCard />
+        </div>
+      </div>
+      <ul class="caps">
+        {f.bullets.map((b) => (
+          <li class="reveal"><span set:html={fmt(b.text)} /><StatusBadge status={b.status ?? f.status} /></li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="questions" tone="dark" eyebrow="Questions it answers" title="What you will be able to say with confidence.">
+    <div class="grid grid-2">
+      {f.questions.map((q) => <p class="insight reveal">“{q}”</p>)}
+    </div>
+  </Section>
+
+  <Section id="truth" tone="alt" eyebrow="Asset Truth Architecture" title={`Dimensions served by ${f.name}`}>
+    <div class="grid grid-3">
+      {dims.map((d) => (
+        <div class="card reveal">
+          <span class="card-kicker">{d.name}</span>
+          <h3>{d.question}</h3>
+          <p>{d.evidence}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="related" eyebrow="Where it is used" title="Industries and solutions">
+    <div class="grid grid-2">
+      <div>
+        <h3>Industries</h3>
+        <ul class="ticks">{inds.map((i) => <li><a href={`/industries/${i.slug}/`}>{i.name}</a></li>)}</ul>
+      </div>
+      <div>
+        <h3>Solutions</h3>
+        <ul class="ticks">{sols.map((s) => <li><a href={`/solutions/${s.slug}/`}>{s.name}</a></li>)}</ul>
+      </div>
+    </div>
+    <h3 style="margin-top:3rem">Other product families</h3>
+    <div class="grid grid-3">
+      {others.map((o) => (
+        <a class="card" href={`/platform/${o.slug}/`}><span class="card-kicker">{o.category}</span><h3>{o.name}</h3><p>{o.promise}</p></a>
+      ))}
+    </div>
+  </Section>
+  <CtaBand title={`See ${f.name} with your own data.`} sub="Bring a sample register. We will show where it holds and where it breaks." />
+</Base>
+<style>
+  .fam-visual { border-radius: var(--radius-lg); overflow: hidden; max-inline-size: 520px; margin-inline-start: auto; }
+  .iface { margin-block-start: var(--space-7); }
+  .iface-k { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--silver); margin-block-end: var(--space-4); }
+  .meta { display: grid; gap: var(--space-5); margin: 0; }
+  .meta dt { font: 600 0.8rem/1.25 var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--cyan); margin-block-end: 0.4rem; }
+  .meta dd { margin: 0; font-size: var(--step-0); }
+  .caps { list-style: none; margin: 0; padding: 0; display: grid; }
+  .caps li { display: flex; justify-content: space-between; gap: var(--space-5); align-items: start; padding-block: var(--space-5); border-block-start: 1px solid var(--border); font-size: var(--step-0); }
+  .caps li:last-child { border-block-end: 1px solid var(--border); }
+</style>

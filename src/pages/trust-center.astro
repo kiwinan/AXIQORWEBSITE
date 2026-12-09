@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { trust } from '../data/trust';
+import { statusMeaning } from '../data/types';
+import { fmt } from '../lib/format';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Trust Center', href: '/trust-center/' }];
+---
+<Base title={trust.metaTitle} description={trust.metaDescription} crumbs={crumbs}>
+  <PageHero crumbs={crumbs} eyebrow={trust.hero.eyebrow} title={trust.hero.title} sub={trust.hero.sub} primary="briefing" secondary="expert" />
+
+  <section class="section section--tight section--alt">
+    <div class="wrap tc-layout">
+      <nav class="tc-nav" aria-label="Trust Center sections">
+        <p class="card-kicker">On this page</p>
+        <ul>
+          {trust.sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+          <li><a href="#documents">Security documents</a></li>
+          <li><a href="#disclosure">Responsible disclosure</a></li>
+        </ul>
+        <div class="tc-key">
+          <p class="card-kicker">Status key</p>
+          {(['RELEASED', 'VALIDATED', 'FORTHCOMING', 'TBD'] as const).map((s) => <p><StatusBadge status={s} /><br /><small class="muted">{statusMeaning[s]}</small></p>)}
+        </div>
+      </nav>
+      <div class="tc-body">
+        {trust.sections.map((s) => (
+          <section id={s.id} class="tc-sec" aria-labelledby={`${s.id}-h`}>
+            <h2 id={`${s.id}-h`}>{s.title}</h2>
+            <p class="muted">{s.intro}</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Item</th><th scope="col">Detail</th><th scope="col">Status</th></tr></thead>
+                <tbody>
+                  {s.rows.map((r) => (
+                    <tr><td>{r.item}</td><td set:html={fmt(r.detail)} /><td><StatusBadge status={r.status} /></td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        ))}
+        <section id="documents" class="tc-sec">
+          <h2>Security documents</h2>
+          <p class="muted">Available to qualified prospects and customers on request.</p>
+          <ul class="ticks">{trust.documents.map((d) => <li set:html={fmt(d)} />)}</ul>
+          <p style="margin-top:1.5rem"><a class="btn btn--secondary" href="/contact/?intent=briefing&topic=Security%20documents">Request security documents</a></p>
+        </section>
+        <section id="disclosure" class="tc-sec">
+          <h2>{trust.disclosure.title}</h2>
+          <p>{trust.disclosure.text}</p>
+          <ul class="ticks">{trust.disclosure.points.map((p) => <li set:html={fmt(p)} />)}</ul>
+        </section>
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Bring your security team." sub="A technical briefing on architecture, deployment, data residency and our cryptographic roadmap." primary="briefing" secondary="expert" tertiary={null} />
+</Base>
+<style>
+  .tc-layout { display: grid; gap: var(--space-7); }
+  @media (min-width: 1000px) { .tc-layout { grid-template-columns: 240px 1fr; } .tc-nav { position: sticky; inset-block-start: 120px; align-self: start; } }
+  .tc-nav ul { list-style: none; padding: 0; margin: 0 0 var(--space-6); display: grid; gap: 0.5rem; font-size: 0.9rem; }
+  .tc-nav a { text-decoration: none; color: var(--text-muted); }
+  .tc-nav a:hover { color: var(--text); }
+  .tc-key p { margin-block-end: 0.75rem; }
+  .tc-sec { padding-block: var(--space-6); border-block-start: 1px solid var(--border); }
+  .tc-sec:first-child { border: 0; padding-block-start: 0; }
+  .tc-sec h2 { font-size: var(--step-2); }
+  .tc-body table { background: var(--panel); }
+  .tc-body td:last-child { inline-size: 1%; white-space: nowrap; }
+</style>

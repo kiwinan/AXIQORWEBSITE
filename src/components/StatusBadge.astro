@@ -1,0 +1,7 @@
+---
+import type { Status } from '../data/types';
+import { statusLabel, statusMeaning } from '../data/types';
+interface Props { status: Status; class?: string }
+const { status, class: cls = '' } = Astro.props;
+---
+<span class={`status status--${status.toLowerCase()} ${cls}`} title={statusMeaning[status]}>{statusLabel[status]}</span>

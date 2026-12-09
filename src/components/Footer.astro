@@ -1,0 +1,53 @@
+---
+import Logo from './Logo.astro';
+import { site, footerNav, legalNav, ctas } from '../data/site';
+import { fmt } from '../lib/format';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer dark">
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <Logo size={38} withEndorsement />
+        <p class="f-tag">{site.taglineSecondary}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={ctas.demo.href}>{ctas.demo.label}</a>
+        </div>
+      </div>
+      <nav class="f-nav" aria-label="Footer">
+        {footerNav.map((col) => (
+          <div>
+            <h2 class="f-head">{col.heading}</h2>
+            <ul>{col.items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+    <div class="f-bottom">
+      <p>© {year} {site.legalEntity}. AXIQOR is a product of {site.legalEntity}. All rights reserved.</p>
+      <p class="f-note">Capabilities are labelled Released, Validated, Forthcoming or TBD. Labels describe status at publication and are not contractual commitments.</p>
+      <ul class="f-legal">
+        {legalNav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li>{site.legalEntity}, {site.contact.headquarters}</li>
+        <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
+        <li><a href={site.contact.phoneHref}>{site.contact.phone}</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer { background: #070c18; padding-block: var(--space-8) var(--space-6); font-size: 0.9rem; }
+  .f-top { display: grid; gap: var(--space-7); grid-template-columns: 1fr; padding-block-end: var(--space-7); border-block-end: 1px solid var(--border); }
+  @media (min-width: 1000px) { .f-top { grid-template-columns: 1.1fr 3fr; } }
+  .f-tag { color: var(--text-muted); margin-block: var(--space-5); max-inline-size: 26ch; }
+  .f-nav { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .f-head { font: 600 0.8rem/1.25 var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--cyan); margin-block-end: var(--space-4); }
+  .f-nav ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+  .f-nav a { text-decoration: none; color: var(--text-muted); }
+  .f-nav a:hover { color: #fff; }
+  .f-bottom { padding-block-start: var(--space-6); color: var(--text-muted); font-size: 0.8rem; display: grid; gap: var(--space-2); }
+  .f-bottom p { margin: 0; }
+  .f-legal { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: flex; flex-wrap: wrap; gap: 1.25rem; }
+  .f-legal a { text-decoration: none; }
+  .f-legal a:hover { color: #fff; }
+</style>

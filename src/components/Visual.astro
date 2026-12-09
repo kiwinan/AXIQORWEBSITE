@@ -1,0 +1,66 @@
+---
+/**
+ * Visual: one photographic image slot, addressed by its library name (no extension), for example
+ * "industries/banking-atm-asset-inspection". Files live in public/images/ (see public/images/README.md and
+ * docs/image-manifest.json).
+ *
+ * - Uses <name>.webp (or .jpg/.png) plus the -640w / -1280w variants made by `npm run images:optimize`.
+ * - Declares the file's real width and height, lazy-loads unless priority is set (hero only).
+ * - If the file has not been supplied yet, renders a clearly labelled, correctly proportioned empty slot.
+ *   It never substitutes another image.
+ */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import sharp from 'sharp';
+
+interface Props {
+  name: string;
+  alt: string;
+  ratio?: string;        // aspect ratio of the slot, e.g. "16/9"; the image is cropped to it with object-fit
+  priority?: boolean;
+  class?: string;
+  sizes?: string;
+  position?: string;     // object-position, e.g. "70% 40%"
+}
+const { name, alt, ratio = '16/9', priority = false, class: cls = '', sizes = '100vw', position = '50% 50%' } = Astro.props;
+
+const pub = join(process.cwd(), 'public', 'images');
+const ext = ['webp', 'jpg', 'jpeg', 'png'].find((e) => existsSync(join(pub, `${name}.${e}`)));
+let img: { src: string; width: number; height: number; srcset: string } | null = null;
+if (ext) {
+  const meta = await sharp(join(pub, `${name}.${ext}`)).metadata();
+  const parts = [640, 1280].filter((w) => w < (meta.width ?? 0) && existsSync(join(pub, `${name}-${w}w.webp`))).map((w) => `/images/${name}-${w}w.webp ${w}w`);
+  parts.push(`/images/${name}.${ext} ${meta.width}w`);
+  img = { src: `/images/${name}.${ext}`, width: meta.width ?? 1600, height: meta.height ?? 900, srcset: parts.join(', ') };
+}
+---
+{img ? (
+  <img
+    class:list={['visual', cls]}
+    src={img.src}
+    srcset={img.srcset}
+    sizes={sizes}
+    alt={alt}
+    width={img.width}
+    height={img.height}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding={priority ? 'sync' : 'async'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    style={`aspect-ratio:${ratio};object-position:${position}`}
+  />
+) : (
+  <div class:list={['visual', 'visual--slot', cls]} style={`aspect-ratio:${ratio}`} data-image-slot={name} aria-hidden="true">
+    <span class="visual-slot-k">Image pending</span>
+    <span class="visual-slot-n">{name}.webp</span>
+    <span class="visual-slot-r">{ratio.replace('/', ':')}</span>
+  </div>
+)}
+<style>
+  .visual { display: block; inline-size: 100%; block-size: auto; object-fit: cover; background: #141c2e; }
+  .visual--slot { display: grid; place-content: center; justify-items: center; gap: 0.35rem; text-align: center; padding: 1rem;
+    background: repeating-linear-gradient(135deg, rgba(165,173,184,0.06) 0 1px, transparent 1px 14px), #121a2b;
+    outline: 1px dashed rgba(165,173,184,0.35); outline-offset: -8px; color: #a5adb8; }
+  .visual-slot-k { font: 600 0.8rem/1.2 var(--font-sans); letter-spacing: 0.02em; color: #f5f8fc; }
+  .visual-slot-n { font: 400 0.75rem/1.3 var(--font-mono, monospace); overflow-wrap: anywhere; }
+  .visual-slot-r { font: 400 0.7rem/1 var(--font-mono, monospace); opacity: 0.75; }
+</style>

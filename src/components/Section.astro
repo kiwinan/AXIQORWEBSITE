@@ -1,0 +1,19 @@
+---
+import { fmt } from '../lib/format';
+interface Props { id?: string; eyebrow?: string; title?: string; sub?: string; tone?: 'light' | 'alt' | 'dark' | 'dark-alt'; tight?: boolean; class?: string }
+const { id, eyebrow, title, sub, tone = 'light', tight = false, class: cls = '' } = Astro.props;
+const toneClass = { light: '', alt: 'section--alt', dark: 'dark', 'dark-alt': 'dark section--alt' }[tone];
+const headingId = id ? `${id}-title` : undefined;
+---
+<section id={id} class:list={['section', toneClass, { 'section--tight': tight }, cls]} aria-labelledby={title ? headingId : undefined}>
+  <div class="wrap">
+    {(eyebrow || title) && (
+      <header class="section-head reveal">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        {title && <h2 id={headingId}>{title}</h2>}
+        {sub && <p set:html={fmt(sub)} />}
+      </header>
+    )}
+    <slot />
+  </div>
+</section>

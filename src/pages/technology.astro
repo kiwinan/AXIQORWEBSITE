@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import AssetTruth from '../components/AssetTruth.astro';
+import EvidenceChain from '../components/EvidenceChain.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { technology as t } from '../data/technology';
+import { fmt } from '../lib/format';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Technology', href: '/technology/' }];
+---
+<Base title={t.metaTitle} description={t.metaDescription} crumbs={crumbs}>
+  <PageHero crumbs={crumbs} eyebrow={t.hero.eyebrow} title={t.hero.title} sub={t.hero.sub} primary="briefing" secondary="demo" />
+
+  <Section id="architecture" eyebrow="Reference architecture" title={t.diagram.title}>
+    <div class="arch" role="img" aria-label={t.diagram.description}>
+      <div class="arch-main">
+        <div class="arch-layer l-out"><span class="arch-k">Outcomes</span><div class="arch-items"><span>Reconciled registers</span><span>Asset Integrity Exceptions</span><span>Verifiable evidence packages</span></div></div>
+        <div class="arch-layer l-ev"><span class="arch-k">Evidence</span><div class="arch-items"><span>Hash-linked evidence chain · checkpoints · optional external anchoring</span></div></div>
+        <div class="arch-layer l-eng"><span class="arch-k">Engines</span><div class="arch-items"><span>Visual Intelligence</span><span>Reconciliation Engine</span><span>Spatial Intelligence</span></div><div class="arch-passport">Digital Asset Passport</div></div>
+        <div class="arch-layer l-src"><span class="arch-k">Sources · via AXIQOR Connect</span><div class="arch-items"><span>ERP</span><span>EAM</span><span>Field capture</span><span>Spatial data</span></div></div>
+      </div>
+      <div class="arch-gov"><span>Governance</span><small>Identity · roles · separation of duties · approvals</small></div>
+    </div>
+    <details class="diagram-desc">
+      <summary>Text description of the diagram</summary>
+      <p>{t.diagram.description}</p>
+    </details>
+  </Section>
+
+  {t.layers.map((l, i) => (
+    <Section id={l.id} tone={i % 2 ? 'light' : 'alt'}>
+      <div class="split">
+        <div>
+          <p class="eyebrow">{String(i + 1).padStart(2, '0')} · Engine</p>
+          <h2>{l.name}</h2>
+          <StatusBadge status={l.status} />
+          <p class="insight" style="margin-top:1.5rem">{l.lead}</p>
+        </div>
+        <div>
+          <p class="lede" style="color:var(--text)" set:html={fmt(l.text)} />
+          <ul class="ticks">{l.points.map((p) => <li set:html={fmt(p)} />)}</ul>
+          {l.note && <p class="muted" style="margin-top:1.25rem;font-size:0.9rem" set:html={fmt(l.note)} />}
+        </div>
+      </div>
+    </Section>
+  ))}
+
+  <Section id="evidence-demo" tone="dark" eyebrow="Interactive" title={t.demo.title} sub={t.demo.sub}>
+    <EvidenceChain />
+  </Section>
+
+  <Section id="asset-truth" tone="dark-alt" eyebrow="The Asset Truth Architecture" title="Four engines keep six dimensions consistent.">
+    <AssetTruth />
+  </Section>
+  <CtaBand title="Go deeper with our architects." sub="A technical briefing for your enterprise architecture, security and finance systems teams." primary="briefing" secondary="expert" tertiary={null} />
+</Base>
+<style>
+  .arch { display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .arch { grid-template-columns: 1fr 180px; } }
+  .arch-main { display: grid; gap: 0.75rem; }
+  .arch-layer { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; display: grid; gap: 0.75rem; }
+  .arch-k { font: 600 0.8rem/1.25 var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--cyan); }
+  .arch-items { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .arch-items span { background: var(--surface-alt); border-radius: var(--radius); padding: 0.7rem 0.8rem; font-size: 0.88rem; font-weight: 500; }
+  .l-ev { background: var(--obsidian); color: #f5f8fc; border-color: var(--obsidian); }
+  .l-ev .arch-items span { background: rgba(255,255,255,0.05); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 400; }
+  .l-ev .arch-k { color: var(--cyan); }
+  .arch-passport { border: 1px solid var(--cyan); border-radius: var(--radius); text-align: center; padding: 0.6rem; font-weight: 600; font-size: 0.9rem; }
+  .arch-gov { border: 1px dashed var(--text-muted); border-radius: var(--radius-lg); padding: 1rem; display: grid; align-content: center; gap: 0.5rem; text-align: center; }
+  .arch-gov span { font-weight: 600; }
+  .arch-gov small { color: var(--text-muted); }
+  .diagram-desc { margin-block-start: var(--space-5); font-size: 0.9rem; color: var(--text-muted); }
+  .diagram-desc summary { cursor: pointer; font-weight: 500; color: var(--text); }
+</style>

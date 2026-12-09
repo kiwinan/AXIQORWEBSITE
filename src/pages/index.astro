@@ -1,0 +1,296 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import AssetTruth from '../components/AssetTruth.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PassportCard from '../components/PassportCard.astro';
+import Visual from '../components/Visual.astro';
+import ModuleExplorer from '../components/ModuleExplorer.astro';
+import { home } from '../data/home';
+import { industries } from '../data/industries';
+import { ctas } from '../data/site';
+import { fmt } from '../lib/format';
+const featuredSlugs = ['banking-financial-services', 'telecommunications'];
+const featured = featuredSlugs.map((s) => industries.find((i) => i.slug === s)!);
+const rest = industries.filter((i) => !featuredSlugs.includes(i.slug));
+---
+<Base title={home.metaTitle} description={home.metaDescription}>
+  <!-- 1. Hero: full-bleed photograph, copy on the left, passport as a small overlay -->
+  <section class="hx dark" aria-labelledby="hx-title">
+    <div class="hx-media">
+      <Visual name={home.hero.image.name} alt={home.hero.image.alt} ratio="16/9" priority sizes="(min-width: 1000px) 68vw, 100vw" position="62% 50%" class="hx-img" />
+      <div class="hx-shade" aria-hidden="true"></div>
+      <PassportCard compact class="hx-pp" subject="Avionics equipment bay · Line-replaceable unit" id="AX-001207" />
+    </div>
+    <div class="wrap hx-copy">
+      <p class="hx-cat">
+        <span class="hx-cat-pq">{home.hero.category[0]}<a href="#hx-note" class="hx-mark" aria-describedby="hx-note"><span aria-hidden="true">*</span><span class="sr-only">About this label</span></a></span>
+        <span class="sr-only"> · </span>
+        <span class="hx-cat-2">{home.hero.category[1]}</span>
+      </p>
+      <h1 id="hx-title" class="hx-h1">{home.hero.title}</h1>
+      <p class="hx-sub">{home.hero.sub}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={ctas.demo.href} data-cta="demo">{ctas.demo.label}</a>
+        <a class="btn btn--secondary" href="/platform/">Explore Platform</a>
+      </div>
+      <p class="hx-note" id="hx-note"><span aria-hidden="true">* </span>{home.hero.categoryNote} <a href="/trust-center/#cryptography">Trust Center</a></p>
+    </div>
+  </section>
+
+  <!-- 2. Trust strip -->
+  <section class="strip" aria-label="Platform foundations">
+    <ul class="wrap strip-list">
+      {home.strip.map((s) => (
+        <li>{s.label}{s.note && <span class="strip-note"> ({s.note.toLowerCase()})</span>}</li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 3. Why AXIQOR: editorial split -->
+  <section id="why" class="section" aria-labelledby="why-title">
+    <div class="wrap why">
+      <div class="why-media reveal"><Visual name={home.why.image.name} alt={home.why.image.alt} ratio="1/1" sizes="(min-width: 1000px) 40vw, 100vw" /></div>
+      <div class="why-copy">
+        <p class="eyebrow">{home.why.eyebrow}</p>
+        <h2 id="why-title">{home.why.title}</h2>
+        <p class="proof-line">{home.hero.proofLine}</p>
+        <ul class="why-list" role="list">
+          {home.why.pillars.map((p) => (
+            <li class="reveal"><a href={p.href}><h3>{p.title}</h3><p>{p.text}</p></a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Platform modules: explorer -->
+  <Section id="platform" tone="alt" eyebrow={home.families.eyebrow} title={home.families.title} sub={home.families.sub}>
+    <ModuleExplorer />
+    <p class="status-note">{home.families.statusNote} <a href="/trust-center/">Trust Center</a> · <a href="/platform/">Platform overview</a></p>
+  </Section>
+
+  <!-- 5. Industries: large photographs, then an index -->
+  <section id="environments" class="section light" aria-labelledby="env-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow">{home.environments.eyebrow}</p>
+        <h2 id="env-title">{home.environments.title}</h2>
+      </header>
+      <div class="env-feature">
+        {featured.map((i, n) => (
+          <a class:list={['envf reveal', { 'envf--wide': n === 0 }]} href={`/industries/${i.slug}/`}>
+            <Visual name={i.image} alt={i.imageAlt} ratio={n === 0 ? '16/10' : '4/5'} sizes={n === 0 ? '(min-width: 1000px) 58vw, 100vw' : '(min-width: 1000px) 34vw, 100vw'} />
+            <span class="envf-body"><span class="envf-t">{i.name}</span><span class="envf-l">{i.cardLine}</span></span>
+          </a>
+        ))}
+      </div>
+      <ul class="env-index" role="list">
+        {rest.map((i) => (
+          <li class="reveal">
+            <a href={`/industries/${i.slug}/`}>
+              <Visual name={i.image} alt={i.imageAlt} ratio="4/3" sizes="(min-width: 1100px) 30vw, (min-width: 640px) 45vw, 100vw" />
+              <span class="envi-t">{i.name} <span aria-hidden="true">→</span></span>
+              <span class="envi-l">{i.cardLine}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="status-note">{home.environments.note}</p>
+    </div>
+  </section>
+
+  <!-- 6. Post-quantum: signature section -->
+  <section id="post-quantum" class="pq dark" aria-labelledby="pq-title">
+    <div class="pq-lattice" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="pq-top">
+        <div class="pq-head reveal">
+          <p class="eyebrow pq-eyebrow">{home.pq.eyebrow}</p>
+          <h2 id="pq-title" class="pq-title">{home.pq.title}</h2>
+          <p class="pq-sub">{home.pq.sub}</p>
+        </div>
+        <figure class="pq-visual reveal">
+          <Visual name={home.pq.image.name} alt={home.pq.image.alt} ratio="16/9" sizes="(min-width: 1000px) 56vw, 100vw" />
+          <figcaption>{home.pq.imageNote}</figcaption>
+        </figure>
+      </div>
+      <ol class="pq-points" role="list">
+        {home.pq.items.map((x, n) => (
+          <li class="reveal"><span class="pq-n" aria-hidden="true">{String(n + 1).padStart(2, '0')}</span><h3>{x.title}</h3><p>{x.text}</p></li>
+        ))}
+      </ol>
+      <div class="pq-foot">
+        <p>{home.pq.standards}</p>
+        <div class="btn-row">
+          <a class="btn btn--secondary" href={ctas.briefing.href} data-cta="briefing">{ctas.briefing.label}</a>
+          <a class="btn btn--ghost" href="/trust-center/#cryptography">Standards and status</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Asset Truth Architecture -->
+  <Section id="asset-truth" tone="alt" eyebrow={home.truth.eyebrow} title={home.truth.title} sub={home.truth.sub}>
+    <AssetTruth />
+  </Section>
+
+  <!-- 8. Keep your ERP -->
+  <Section id="erp" class="light" eyebrow={home.erp.eyebrow} title={home.erp.title} sub={home.erp.sub}>
+    <div class="distinction reveal">
+      {home.erp.distinction.map((d) => (
+        <div class:list={['dist', { 'dist--us': d.who === 'AXIQOR' }]}>
+          <span class="dist-who">{d.who}</span>
+          <span class="dist-sells">{d.who === 'AXIQOR' ? 'sells' : 'sell'} {d.sells}.</span>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- 9. Evidence: statement left, list right -->
+  <section id="evidence" class="section" aria-labelledby="evidence-title">
+    <div class="wrap ev-wrap">
+      <div>
+        <p class="eyebrow">{home.evidence.eyebrow}</p>
+        <h2 id="evidence-title" class="ev-title">{home.evidence.title}</h2>
+      </div>
+      <div>
+        <dl class="ev-list">
+          {home.evidence.items.map((e) => (
+            <div class="reveal"><dt>{e.title}</dt><dd>{e.text}</dd></div>
+          ))}
+        </dl>
+        <details class="published">
+          <summary>{home.evidence.published.title}</summary>
+          <ul class="ticks">{home.evidence.published.items.map((x) => <li set:html={fmt(x)} />)}</ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Final CTA -->
+  <CtaBand title={home.finalCta.title} sub={home.finalCta.sub} primary="demo" secondary="briefing" tertiary="expert" />
+</Base>
+
+<style>
+  /* Hero */
+  .hx { position: relative; overflow: hidden; background: var(--obsidian); }
+  .hx-media { position: relative; }
+  .hx-media :global(.hx-img) { inline-size: 100%; block-size: auto; }
+  .hx-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,16,32,0) 55%, rgba(10,16,32,0.9) 100%); pointer-events: none; }
+  .hx-media :global(.hx-pp) { position: absolute; inset-inline-end: 1rem; inset-block-end: 1rem; }
+  .hx-copy { position: relative; padding-block: var(--space-6) var(--space-8); }
+  @media (max-width: 999px) { .hx-media :global(.hx-pp) { display: none; } }
+  @media (min-width: 1000px) {
+    .hx { min-block-size: min(86vh, 860px); display: grid; align-items: center; }
+    .hx-media { position: absolute; inset-block: 0; inset-inline-start: 30%; inset-inline-end: 0; }
+    .hx-media :global(.hx-img) { block-size: 100%; aspect-ratio: auto !important; }
+    .hx-shade { background: linear-gradient(90deg, #0a1020 0%, rgba(10,16,32,0.82) 22%, rgba(10,16,32,0.15) 55%, rgba(10,16,32,0) 75%), linear-gradient(0deg, rgba(10,16,32,0.55) 0%, rgba(10,16,32,0) 30%); }
+    .hx-media :global(.hx-pp) { inset-inline-end: clamp(1.5rem, 4vw, 4rem); inset-block-end: clamp(1.5rem, 5vh, 3.5rem); }
+    .hx-copy { padding-block: var(--space-9); }
+    .hx-copy > * { max-inline-size: 36rem; }
+  }
+  [dir='rtl'] .hx-shade { transform: scaleX(-1); }
+  .hx-cat { display: grid; gap: 0.35rem; margin: 0 0 var(--space-5); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .hx-cat-pq { color: var(--cyan); }
+  .hx-cat-2 { color: var(--ice); opacity: 0.85; }
+  .hx-mark { color: var(--amber); text-decoration: none; margin-inline-start: 0.2em; padding-inline: 0.2em; border-radius: 4px; }
+  .hx-mark:hover, .hx-mark:focus-visible { background: rgba(255,184,77,0.15); }
+  .hx-h1 { font-size: clamp(2.6rem, 1.4rem + 4.2vw, 5rem); line-height: 1.02; letter-spacing: -0.035em; max-inline-size: 12ch; color: var(--ice); }
+  .hx-sub { font-size: var(--step-1); line-height: 1.5; color: #c9d0d9; margin-block-end: var(--space-6); }
+  .hx-note { margin-block: var(--space-7) 0; font-size: 0.85rem; line-height: 1.55; color: var(--silver); border-inline-start: 2px solid rgba(255,184,77,0.7); padding-inline-start: 0.85rem; max-inline-size: 34rem; }
+  .hx-note a { color: var(--ice); }
+
+  /* Strip */
+  .strip { background: var(--midnight); border-block: 1px solid var(--border); padding-block: 1.1rem; }
+  .strip-list { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 2.5rem; }
+  .strip-list li { font-size: 0.9rem; font-weight: 500; color: var(--ice); }
+  .strip-note { color: var(--silver); font-weight: 400; }
+
+  /* Why */
+  .why { display: grid; gap: var(--space-7); align-items: center; }
+  @media (min-width: 1000px) { .why { grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: var(--space-8); } }
+  .why-media { border-radius: var(--radius-lg); overflow: hidden; }
+  @media (max-width: 999px) { .why-media :global(.visual) { aspect-ratio: 16/9 !important; } }
+  .why-copy h2 { max-inline-size: 20ch; }
+  .why-list { list-style: none; padding: 0; margin: var(--space-6) 0 0; display: grid; gap: 0 var(--space-6); }
+  @media (min-width: 640px) { .why-list { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
+  .why-list a { display: block; text-decoration: none; padding-block: var(--space-5); border-block-start: 1px solid var(--border); }
+  .why-list h3 { font-weight: 600; margin-block-end: 0.4rem; }
+  .why-list a:hover h3 { color: var(--cyan); }
+  .why-list p { color: var(--silver); margin: 0; }
+
+  .status-note { margin-block-start: var(--space-6); font-size: 0.92rem; color: var(--text-muted); }
+  .status-note a { color: var(--text); }
+
+  /* Industries */
+  .env-feature { display: grid; gap: var(--space-5); margin-block-end: var(--space-7); }
+  @media (min-width: 900px) { .env-feature { grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); } }
+  .envf { position: relative; display: block; border-radius: var(--radius-lg); overflow: hidden; text-decoration: none; color: #fff; }
+  .envf :global(.visual) { block-size: 100%; transition: transform .8s var(--ease); }
+  @media (min-width: 900px) { .envf :global(.visual) { aspect-ratio: auto !important; min-block-size: 460px; } }
+  .envf::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,16,32,0.88) 0%, rgba(10,16,32,0.2) 45%, rgba(10,16,32,0) 65%); }
+  @media (max-width: 899px) { .envf :global(.visual) { aspect-ratio: 4/5 !important; } }
+  @media (min-width: 560px) and (max-width: 899px) { .envf :global(.visual) { aspect-ratio: 16/10 !important; } }
+  .envf-body { position: absolute; inset-inline: 0; inset-block-end: 0; z-index: 1; padding: var(--space-6); display: grid; gap: 0.35rem; }
+  .envf-t { font: 600 var(--step-2)/1.15 var(--font-display); letter-spacing: -0.02em; }
+  .envf-l { color: #d9dee5; max-inline-size: 40ch; }
+  .envf:hover :global(.visual) { transform: scale(1.03); }
+  .env-index { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6) var(--space-5); grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .env-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .env-index { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .env-index a { display: grid; gap: 0.5rem; text-decoration: none; }
+  .env-index :global(.visual) { border-radius: var(--radius); transition: opacity .3s var(--ease); }
+  .env-index a:hover :global(.visual) { opacity: 0.88; }
+  .envi-t { font: 600 1.05rem/1.3 var(--font-display); color: #0a1020; margin-block-start: 0.35rem; }
+  .env-index a:hover .envi-t { color: #0a6d8c; }
+  .envi-l { font-size: 0.9rem; color: #3a4657; line-height: 1.45; }
+  @media (prefers-reduced-motion: reduce) { .envf:hover :global(.visual) { transform: none; } }
+
+  /* Post-quantum */
+  .pq { position: relative; overflow: hidden; padding-block: var(--space-9); background: radial-gradient(ellipse 60% 50% at 80% 10%, rgba(108,99,255,0.14), transparent 70%), #070c18; }
+  .pq-lattice { position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%23a5adb8' stroke-opacity='0.09' stroke-width='0.75'%3E%3Cpath d='M0 0l60 104M60 0L0 104M60 0l60 104M120 0L60 104M0 52h120'/%3E%3C/g%3E%3Cg fill='%2339d6ff' fill-opacity='0.22'%3E%3Ccircle cx='0' cy='0' r='1.2'/%3E%3Ccircle cx='60' cy='0' r='1.2'/%3E%3Ccircle cx='120' cy='0' r='1.2'/%3E%3Ccircle cx='30' cy='52' r='1.2'/%3E%3Ccircle cx='90' cy='52' r='1.2'/%3E%3C/g%3E%3C/svg%3E");
+    mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000, transparent 80%); }
+  .pq-top { position: relative; display: grid; gap: var(--space-7); align-items: center; }
+  @media (min-width: 1000px) { .pq-top { grid-template-columns: minmax(0,5fr) minmax(0,7fr); } }
+  .pq-eyebrow { color: #a9a4ff; }
+  .pq-title { font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4.2rem); line-height: 1.02; letter-spacing: -0.03em; color: var(--ice); }
+  .pq-sub { font-size: var(--step-1); line-height: 1.5; color: #c9d0d9; max-inline-size: 34rem; }
+  .pq-visual { margin: 0; }
+  .pq-visual :global(.visual) { border-radius: var(--radius-lg); }
+  .pq-visual figcaption { margin-block-start: 0.6rem; font-size: 0.82rem; color: var(--silver); }
+  .pq-points { position: relative; list-style: none; padding: 0; margin: var(--space-8) 0 0; display: grid; gap: var(--space-6); grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .pq-points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .pq-points { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-5); } }
+  .pq-points li { border-block-start: 1px solid rgba(108,99,255,0.45); padding-block-start: var(--space-4); }
+  .pq-n { font: 600 0.95rem/1 var(--font-display); color: #a9a4ff; }
+  .pq-points h3 { font-weight: 600; font-size: 1.12rem; margin-block: 0.7rem 0.5rem; }
+  .pq-points p { color: var(--silver); font-size: 0.95rem; margin: 0; }
+  .pq-foot { position: relative; margin-block-start: var(--space-8); display: grid; gap: var(--space-5); align-items: center; padding-block-start: var(--space-6); border-block-start: 1px solid var(--border); }
+  @media (min-width: 900px) { .pq-foot { grid-template-columns: 1.3fr auto; } }
+  .pq-foot p { margin: 0; color: var(--silver); font-size: 0.95rem; max-inline-size: 62ch; }
+
+  /* ERP */
+  .distinction { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-block: 1px solid rgba(10,16,32,0.14); }
+  .dist { padding: var(--space-6) var(--space-5); display: grid; gap: 0.4rem; border-inline-start: 1px solid rgba(10,16,32,0.1); }
+  .dist:first-child { border-inline-start: 0; }
+  .dist-who { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #3a4657; }
+  .dist-sells { font-family: var(--font-display); font-size: var(--step-1); color: #0a1020; }
+  .dist--us { background: #0a1020; }
+  .dist--us .dist-who { color: var(--cyan); }
+  .dist--us .dist-sells { color: var(--ice); font-weight: 600; }
+
+  /* Evidence */
+  .ev-wrap { display: grid; gap: var(--space-7); }
+  @media (min-width: 1000px) { .ev-wrap { grid-template-columns: minmax(0,5fr) minmax(0,7fr); } }
+  .ev-title { font-size: var(--step-4); line-height: 1.02; letter-spacing: -0.03em; max-inline-size: 12ch; }
+  .ev-list { margin: 0; display: grid; }
+  .ev-list > div { display: grid; gap: 0.3rem; padding-block: var(--space-5); border-block-start: 1px solid var(--border); }
+  @media (min-width: 700px) { .ev-list > div { grid-template-columns: 16rem 1fr; gap: var(--space-5); } }
+  .ev-list dt { font: 600 1.1rem/1.3 var(--font-display); }
+  .ev-list dd { margin: 0; color: var(--silver); }
+  .published { margin-block-start: var(--space-6); padding-block: var(--space-5); border-block: 1px solid var(--border); }
+  .published summary { cursor: pointer; font-family: var(--font-display); font-weight: 600; }
+  .published ul { margin-block-start: var(--space-4); }
+</style>

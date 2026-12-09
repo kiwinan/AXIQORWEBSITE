@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { resources as r } from '../data/company';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Resources', href: '/resources/' }];
+const topics = [...new Set(r.items.map((i) => i.topic))];
+---
+<Base title={r.metaTitle} description={r.metaDescription} crumbs={crumbs}>
+  <PageHero crumbs={crumbs} eyebrow={r.hero.eyebrow} title={r.hero.title} sub={r.hero.sub} primary="briefing" secondary={null} />
+  <Section>
+    <div class="filters" role="group" aria-label="Filter by topic" data-filters hidden>
+      <button type="button" aria-pressed="true" data-topic="">All</button>
+      {topics.map((t) => <button type="button" aria-pressed="false" data-topic={t}>{t}</button>)}
+    </div>
+    <div class="grid grid-3" data-items>
+      {r.items.map((i) => (
+        <article class="card reveal" data-topic={i.topic}>
+          <div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="card-kicker">{i.type}</span><StatusBadge status={i.status} /></div>
+          <h2 class="res-h">{i.title}</h2>
+          <p>{i.text}</p>
+          <p class="res-aud">For: {i.audience}</p>
+          <span class="card-foot"><a class="btn btn--ghost" href={`/contact/?intent=resource&topic=${encodeURIComponent(i.title)}`}>Request this {i.type.split(':')[0].toLowerCase()}</a></span>
+        </article>
+      ))}
+    </div>
+  </Section>
+  <CtaBand />
+</Base>
+<style>
+  .res-h { font-size: var(--step-1); margin: 0; }
+  .res-aud { font-size: 0.75rem; color: var(--text-muted) !important; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: var(--space-6); }
+  .filters button { font: 500 0.85rem/1 var(--font-sans); padding: 0.6em 1em; border: 1px solid var(--border); border-radius: 999px; background: transparent; cursor: pointer; color: var(--text); }
+  .filters button[aria-pressed='true'] { background: var(--obsidian); color: #fff; border-color: var(--obsidian); }
+</style>
+<script>
+  const f = document.querySelector<HTMLElement>('[data-filters]');
+  if (f) {
+    f.hidden = false;
+    const items = document.querySelectorAll<HTMLElement>('[data-items] > [data-topic]');
+    f.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest('button'); if (!b) return;
+      f.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const t = b.dataset.topic;
+      items.forEach((i) => (i.hidden = !!t && i.dataset.topic !== t));
+    });
+  }
+</script>

@@ -1,0 +1,29 @@
+---
+import { ctas } from '../data/site';
+interface Props { title?: string; sub?: string; primary?: keyof typeof ctas; secondary?: keyof typeof ctas; tertiary?: keyof typeof ctas | null }
+const {
+  title = 'See your asset estate as it really is.',
+  sub = 'Talk to an AXIQOR specialist about your registers, your reconciliation and your evidence.',
+  primary = 'demo', secondary = 'expert', tertiary = 'briefing',
+} = Astro.props;
+---
+<section class="cta-band dark" aria-labelledby="cta-band-title">
+  <div class="wrap cta-inner">
+    <div>
+      <h2 id="cta-band-title">{title}</h2>
+      <p class="muted">{sub}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--primary" href={ctas[primary].href} data-cta={primary}>{ctas[primary].label}</a>
+      <a class="btn btn--secondary" href={ctas[secondary].href} data-cta={secondary}>{ctas[secondary].label}</a>
+      {tertiary && <a class="btn btn--ghost" href={ctas[tertiary].href} data-cta={tertiary}>{ctas[tertiary].label}</a>}
+    </div>
+  </div>
+</section>
+<style>
+  .cta-band { padding-block: var(--space-8); border-block-start: 1px solid var(--border); background: radial-gradient(ellipse at 85% 0%, rgba(108,99,255,0.18), transparent 55%), radial-gradient(ellipse at 10% 100%, rgba(57,214,255,0.10), transparent 50%), var(--obsidian); }
+  .cta-inner { display: grid; gap: var(--space-6); align-items: center; }
+  @media (min-width: 960px) { .cta-inner { grid-template-columns: 1fr auto; } }
+  h2 { font-size: var(--step-3); max-inline-size: 22ch; }
+  p { margin: 0; max-inline-size: 48ch; }
+</style>

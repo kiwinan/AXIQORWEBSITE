@@ -1,0 +1,23 @@
+---
+import Visual from './Visual.astro';
+import type { Industry } from '../data/industries';
+interface Props { ind: Industry; headingLevel?: 'h2' | 'h3' }
+const { ind, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<a class="icard" href={`/industries/${ind.slug}/`}>
+  <Visual name={ind.image} alt={ind.imageAlt} ratio="3/2" sizes="(min-width: 1060px) 30vw, (min-width: 640px) 46vw, 100vw" />
+  <H class="icard-title">{ind.name} <span class="icard-arrow" aria-hidden="true">→</span></H>
+  <p class="icard-line">{ind.cardLine}</p>
+</a>
+<style>
+  .icard { display: grid; gap: 0.5rem; align-content: start; text-decoration: none; color: inherit; }
+  .icard :global(.visual) { border-radius: var(--radius-lg); transition: opacity .3s var(--ease); }
+  .icard-title { font-size: var(--step-1); font-weight: 600; margin: 0.6rem 0 0; }
+  .icard-arrow { color: var(--cyan); display: inline-block; transition: transform .3s var(--ease); }
+  [dir='rtl'] .icard-arrow { transform: scaleX(-1); }
+  .icard-line { margin: 0; color: var(--text-muted); line-height: 1.5; }
+  .icard:hover :global(.visual) { opacity: 0.88; }
+  .icard:hover .icard-arrow { transform: translateX(4px); }
+  @media (prefers-reduced-motion: reduce) { .icard:hover .icard-arrow { transform: none; } }
+</style>

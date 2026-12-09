@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import IndustryCard from '../../components/IndustryCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { industries } from '../../data/industries';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Industries', href: '/industries/' }];
+---
+<Base title="Industries | Asset Assurance for High-Value Sectors | AXIQOR" description="AXIQOR for banking, telecom, aviation, defense, government, energy, oil and gas, digital infrastructure, manufacturing, healthcare and logistics." crumbs={crumbs}>
+  <PageHero crumbs={crumbs} eyebrow="Industries" title="Every sector has its own asset reality." sub="A tower estate, a branch network and a refinery do not fail in the same way. We start from where your records diverge from reality, and why it matters to your regulator, your auditor and your board." primary="demo" secondary="expert" />
+  <Section>
+    <ul class="icard-grid" role="list">
+      {industries.map((i, n) => <li class:list={['reveal', { 'icard-featured': n < 2 }]}><IndustryCard ind={i} headingLevel="h2" /></li>)}
+    </ul>
+    <p class="fine">Sectors listed are the markets AXIQOR is built for. They do not indicate customers, sector accreditations or certifications.</p>
+  </Section>
+  <CtaBand />
+</Base>
+<style>
+  .icard-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
+  .icard-grid > li { display: flex; } .icard-grid > li > :global(a) { flex: 1; }
+  @media (min-width: 640px) { .icard-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 640px) { .icard-grid > .icard-featured :global(.visual) { aspect-ratio: 16/10 !important; } }
+  /* Banking and telecommunications lead (naela, 2026-12-09): two wide tiles, then rows of three. */
+  @media (min-width: 1060px) {
+    .icard-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .icard-grid > li { grid-column: span 2; }
+    .icard-grid > li.icard-featured { grid-column: span 3; }
+  }
+</style>

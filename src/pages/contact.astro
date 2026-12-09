@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { site } from '../data/site';
+import { fmt } from '../lib/format';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Contact', href: '/contact/' }];
+---
+<Base title="Contact AXIQOR | Request Enterprise Demo or Technical Briefing" description="Request an enterprise demo, a technical briefing or a conversation with an AXIQOR specialist." crumbs={crumbs}>
+  <section class="section">
+    <div class="wrap contact">
+      <div>
+        <Breadcrumbs items={crumbs} />
+        <p class="eyebrow">Contact</p>
+        <h1 style="font-size:var(--step-3)">Start with a conversation about your assets.</h1>
+        <p class="lede">Tell us what you need. A specialist, not a call centre, will reply.</p>
+        <dl class="opts">
+          <div><dt>Request Enterprise Demo</dt><dd>A 45-minute walkthrough on a sample of your own register.</dd></div>
+          <div><dt>Request Technical Briefing</dt><dd>Architecture, security, deployment and integration with your architects and security team.</dd></div>
+          <div><dt>Talk to an Expert</dt><dd>A conversation on your asset assurance problem. No slides required.</dd></div>
+        </dl>
+        <p class="muted" style="font-size:.85rem">{site.legalEntity} · {site.contact.headquarters}<br />Email: <a href={`mailto:${site.contact.salesEmail}`}>{site.contact.salesEmail}</a><br />Phone: <a href={site.contact.phoneHref}>{site.contact.phone}</a><br />Security reports: <a href={`mailto:${site.contact.securityEmail}`}>{site.contact.securityEmail}</a><br />Regional office: <span set:html={fmt(site.contact.regionalOffice)} /></p>
+      </div>
+      <div class="form-card"><LeadForm /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .contact { display: grid; gap: var(--space-7); }
+  @media (min-width: 1000px) { .contact { grid-template-columns: 5fr 7fr; } }
+  .opts { display: grid; gap: var(--space-4); margin: var(--space-6) 0; }
+  .opts dt { font-weight: 600; }
+  .opts dd { margin: 0.2rem 0 0; color: var(--text-muted); font-size: 0.92rem; }
+  .form-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(1.25rem, 3vw, 2.5rem); box-shadow: 0 0 80px -30px var(--glow); }
+</style>

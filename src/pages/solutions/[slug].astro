@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { solutions, type Solution } from '../../data/solutions';
+import { familyBySlug } from '../../data/families';
+import { fmt } from '../../lib/format';
+
+export function getStaticPaths() {
+  return solutions.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Solution };
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Solutions', href: '/solutions/' }, { label: s.name, href: `/solutions/${s.slug}/` }];
+const fams = s.families.map((f) => familyBySlug(f)!);
+const secondary = s.cta === 'briefing' ? 'demo' : 'briefing';
+---
+<Base title={s.metaTitle} description={s.metaDescription} crumbs={crumbs}>
+  <PageHero crumbs={crumbs} eyebrow={s.name} title={s.heroTitle} sub={s.heroSub} primary={s.cta} secondary={secondary} />
+
+  <Section id="problem" eyebrow="01 · Problem" title={s.problem.title}>
+    <div class="split">
+      <p class="lede" style="color:var(--text)">{s.problem.text}</p>
+      <ul class="ticks">{s.problem.points.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </Section>
+
+  <Section id="approach" tone="dark" eyebrow="02 · Approach" title="How AXIQOR does it.">
+    <ol class="steps">
+      {s.approach.map((a) => (<li class="reveal"><div><h3>{a.step}</h3><p set:html={fmt(a.text)} /></div></li>))}
+    </ol>
+  </Section>
+
+  <Section id="outcome" eyebrow="03 · Outcome" title="What changes.">
+    <div class="grid grid-3">
+      {s.outcomes.map((o) => <div class="card reveal"><p style="color:var(--text);font-size:var(--step-1);line-height:1.4" set:html={fmt(o)} /></div>)}
+    </div>
+  </Section>
+
+  <Section id="proof" tone="alt" eyebrow="04 · Proof" title="Evidence, as it becomes available.">
+    <ul class="ticks">{s.proof.map((p) => <li set:html={fmt(p)} />)}</ul>
+    <p class="muted" style="margin-top:1.5rem;font-size:0.9rem">We publish results only from documented deployments and independent reviews.</p>
+    <h3 style="margin-top:3rem">Built with</h3>
+    <div class="grid grid-3">
+      {fams.map((f) => (
+        <a class="card" href={`/platform/${f.slug}/`}><div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap"><span class="card-kicker">{f.category}</span><StatusBadge status={f.status} /></div><h3>{f.name}</h3><p>{f.promise}</p></a>
+      ))}
+    </div>
+  </Section>
+  <CtaBand title={`Discuss ${s.name.toLowerCase()} for your organization.`} primary={s.cta} secondary={s.cta === 'expert' ? 'demo' : 'expert'} tertiary={s.cta === 'briefing' ? null : 'briefing'} />
+</Base>

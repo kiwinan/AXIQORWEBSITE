@@ -1,0 +1,87 @@
+---
+/**
+ * Module explorer: the seven product families as an accessible tab list beside one large product photograph.
+ * Tabs pattern with arrow-key, Home and End navigation. Without JavaScript every panel renders in sequence.
+ */
+import Visual from './Visual.astro';
+import { families } from '../data/families';
+import { home } from '../data/home';
+const first = 1; // open on Assets: the most tangible module
+---
+<div class="mx" data-mx>
+  <div class="mx-tabs" role="tablist" aria-label="AXIQOR modules" aria-orientation="vertical">
+    {families.map((f, i) => (
+      <button role="tab" id={`mx-tab-${f.slug}`} aria-controls={`mx-panel-${f.slug}`} aria-selected={i === first ? 'true' : 'false'} tabindex={i === first ? 0 : -1} class="mx-tab">
+        <span class="mx-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <span class="mx-name">{f.short}</span>
+        <span class="mx-cat">{f.category}</span>
+      </button>
+    ))}
+  </div>
+  <div class="mx-panels">
+    {families.map((f, i) => (
+      <div role="tabpanel" id={`mx-panel-${f.slug}`} aria-labelledby={`mx-tab-${f.slug}`} class="mx-panel" hidden={i !== first}>
+        <div class="mx-media">
+          <Visual name={home.families.visuals[f.slug].name} alt={home.families.visuals[f.slug].alt} ratio="4/3" sizes="(min-width: 1000px) 46vw, 100vw" />
+        </div>
+        <div class="mx-copy">
+          <p class="mx-k">{f.name}</p>
+          <h3 class="mx-promise">{f.promise}</h3>
+          <p class="mx-sum">{f.summary}</p>
+          <a class="btn btn--ghost" href={`/platform/${f.slug}/`}>Explore {f.short}</a>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .mx { display: grid; gap: var(--space-6); }
+  @media (min-width: 1000px) { .mx { grid-template-columns: minmax(16rem, 4fr) minmax(0, 9fr); gap: var(--space-8); align-items: start; } }
+  .mx-tabs { display: grid; border-block-start: 1px solid var(--border); }
+  .mx-tab { display: grid; grid-template-columns: 2.2rem 1fr; column-gap: 0.75rem; text-align: start; background: none; border: 0; border-block-end: 1px solid var(--border); padding: 0.95rem 0.25rem; color: var(--silver); cursor: pointer; font: inherit; position: relative; }
+  .mx-n { grid-row: span 2; font: 600 0.95rem/1.4 var(--font-display); color: var(--titanium); }
+  .mx-name { font: 600 1.15rem/1.3 var(--font-display); color: var(--ice); }
+  .mx-cat { font-size: 0.85rem; color: var(--silver); }
+  .mx-tab:hover .mx-name { color: #fff; }
+  .mx-tab[aria-selected='true']::before { content: ''; position: absolute; inset-inline-start: -1px; inset-block: -1px; inline-size: 2px; background: var(--cyan); }
+  .mx-tab[aria-selected='true'] .mx-n { color: var(--cyan); }
+  .mx-tab[aria-selected='true'] { padding-inline-start: 0.9rem; }
+  .mx-panel { display: grid; gap: var(--space-6); }
+  @media (min-width: 700px) { .mx-panel { grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); align-items: center; } }
+  .mx-panel[hidden] { display: none; }
+  .mx-media { border-radius: var(--radius-lg); overflow: hidden; }
+  .mx-k { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cyan); margin-block-end: var(--space-3); }
+  .mx-promise { font-size: var(--step-2); font-weight: 600; line-height: 1.15; margin-block-end: var(--space-4); }
+  .mx-sum { color: var(--silver); }
+  @media (max-width: 999px) {
+    .mx-tabs { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; border: 0; scroll-snap-type: x mandatory; gap: 0.5rem; padding-block-end: 0.25rem; }
+    .mx-tab { grid-template-columns: auto; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.6rem 0.9rem; scroll-snap-align: start; }
+    .mx-tab[aria-selected='true'] { padding-inline-start: 0.9rem; border-color: var(--cyan); }
+    .mx-tab[aria-selected='true']::before { display: none; }
+    .mx-n, .mx-cat { display: none; }
+    .mx-name { font-size: 1rem; }
+  }
+  :global(.no-js) .mx-panel { display: grid !important; margin-block-end: var(--space-7); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-mx]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const select = (n: number, focus = false) => {
+      tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === n)); t.tabIndex = i === n ? 0 : -1; });
+      panels.forEach((p, i) => (p.hidden = i !== n));
+      if (focus) { tabs[n].focus(); tabs[n].scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const map: Record<string, number> = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+        if (!(e.key in map)) return;
+        e.preventDefault();
+        select((map[e.key] + tabs.length) % tabs.length, true);
+      });
+    });
+  });
+</script>

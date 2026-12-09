@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { solutions } from '../../data/solutions';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Solutions', href: '/solutions/' }];
+---
+<Base title="Solutions | Asset Assurance & Audit Evidence | AXIQOR" description="Financial Assurance, Physical Verification, Intelligent Reconciliation, Asset Governance and Audit Evidence. Outcomes finance and audit can verify." crumbs={crumbs}>
+  <PageHero crumbs={crumbs} eyebrow="Solutions" title="Outcomes your auditor can verify." sub="Five solutions, each built from the same platform. Each starts with a problem finance, audit or operations already owns." primary="demo" secondary="expert" />
+  <Section>
+    <div class="grid grid-2">
+      {solutions.map((s, i) => (
+        <a class="card reveal" href={`/solutions/${s.slug}/`}>
+          <span class="card-kicker">{String(i + 1).padStart(2, '0')} · {s.buyers.join(' · ')}</span>
+          <h2 style="font-size:var(--step-2);margin:0">{s.name}</h2>
+          <p>{s.heroTitle}</p>
+          <p class="muted">{s.problem.title}</p>
+          <span class="card-foot btn btn--ghost">See the approach</span>
+        </a>
+      ))}
+    </div>
+  </Section>
+  <CtaBand />
+</Base>

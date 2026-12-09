@@ -1,0 +1,100 @@
+---
+import Logo from './Logo.astro';
+import { mainNav, utilityNav, ctas, site } from '../data/site';
+const path = Astro.url.pathname;
+const isActive = (href: string) => href !== '/' && path.startsWith(href);
+---
+<header class="site-header">
+  <div class="utility">
+    <div class="wrap utility-inner">
+      <span class="utility-cat">{site.brandLine}</span>
+      <nav aria-label="Utility">
+        <ul>
+          {utilityNav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+          <li><a href={ctas.briefing.href} data-cta="briefing">{ctas.briefing.label}</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label="AXIQOR home"><Logo size={34} /></a>
+    <nav class="primary" aria-label="Primary">
+      <ul class="menu">
+        {mainNav.map((g) => (
+          <li class:list={['menu-item', { 'has-panel': !!g.items }]}>
+            <a href={g.href} class:list={{ active: isActive(g.href) }} aria-current={isActive(g.href) ? 'page' : undefined}>{g.label}</a>
+            {g.items && (
+              <div class="panel">
+                <div class="panel-inner">
+                  <p class="panel-intro">{g.intro}</p>
+                  <ul class="panel-list">
+                    {g.items.map((i) => (
+                      <li><a href={i.href}><span class="pl-label">{i.label}</span>{i.desc && <span class="pl-desc">{i.desc}</span>}</a></li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a class="btn btn--primary bar-cta" href={ctas.demo.href} data-cta="demo">{ctas.demo.label}</a>
+    <details class="mobile">
+      <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
+      <div class="mobile-panel">
+        {mainNav.map((g) => (
+          <div class="m-group">
+            <a class="m-head" href={g.href}>{g.label}</a>
+            {g.items && (
+              <ul>{g.items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
+            )}
+          </div>
+        ))}
+        <div class="btn-row">
+          <a class="btn btn--primary" href={ctas.demo.href}>{ctas.demo.label}</a>
+          <a class="btn btn--secondary" href={ctas.expert.href}>{ctas.expert.label}</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>
+<style>
+  .site-header { position: sticky; inset-block-start: 0; z-index: 50; background: rgba(10, 16, 32, 0.78); backdrop-filter: saturate(140%) blur(10px); color: #f5f8fc; border-block-end: 1px solid rgba(255,255,255,0.08); }
+  .utility { border-block-end: 1px solid rgba(255,255,255,0.06); font-size: 0.78rem; color: #a9b4c6; }
+  .utility-inner { display: flex; justify-content: space-between; align-items: center; min-block-size: 34px; }
+  .utility-cat { font-weight: 500; letter-spacing: 0.04em; font-size: 0.78rem; }
+  .utility ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+  .utility a { text-decoration: none; }
+  .utility a:hover { color: #fff; }
+  .bar { display: flex; align-items: center; gap: 1.5rem; min-block-size: 68px; }
+  .brand { text-decoration: none; color: #fff; flex-shrink: 0; }
+  .primary { margin-inline-start: auto; }
+  .menu { display: flex; gap: 0.2rem; list-style: none; margin: 0; padding: 0; }
+  .menu-item { position: static; }
+  .menu-item > a { display: block; padding: 0.6rem 0.7rem; font-size: 0.9rem; text-decoration: none; color: #d8e1ec; border-radius: var(--radius); }
+  .menu-item > a:hover, .menu-item > a.active, .menu-item:focus-within > a { color: #fff; }
+  .menu-item > a.active { box-shadow: inset 0 -2px 0 var(--cyan); border-radius: 0; }
+  .panel { position: absolute; inset-inline: 0; inset-block-start: 100%; background: var(--obsidian); border-block: 1px solid rgba(255,255,255,0.08); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 180ms var(--ease), transform 180ms var(--ease), visibility 0s linear 180ms; }
+  .has-panel:hover .panel, .has-panel:focus-within .panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .panel-inner { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; padding-block: 2rem; }
+  .panel-intro { font-size: var(--step-1); color: #fff; max-inline-size: 18ch; line-height: 1.3; margin: 0; }
+  .panel-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.25rem 1.5rem; }
+  .panel-list a { display: grid; padding: 0.65rem 0.75rem; text-decoration: none; border-radius: var(--radius); }
+  .panel-list a:hover { background: rgba(255,255,255,0.05); }
+  .pl-label { color: #fff; font-size: 0.92rem; font-weight: 500; }
+  .pl-desc { color: #a9b4c6; font-size: 0.8rem; }
+  .bar-cta { padding: 0.7em 1.05em; font-size: 0.85rem; }
+  .mobile { display: none; margin-inline-start: auto; }
+  .mobile summary { list-style: none; cursor: pointer; display: grid; gap: 5px; padding: 10px; }
+  .mobile summary::-webkit-details-marker { display: none; }
+  .mobile summary span { display: block; inline-size: 22px; block-size: 1.5px; background: #fff; }
+  .mobile-panel { position: absolute; inset-inline: 0; inset-block-start: 100%; background: var(--obsidian); max-block-size: calc(100vh - 100px); overflow-y: auto; padding: 1.5rem 1.25rem 2rem; border-block-start: 1px solid rgba(255,255,255,0.08); }
+  .m-group { padding-block: 0.75rem; border-block-end: 1px solid rgba(255,255,255,0.06); }
+  .m-head { font-weight: 600; text-decoration: none; color: #fff; }
+  .m-group ul { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.35rem; }
+  .m-group ul a { text-decoration: none; color: #a9b4c6; font-size: 0.92rem; }
+  .mobile-panel .btn-row { margin-block-start: 1.5rem; }
+  @media (max-width: 1180px) { .primary, .bar-cta { display: none; } .mobile { display: block; } .utility-cat { display: none; } .utility-inner { justify-content: flex-end; } }
+  @media (max-width: 560px) { .utility { display: none; } }
+</style>

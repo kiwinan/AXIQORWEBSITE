@@ -1,0 +1,172 @@
+---
+/**
+ * Interactive Asset Truth Architecture diagram.
+ * Six dimensions around a Digital Asset Passport. Select a dimension to see its question, its evidence and
+ * the product families that serve it. "Show an exception" demonstrates an Asset Integrity Exception.
+ * Accessible: tabs pattern with arrow-key navigation. Without JS, all panels render as a list.
+ */
+import { dimensions } from '../data/dimensions';
+import { families } from '../data/families';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const fam = (slug: string) => families.find((f) => f.slug === slug)!;
+const pos = dimensions.map((_, i) => {
+  const a = ((-90 + i * 60) * Math.PI) / 180;
+  return { x: 50 + 38 * Math.cos(a), y: 50 + 38 * Math.sin(a) };
+});
+const hex = pos.map((p) => `${p.x},${p.y}`).join(' ');
+// One distinct line symbol per dimension (24px grid).
+const icons: Record<string, string> = {
+  physical: '<path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
+  financial: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/>',
+  operational: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  spatial: '<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+  visual: '<path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="12" r="3.2"/>',
+  cryptographic: '<rect x="3" y="9" width="7" height="6" rx="1.5"/><rect x="14" y="9" width="7" height="6" rx="1.5"/><path d="M10 12h4"/>',
+};
+---
+<div class:list={['atr', { 'atr--compact': compact }]} data-atr>
+  <div class="atr-stage">
+    <svg class="atr-svg" viewBox="0 0 100 100" aria-hidden="true">
+      <polygon points={hex} class="atr-hex" />
+      <polygon points={hex} class="atr-hex atr-hex--inner" transform="translate(50 50) scale(0.55) translate(-50 -50)" />
+      {pos.map((p, i) => (
+        <line x1="50" y1="50" x2={p.x} y2={p.y} class="atr-spoke" data-spoke={dimensions[i].id} />
+      ))}
+      <circle cx="50" cy="50" r="17" class="atr-core" />
+      <circle cx="50" cy="50" r="20" class="atr-core-ring" />
+    </svg>
+    <div class="atr-center">
+      <img class="atr-asset" src="/images/platform/assets-tagged-precision-components-640w.webp" width="640" height="640" alt="" loading="lazy" decoding="async" />
+      <span class="atr-center-v" aria-hidden="true">Digital Asset Passport</span>
+      <span class="atr-center-s" data-atr-state aria-live="polite">6 / 6 consistent</span>
+    </div>
+    <div role="tablist" aria-label="Asset Truth dimensions" class="atr-nodes">
+      {dimensions.map((d, i) => (
+        <button
+          role="tab"
+          id={`atr-tab-${d.id}`}
+          aria-controls={`atr-panel-${d.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          class="atr-node"
+          style={`left:${pos[i].x}%;top:${pos[i].y}%`}
+          data-id={d.id}
+        >
+          <span class="atr-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={icons[d.id]} /></span>
+          <span class="atr-label">{d.name}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="atr-panels">
+    {dimensions.map((d, i) => (
+      <div role="tabpanel" id={`atr-panel-${d.id}`} aria-labelledby={`atr-tab-${d.id}`} class="atr-panel" hidden={i !== 0} tabindex="0">
+        <p class="atr-k">Dimension {String(i + 1).padStart(2, '0')} · {d.name}</p>
+        <p class="atr-q">{d.question}</p>
+        <dl class="atr-dl">
+          <div><dt>Evidence AXIQOR keeps</dt><dd>{d.evidence}</dd></div>
+          <div class="atr-exc"><dt>Asset Integrity Exception, when it disagrees</dt><dd>“{d.exception}”</dd></div>
+          <div><dt>Served by</dt><dd>{d.families.map((s, j) => (<>{j > 0 && ', '}<a href={`/platform/${s}/`}>{fam(s).name}</a></>))}</dd></div>
+        </dl>
+      </div>
+    ))}
+    <div class="atr-controls">
+      <button type="button" class="btn btn--secondary atr-toggle" aria-pressed="false" data-atr-toggle>Show an exception</button>
+      <span class="atr-hint">Select a dimension, or use the arrow keys.</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .atr { display: grid; gap: var(--space-7); align-items: center; }
+  @media (min-width: 960px) { .atr { grid-template-columns: 1.05fr 1fr; } }
+  .atr-stage { position: relative; aspect-ratio: 1; max-inline-size: 560px; inline-size: 100%; margin-inline: auto; }
+  .atr-svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+  .atr-hex { fill: none; stroke: rgba(57, 214, 255, 0.45); stroke-width: 0.3; }
+  .atr-hex--inner { stroke: rgba(255, 255, 255, 0.1); stroke-dasharray: 1 1.2; }
+  .atr-spoke { stroke: rgba(255, 255, 255, 0.14); stroke-width: 0.25; transition: stroke var(--dur) var(--ease); }
+  .atr-spoke.on { stroke: var(--cyan); stroke-width: 0.45; }
+  .atr-spoke.exc { stroke: var(--exception-500); stroke-dasharray: 1.2 1; stroke-width: 0.5; }
+  .atr-core { fill: #11192e; stroke: rgba(57, 214, 255, 0.55); stroke-width: 0.3; }
+  .atr-core-ring { fill: none; stroke: rgba(108, 99, 255, 0.45); stroke-width: 0.25; stroke-dasharray: 0.8 1.4; }
+  .atr-center { position: absolute; left: 50%; top: 50%; inline-size: 34%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
+  .atr-asset { inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: 50%; border: 1px solid rgba(57,214,255,0.5); }
+  @media (max-width: 560px) { .atr-center-v { display: none; } .atr-center-s { inset-block-start: 103%; font-size: 0.7rem; } }
+  .atr-center-v { position: absolute; inset-inline: -40%; inset-block-start: 103%; text-align: center; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--silver); }
+  .atr-center-s { position: absolute; inset-inline: -40%; inset-block-start: calc(103% + 1.3rem); text-align: center; font: 500 0.78rem/1.2 var(--font-mono); color: var(--signal-500); }
+  .atr-center-s.exc { color: var(--exception-500); }
+  .atr-node { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 0.45rem; background: none; border: 0; color: #d8e1ec; cursor: pointer; padding: 0.4rem; font: inherit; }
+  .atr-dot { inline-size: clamp(36px, 5.6vw, 50px); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: var(--obsidian); display: grid; place-items: center; color: var(--silver); transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+  .atr-dot svg { inline-size: 52%; block-size: 52%; }
+  .atr-label { font: 600 0.8rem/1.25 var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+  .atr-node:hover .atr-dot { border-color: var(--cyan); }
+  .atr-node[aria-selected='true'] { color: #fff; }
+  .atr-node[aria-selected="true"] .atr-dot { border-color: var(--cyan); box-shadow: 0 0 0 6px rgba(57, 214, 255, 0.12), 0 0 24px rgba(57,214,255,0.35); }
+  .atr-node[aria-selected="true"] .atr-dot { color: var(--cyan); }
+  .atr-node.exc .atr-dot { border-color: var(--exception-500); box-shadow: 0 0 0 6px rgba(255, 94, 115, 0.15); }
+  .atr-node.exc .atr-dot { color: var(--exception-500); }
+  .atr-panel { border-block-start: 1px solid var(--border); padding-block-start: var(--space-5); outline: none; }
+  .atr-k { font: 600 0.8rem/1.25 var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--cyan); }
+  .atr-q { font-size: var(--step-3); line-height: 1.12; letter-spacing: -0.025em; font-weight: 600; margin-block-end: var(--space-5); }
+  .atr-dl { display: grid; gap: var(--space-4); margin: 0; }
+  .atr-dl dt { font: 600 0.8rem/1.3 var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); margin-block-end: 0.25rem; }
+  .atr-dl dd { margin: 0; }
+  .atr-exc { display: none; border-inline-start: 2px solid var(--exception-500); padding-inline-start: var(--space-4); }
+  .atr.is-exc .atr-exc { display: block; }
+  .atr-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-block-start: var(--space-6); }
+  .atr-hint { font-size: 0.82rem; color: var(--text-muted); }
+  :global(.no-js) .atr-panel { display: block !important; margin-block-end: var(--space-5); }
+  :global(.no-js) .atr-exc { display: block; }
+  :global(.no-js) .atr-controls { display: none; }
+</style>
+
+<script>
+  function init(root: HTMLElement) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const spokes = Array.from(root.querySelectorAll<SVGLineElement>('[data-spoke]'));
+    const toggle = root.querySelector<HTMLButtonElement>('[data-atr-toggle]')!;
+    const state = root.querySelector<HTMLElement>('[data-atr-state]')!;
+    let current = 0;
+    let exc = false;
+
+    const render = () => {
+      tabs.forEach((t, i) => {
+        const on = i === current;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        t.classList.toggle('exc', exc && on);
+      });
+      panels.forEach((p, i) => (p.hidden = i !== current));
+      spokes.forEach((s, i) => {
+        s.classList.toggle('on', i === current && !exc);
+        s.classList.toggle('exc', i === current && exc);
+      });
+      root.classList.toggle('is-exc', exc);
+      state.textContent = exc ? '5 / 6 consistent · 1 exception' : '6 / 6 consistent';
+      state.classList.toggle('exc', exc);
+      toggle.setAttribute('aria-pressed', String(exc));
+      toggle.textContent = exc ? 'Resolve the exception' : 'Show an exception';
+    };
+
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { current = i; render(); });
+      t.addEventListener('keydown', (e) => {
+        const k = e.key;
+        let n = current;
+        if (k === 'ArrowRight' || k === 'ArrowDown') n = (current + 1) % tabs.length;
+        else if (k === 'ArrowLeft' || k === 'ArrowUp') n = (current - 1 + tabs.length) % tabs.length;
+        else if (k === 'Home') n = 0;
+        else if (k === 'End') n = tabs.length - 1;
+        else return;
+        e.preventDefault();
+        current = n; render(); tabs[n].focus();
+      });
+    });
+    toggle.addEventListener('click', () => { exc = !exc; render(); });
+    render();
+  }
+  document.querySelectorAll<HTMLElement>('[data-atr]').forEach(init);
+</script>
