@@ -73,7 +73,7 @@ export const trust = {
         { title: 'Post-quantum signatures', text: 'ML-DSA (FIPS 204) for evidence checkpoints and evidence packages.' },
         { title: 'Cryptographic agility', text: 'Algorithms can be replaced without re-architecting stored records.' },
       ],
-      image: { name: 'security/post-quantum-cryptography', alt: 'Macro view of a processor package on a circuit board, with a faint geometric lattice drawn over the die. Editorial image, not AXIQOR hardware.' },
+      image: { name: 'flagship/post-quantum-processor-lattice', alt: 'Conceptual close-up of a titanium-framed processor on a circuit board, with a cyan mathematical lattice across the die. Editorial image, not AXIQOR hardware.' },
     },
     {
       id: 'resilience',

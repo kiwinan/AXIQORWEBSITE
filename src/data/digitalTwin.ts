@@ -25,11 +25,12 @@ const photo = {
   tagged: { name: 'platform/assets-tagged-precision-components', alt: 'Machined actuator-like component, rugged electronic module, metal identification tag and fasteners on a dark surface.' },
   refinery: { name: 'industries/oil-gas-refinery', alt: 'Oil refinery at dusk with lit distillation columns, insulated process piping, storage tanks and a flare stack.' },
   robotics: { name: 'industries/manufacturing-robotics', alt: 'Articulated robotic arm loading machined metal parts beside an enclosed CNC machining cell on a factory production line.' },
+  cutaway: { name: 'flagship/digital-twin-building-cutaway', alt: 'Conceptual cutaway of a multi-storey building showing offices, a server room and a pump plant, with location markers on individual assets. Marketing illustration, not a product screenshot.' },
   airport: { name: 'industries/airport-baggage-and-ground-equipment', alt: 'Conceptual display of airport baggage screening, terminal infrastructure, ground vehicle and equipment components.' },
 };
 
 export const shots: Record<string, Shot> = {
-  building: { name: 'digital-twin/multi-storey-building', alt: 'AXIQOR Spatial showing a complete multi-storey building as an interactive 3D digital twin (synthetic demonstration data).', fallback: photo.network },
+  building: { name: 'digital-twin/multi-storey-building', alt: 'AXIQOR Spatial showing a complete multi-storey building as an interactive 3D digital twin (synthetic demonstration data).', fallback: photo.cutaway },
   hierarchy: { name: 'digital-twin/facility-hierarchy', alt: 'AXIQOR Spatial facility hierarchy of sites, buildings, floors and rooms (synthetic demonstration data).', fallback: photo.refinery },
   floorplan: { name: 'digital-twin/floor-plan-studio', alt: 'AXIQOR 2D Floor Plan Studio with rooms and placed physical assets on one floor (synthetic demonstration data).', fallback: photo.spatial },
   exploded: { name: 'digital-twin/exploded-view', alt: 'Exploded 3D view separating each floor of a building in AXIQOR Spatial (synthetic demonstration data).', fallback: photo.airport },

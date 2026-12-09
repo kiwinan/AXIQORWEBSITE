@@ -44,10 +44,10 @@ export const home = {
     title: 'Four Technologies. One Enterprise Platform.',
     sub: 'From individual equipment to entire enterprise facilities, AXIQOR connects physical infrastructure with digital identity, financial records, spatial intelligence and verifiable evidence.',
     items: [
-      { n: '01', title: 'Post-Quantum Security', text: 'Cryptographic trust for sensitive enterprise assets.', href: '/platform/trust/', image: { name: 'security/post-quantum-cryptography', alt: 'Macro view of a processor package on a circuit board, with a faint geometric lattice drawn over the die. Editorial image, not AXIQOR hardware.' } },
-      { n: '02', title: 'Artificial Intelligence', text: 'Intelligent asset identification and evidence analysis.', href: '/platform/intelligence/', image: { name: 'platform/intelligence-visual-asset-inspection', alt: 'Machine-vision camera reading the identification nameplate of an industrial electric motor (illustrative nameplate).' } },
+      { n: '01', title: 'Post-Quantum Security', text: 'Cryptographic trust for sensitive enterprise assets.', href: '/platform/trust/', image: { name: 'flagship/post-quantum-processor-lattice', alt: 'Conceptual close-up of a titanium-framed processor on a circuit board, with a cyan mathematical lattice across the die. Editorial image, not AXIQOR hardware.' } },
+      { n: '02', title: 'Artificial Intelligence', text: 'Intelligent asset identification and evidence analysis.', href: '/platform/intelligence/', image: { name: 'flagship/ai-machine-vision-nameplate', alt: 'Machine-vision camera inspecting the nameplate of an industrial induction motor, with cyan detection corners framing the plate (illustrative nameplate).' } },
       { n: '03', title: 'Spatial Digital Twins', text: 'Interactive, asset-linked digital environments.', href: '/solutions/digital-twin/', shot: 'building' },
-      { n: '04', title: 'Financial & Mathematical Intelligence', text: 'Reproducible financial calculations and enterprise reconciliation.', href: '/platform/capital/', image: { name: 'platform/capital-financial-ledger', alt: 'Open financial ledger, calculator, tablet displaying charts and compact server on a desk.' } },
+      { n: '04', title: 'Financial & Mathematical Intelligence', text: 'Reproducible financial calculations and enterprise reconciliation.', href: '/platform/capital/', image: { name: 'flagship/financial-analytics-workstation', alt: 'Enterprise workstation displaying asset valuation charts, depreciation curves and reconciliation tables, beside a tagged industrial component.' } },
     ],
   },
   families: {
@@ -57,11 +57,11 @@ export const home = {
     statusNote: 'Every module shares one Digital Asset Passport, one evidence chain and one governance model.',
     /** Module photographs from docs/image-manifest.json. */
     visuals: {
-      intelligence: { name: 'platform/intelligence-visual-asset-inspection', alt: 'Machine-vision camera reading the identification nameplate of an industrial electric motor (illustrative nameplate).' },
+      intelligence: { name: 'flagship/ai-machine-vision-nameplate', alt: 'Machine-vision camera inspecting the nameplate of an industrial induction motor, with cyan detection corners framing the plate (illustrative nameplate).' },
       assets: { name: 'platform/assets-tagged-precision-components', alt: 'Machined actuator-like component, rugged electronic module, metal identification tag and fasteners on a dark surface.' },
-      capital: { name: 'platform/capital-financial-ledger', alt: 'Open financial ledger, calculator, tablet displaying charts and compact server on a desk.' },
+      capital: { name: 'flagship/financial-analytics-workstation', alt: 'Enterprise workstation displaying asset valuation charts, depreciation curves and reconciliation tables, beside a tagged industrial component.' },
       assurance: { name: 'platform/assurance-field-verification-kit', alt: 'Rugged tablet, handheld scanner, sealed transport case and industrial valve on a dark surface.' },
-      spatial: { name: 'platform/spatial-infrastructure-map', alt: 'Rugged tablet displaying an aerial map beside an industrial valve, binder and metal identification plate.' },
+      spatial: { name: 'flagship/digital-twin-building-cutaway', alt: 'Conceptual cutaway of a multi-storey building showing offices, a server room and a pump plant, with location markers on individual assets. Marketing illustration, not a product screenshot.' },
       trust: { name: 'platform/trust-enterprise-security-hardware', alt: 'Server chassis, expansion card, network transceiver and fiber-optic cable arranged on a dark surface.' },
       connect: { name: 'platform/connect-fiber-network-integration', alt: 'Network switch, open fiber distribution enclosure with yellow cables and a tagged compact device.' },
     } as Record<string, { name: string; alt: string }>,
@@ -75,7 +75,7 @@ export const home = {
     eyebrow: 'Post-Quantum Ready Architecture',
     title: 'Post-Quantum Ready by Design.',
     sub: 'Long-Lived Assets. Long-Lived Trust. AXIQOR brings together cryptographic agility, verifiable asset evidence and security-focused architecture for enterprises managing sensitive and mission-critical assets.',
-    image: { name: 'security/post-quantum-cryptography', alt: 'Macro view of a processor package on a circuit board, with a faint geometric lattice drawn over the die. Editorial image, not AXIQOR hardware.' },
+    image: { name: 'flagship/post-quantum-processor-lattice', alt: 'Conceptual close-up of a titanium-framed processor on a circuit board, with a cyan mathematical lattice across the die. Editorial image, not AXIQOR hardware.' },
     imageNote: '',
     items: [
       { title: 'Cryptographic Agility', text: 'Designed so algorithms can be replaced as standards evolve, without re-architecting stored records.' },

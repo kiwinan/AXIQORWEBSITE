@@ -33,6 +33,8 @@ export const site = {
    */
   contact: {
     email: 'drnaela@alluressences.com',
+    /** Added by naela, 2026-12-09. Shown alongside the interim email. */
+    adminEmail: 'admin@axiqor.tech',
     phone: '+1 786 687 2440',
     phoneHref: 'tel:+17866872440',
     salesEmail: 'drnaela@alluressences.com',

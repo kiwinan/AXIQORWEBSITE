@@ -39,7 +39,7 @@ const graph: Record<string, unknown>[] = [
     email: site.contact.email,
     telephone: site.contact.phoneHref.replace('tel:', ''),
     address: { '@type': 'PostalAddress', addressRegion: site.contact.addressRegion, addressCountry: site.contact.addressCountry },
-    contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: site.contact.salesEmail, telephone: site.contact.phoneHref.replace('tel:', '') }],
+    contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: site.contact.adminEmail, telephone: site.contact.phoneHref.replace('tel:', '') }],
     ...(site.social.linkedin ? { sameAs: [site.social.linkedin] } : {}),
   },
   {

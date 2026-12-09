@@ -92,11 +92,11 @@ AXIQOR unifies artificial intelligence, interactive spatial digital twins, finan
 
 ### 4 · Platform: Seven modules. One platform.
 One Digital Asset Passport, one evidence chain and one governance model beneath every module.
-- **AXIQOR Intelligence** — AI & Visual Asset Intelligence: Establish asset identity from visual evidence, not manual transcription. *(Image: platform/intelligence-visual-asset-inspection.webp)*
+- **AXIQOR Intelligence** — AI & Visual Asset Intelligence: Establish asset identity from visual evidence, not manual transcription. *(Image: flagship/ai-machine-vision-nameplate.webp)*
 - **AXIQOR Assets** — Enterprise Fixed Asset Management: One governed Digital Asset Passport for every asset you own. *(Image: platform/assets-tagged-precision-components.webp)*
-- **AXIQOR Capital** — Financial Asset Intelligence: Fixed-asset accounting you can re-run, reconcile and defend. *(Image: platform/capital-financial-ledger.webp)*
+- **AXIQOR Capital** — Financial Asset Intelligence: Fixed-asset accounting you can re-run, reconcile and defend. *(Image: flagship/financial-analytics-workstation.webp)*
 - **AXIQOR Assurance** — Enterprise Reconciliation & Verification: Prove that what you own matches what you report. *(Image: platform/assurance-field-verification-kit.webp)*
-- **AXIQOR Spatial** — Spatial Intelligence & Digital Twin Technology: Your Physical Enterprise. Digitally Reconstructed. *(Image: platform/spatial-infrastructure-map.webp)*
+- **AXIQOR Spatial** — Spatial Intelligence & Digital Twin Technology: Your Physical Enterprise. Digitally Reconstructed. *(Image: flagship/digital-twin-building-cutaway.webp)*
 - **AXIQOR Trust** — Cryptographic & Post-Quantum Security: Records whose integrity can be verified, not assumed. *(Image: platform/trust-enterprise-security-hardware.webp)*
 - **AXIQOR Connect** — Enterprise Integration: Intelligence across your enterprise ecosystem. *(Image: platform/connect-fiber-network-integration.webp)*
 
@@ -118,7 +118,7 @@ One Digital Asset Passport, one evidence chain and one governance model beneath 
 ### 6 · Post-Quantum Ready Architecture
 ## Post-Quantum Ready by Design.
 Long-Lived Assets. Long-Lived Trust. AXIQOR brings together cryptographic agility, verifiable asset evidence and security-focused architecture for enterprises managing sensitive and mission-critical assets.
-**Visual:** Macro view of a processor package on a circuit board, with a faint geometric lattice drawn over the die. Editorial image, not AXIQOR hardware.
+**Visual:** Conceptual close-up of a titanium-framed processor on a circuit board, with a cyan mathematical lattice across the die. Editorial image, not AXIQOR hardware.
 - **Cryptographic Agility:** Designed so algorithms can be replaced as standards evolve, without re-architecting stored records.
 - **Protected Evidence Integrity:** Asset history is hash-linked and append-only, so an alteration is detectable.
 - **Long-Term Record Trust:** Asset records outlive the cryptography that protects them today. The architecture plans for that transition.

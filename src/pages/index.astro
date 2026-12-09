@@ -9,6 +9,8 @@ import ModuleExplorer from '../components/ModuleExplorer.astro';
 import { home } from '../data/home';
 import TwinJourney from '../components/TwinJourney.astro';
 import { twin, shots } from '../data/digitalTwin';
+import { existsSync } from 'node:fs';
+const twinShot = existsSync(`public/images/${shots.building.name}.webp`);
 import { industries } from '../data/industries';
 import { ctas } from '../data/site';
 import { fmt } from '../lib/format';
@@ -99,21 +101,23 @@ const rest = industries.filter((i) => !featuredSlugs.includes(i.slug));
   </Section>
 
   <!-- 4b. Spatial Intelligence & Digital Twin: flagship showcase -->
-  <section id="digital-twin" class="dtw dark" aria-labelledby="dtw-title">
-    <div class="dtw-media">
-      <Visual name={shots.building.name} alt={shots.building.alt} fallback={shots.building.fallback} ratio="21/9" sizes="100vw" class="dtw-img" />
-      <div class="dtw-shade" aria-hidden="true"></div>
-    </div>
-    <div class="wrap dtw-body">
-      <div class="dtw-copy reveal">
-        <p class="eyebrow">{twin.home.eyebrow}</p>
-        <h2 id="dtw-title">{twin.home.title}</h2>
-        <p class="dtw-sub">{twin.home.sub}</p>
-        <ul class="dtw-hl" role="list">{twin.home.highlights.map((h) => <li>{h}</li>)}</ul>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="/solutions/digital-twin/">Explore Digital Twin</a>
-          <a class="btn btn--secondary" href={ctas.demo.href} data-cta="demo">{ctas.demo.label}</a>
+  <section id="digital-twin" class="section dark dtw" aria-labelledby="dtw-title">
+    <div class="wrap">
+      <div class="dtw-grid">
+        <div class="dtw-copy reveal">
+          <p class="eyebrow">{twin.home.eyebrow}</p>
+          <h2 id="dtw-title">{twin.home.title}</h2>
+          <p class="dtw-sub">{twin.home.sub}</p>
+          <ul class="dtw-hl" role="list">{twin.home.highlights.map((h) => <li>{h}</li>)}</ul>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/solutions/digital-twin/">Explore Digital Twin</a>
+            <a class="btn btn--secondary" href={ctas.demo.href} data-cta="demo">{ctas.demo.label}</a>
+          </div>
         </div>
+        <figure class="dtw-fig reveal">
+          <Visual name={shots.building.name} alt={shots.building.alt} fallback={shots.building.fallback} ratio="4/3" sizes="(min-width: 1000px) 50vw, 100vw" />
+          {!twinShot && <figcaption>Conceptual illustration</figcaption>}
+        </figure>
       </div>
       <TwinJourney />
     </div>
@@ -352,13 +356,13 @@ const rest = industries.filter((i) => !featuredSlugs.includes(i.slug));
   .flag-n { font: 500 0.75rem/1 var(--font-mono, monospace); color: var(--cyan-ink, #0b7ea3); letter-spacing: 0.04em; }
   .flag-t { font: 600 var(--step-1)/1.2 var(--font-display); color: var(--navy, #0a1020); }
   .flag-l { font-size: 0.92rem; color: var(--text-muted); }
-  .dtw { position: relative; background: #070c18; color: #f5f8fc; overflow: hidden; }
-  .dtw-media { position: relative; }
-  .dtw-media :global(.dtw-img) { inline-size: 100%; min-block-size: 360px; max-block-size: 640px; }
-  .dtw-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,12,24,0.15) 0%, rgba(7,12,24,0.55) 55%, #070c18 100%); }
-  .dtw-body { position: relative; margin-block-start: clamp(-260px, -18vw, -120px); padding-block-end: var(--space-9, 6rem); display: grid; gap: var(--space-7); }
-  .dtw-copy { max-inline-size: 760px; }
-  .dtw-copy h2 { font-size: var(--step-4); line-height: 1.04; margin-block: 0.4rem 0.8rem; }
+  .dtw { background: #070c18 !important; }
+  .dtw-grid { display: grid; gap: var(--space-7); align-items: center; margin-block-end: var(--space-8); }
+  @media (min-width: 1000px) { .dtw-grid { grid-template-columns: minmax(0,0.95fr) minmax(0,1.05fr); gap: var(--space-8); } }
+  .dtw-fig { margin: 0; position: relative; }
+  .dtw-fig :global(.visual) { border-radius: var(--radius-lg); box-shadow: 0 30px 80px -30px rgba(57,214,255,0.25); }
+  .dtw-fig figcaption { position: absolute; inset-inline-start: 0.9rem; inset-block-end: 0.9rem; font-size: 0.72rem; letter-spacing: 0.04em; color: #c9d0da; background: rgba(7,12,24,0.7); padding: 0.25rem 0.55rem; border-radius: 6px; }
+  .dtw-copy h2 { font-size: var(--step-3); line-height: 1.04; margin-block: 0.4rem 0.8rem; }
   .dtw-sub { font-size: var(--step-1); color: #c9d0da; max-inline-size: 60ch; }
   .dtw-hl { list-style: none; margin: var(--space-5) 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .dtw-hl li { border: 1px solid rgba(57,214,255,0.35); border-radius: 999px; padding: 0.38rem 0.8rem; font-size: 0.85rem; color: #e6ebf2; background: rgba(10,16,32,0.6); }

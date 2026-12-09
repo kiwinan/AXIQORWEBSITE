@@ -29,6 +29,7 @@ const year = new Date().getFullYear();
       <ul class="f-legal">
         {legalNav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
         <li>{site.legalEntity}, {site.contact.headquarters}</li>
+        <li><a href={`mailto:${site.contact.adminEmail}`}>{site.contact.adminEmail}</a></li>
         <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
         <li><a href={site.contact.phoneHref}>{site.contact.phone}</a></li>
       </ul>

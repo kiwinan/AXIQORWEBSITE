@@ -21,7 +21,7 @@ export const technology = {
     eyebrow: 'AXIQOR Technology',
     title: 'Intelligence Beyond the Asset Register.',
     sub: 'Connect physical reality with digital identity, financial intelligence and verifiable evidence, in one integrated enterprise architecture.',
-    image: { name: 'platform/intelligence-visual-asset-inspection', alt: 'Machine-vision camera reading the identification nameplate of an industrial electric motor (illustrative nameplate).' },
+    image: { name: 'flagship/ai-machine-vision-nameplate', alt: 'Machine-vision camera inspecting the nameplate of an industrial induction motor, with cyan detection corners framing the plate (illustrative nameplate).' },
   },
   layers: [
     {
@@ -37,7 +37,7 @@ export const technology = {
         'Human confirmation as a governed control before any record changes.',
         'The model version recorded with every suggestion.',
       ],
-      image: { name: 'platform/intelligence-visual-asset-inspection', alt: 'Machine-vision camera reading the identification nameplate of an industrial electric motor (illustrative nameplate).' },
+      image: { name: 'flagship/ai-machine-vision-nameplate', alt: 'Machine-vision camera inspecting the nameplate of an industrial induction motor, with cyan detection corners framing the plate (illustrative nameplate).' },
     },
     {
       id: 'math',
@@ -51,7 +51,7 @@ export const technology = {
         'Result digests that fingerprint every calculation.',
         'Balanced double-entry postings for every financial effect.',
       ],
-      image: { name: 'platform/capital-financial-ledger', alt: 'Open financial ledger, calculator, tablet displaying charts and compact server on a desk.' },
+      image: { name: 'flagship/financial-analytics-workstation', alt: 'Enterprise workstation displaying asset valuation charts, depreciation curves and reconciliation tables, beside a tagged industrial component.' },
     },
     {
       id: 'reconciliation',
@@ -123,7 +123,7 @@ export const technology = {
         'Digital signatures built around NIST FIPS 204 (ML-DSA).',
         'Long-term integrity for long-lived asset records.',
       ],
-      image: { name: 'security/post-quantum-cryptography', alt: 'Macro view of a processor package on a circuit board, with a faint geometric lattice drawn over the die. Editorial image, not AXIQOR hardware.' },
+      image: { name: 'flagship/post-quantum-processor-lattice', alt: 'Conceptual close-up of a titanium-framed processor on a circuit board, with a cyan mathematical lattice across the die. Editorial image, not AXIQOR hardware.' },
     },
     {
       id: 'integration',

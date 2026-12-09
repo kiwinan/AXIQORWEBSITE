@@ -17,7 +17,7 @@ const fams = s.families.map((f) => familyBySlug(f)!);
 const twinLink = ['physical-verification', 'asset-governance', 'intelligent-reconciliation'].includes(s.slug);
 const secondary = s.cta === 'briefing' ? 'demo' : 'briefing';
 const asImg = s.slug === 'audit-evidence'
-  ? { name: 'security/post-quantum-cryptography', alt: 'Macro view of a processor package on a circuit board, with a faint geometric lattice drawn over the die. Editorial image, not AXIQOR hardware.' }
+  ? { name: 'flagship/post-quantum-processor-lattice', alt: 'Conceptual close-up of a titanium-framed processor on a circuit board, with a cyan mathematical lattice across the die. Editorial image, not AXIQOR hardware.' }
   : { name: 'platform/trust-enterprise-security-hardware', alt: 'Server chassis, expansion card, network transceiver and fiber-optic cable arranged on a dark surface.' };
 ---
 <Base title={s.metaTitle} description={s.metaDescription} crumbs={crumbs}>

@@ -204,5 +204,41 @@
     "alt": "High-voltage electrical substation with transformers, insulators and steel transmission structures.",
     "status": "replacement requested",
     "prompt": "Real full-scale electrical substation with large transformers, ceramic insulators, steel gantries, transmission lines, daylight, physically plausible equipment, landscape 16:9. No solar panels or wind turbines."
+  },
+  {
+    "group": "flagship",
+    "original_filename": "01-post-quantum-security.webp",
+    "filename": "flagship/post-quantum-processor-lattice.webp",
+    "alt": "Conceptual close-up of a titanium-framed processor on a circuit board, with a cyan mathematical lattice across the die. Editorial image, not AXIQOR hardware.",
+    "status": "retain",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "group": "flagship",
+    "original_filename": "02-artificial-intelligence.webp",
+    "filename": "flagship/ai-machine-vision-nameplate.webp",
+    "alt": "Machine-vision camera inspecting the nameplate of an industrial induction motor, with cyan detection corners framing the plate (illustrative nameplate).",
+    "status": "retain (720px wide except 01; replace with higher resolution when available)",
+    "width": 720,
+    "height": 523
+  },
+  {
+    "group": "flagship",
+    "original_filename": "03-spatial-digital-twin.webp",
+    "filename": "flagship/digital-twin-building-cutaway.webp",
+    "alt": "Conceptual cutaway of a multi-storey building showing offices, a server room and a pump plant, with location markers on individual assets. Marketing illustration, not a product screenshot.",
+    "status": "retain (720px wide except 01; replace with higher resolution when available)",
+    "width": 720,
+    "height": 558
+  },
+  {
+    "group": "flagship",
+    "original_filename": "04-financial-mathematical-intelligence.webp",
+    "filename": "flagship/financial-analytics-workstation.webp",
+    "alt": "Enterprise workstation displaying asset valuation charts, depreciation curves and reconciliation tables, beside a tagged industrial component.",
+    "status": "retain (720px wide except 01; replace with higher resolution when available)",
+    "width": 720,
+    "height": 558
   }
 ]
