@@ -41,7 +41,7 @@ export const dimensions: Dimension[] = [
     name: 'Spatial',
     question: 'Where is it?',
     evidence: 'Site, building and floor placement captured at verification.',
-    exception: 'Recorded in Riyadh. Verified in Jeddah.',
+    exception: 'Recorded at one site. Verified at another.',
     families: ['spatial'],
   },
   {
